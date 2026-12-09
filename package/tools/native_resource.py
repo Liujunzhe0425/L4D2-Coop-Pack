@@ -325,6 +325,20 @@ def paired_arm_files(resources, primary, other, target_name):
     }
 
 
+def arm_fallback_resources_for(game):
+    res = GameResources(Path(game))
+    result = {}
+    for primary, other, target_name in ARM_PAIRS:
+        result.update(paired_arm_files(res, primary, other, target_name))
+    for mat_name, orig, hidden in ARM_VMTS:
+        if hidden:
+            vmt = f'"Patch"\n{{\n\t"include" "materials/{orig}.vmt"\n\t"insert"\n\t{{\n\t\t"$no_draw" "1"\n\t}}\n}}\n'
+        else:
+            vmt = f'"Patch"\n{{\n\t"include" "materials/{orig}.vmt"\n}}\n'
+        result[f"materials/models/coop_eight/arms/{mat_name}.vmt"] = vmt.encode("ascii")
+    return result
+
+
 def resources_for(game):
     res = GameResources(Path(game))
     original = res.read(VOTE)
@@ -338,14 +352,6 @@ def resources_for(game):
         result[base + ".vtf"] = cropped_icon(res, spec)
         result[base + ".vmt"] = (f'"UnlitGeneric" {{ "$basetexture" "{tex}" "$translucent" "1" '
                                  '"$vertexalpha" "1" "$vertexcolor" "1" "$ignorez" "1" }\n').encode("ascii")
-    for primary, other, target_name in ARM_PAIRS:
-        result.update(paired_arm_files(res, primary, other, target_name))
-    for mat_name, orig, hidden in ARM_VMTS:
-        if hidden:
-            vmt = f'"Patch"\n{{\n\t"include" "materials/{orig}.vmt"\n\t"insert"\n\t{{\n\t\t"$no_draw" "1"\n\t}}\n}}\n'
-        else:
-            vmt = f'"Patch"\n{{\n\t"include" "materials/{orig}.vmt"\n}}\n'
-        result[f"materials/models/coop_eight/arms/{mat_name}.vmt"] = vmt.encode("ascii")
     return result
 
 
@@ -363,7 +369,33 @@ def hitmarker_resources_for(game):
     return {ITEMPICKUP: original[:at] + injected + original[at:]}
 
 
-def build(source, destination, game, *, b4b=False, hitmarker=False):
+def build_arm_fallback(destination, game):
+    import vpk
+    generated = arm_fallback_resources_for(game)
+    dest_path = Path(destination)
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest_path.parent) as tmp:
+        root = Path(tmp).resolve() / "files"
+        for name in sorted(generated):
+            path = root / name
+            if not path.resolve().is_relative_to(root):
+                raise ValueError("Unexpected generated VPK member path")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(generated[name])
+        pack = vpk.new(str(root), path_enc="latin1")
+        pack.tree = {
+            ext: {rel: sorted(files) for rel, files in sorted(rels.items())}
+            for ext, rels in sorted(pack.tree.items())
+        }
+        pack.tree_length = pack.calculate_tree_length()
+        pack.version = 1
+        out = Path(tmp) / "arms_fallback.vpk"
+        pack.save(str(out))
+        from steam_paths import replace_ready
+        replace_ready(out, dest_path)
+
+
+def build(source, destination, game, *, b4b=False, hitmarker=False, frenzy=False):
     import vpk
     archive = vpk.open(str(source), path_enc="latin1")
     overrides = set()
@@ -373,6 +405,15 @@ def build(source, destination, game, *, b4b=False, hitmarker=False):
         overrides = b4b_resource.OVERRIDES
     elif hitmarker:
         generated = hitmarker_resources_for(game)
+    elif frenzy:
+        with archive["addoninfo.txt"] as member:
+            info = member.read()
+        old_cd = "独立冷却 45 秒".encode("utf-8")
+        new_cd = "独立冷却 30 秒".encode("utf-8")
+        if old_cd not in info:
+            raise ValueError("Unexpected frenzy addoninfo.txt content")
+        generated = {"addoninfo.txt": info.replace(old_cd, new_cd)}
+        overrides = {"addoninfo.txt"}
     else:
         generated = resources_for(game)
     dest_path = Path(destination)

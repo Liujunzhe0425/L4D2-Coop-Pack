@@ -2,6 +2,7 @@
   "app_id": 550,
   "steam_collection_id": "3852395318",
   "steam_collection_name": "自用整合包",
+  "arm_fallback_sha256": "eed0ebe9eab9f0e62a3b1d0c9b0bfb04e41e75833fea2da3a30e68cbdeb0e07b",
   "required_load_order": [
     [
       "local_3842345920.vpk",
@@ -420,7 +421,7 @@
           "id": "2314785668",
           "name": "Survivors Progress",
           "workshop_sha1": "18577316a6a2617f87e21d2cf56ce38afadb6488",
-          "installed_sha256": "937294adc4873e48ce3a05a1d8eaec77cec3a4c66f9d1dd090d22dd5d784e899",
+          "installed_sha256": "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c",
           "default_enabled": true,
           "addonlist_order": 34,
           "menu_title": "Survivor Progress"
@@ -456,7 +457,7 @@
           "id": "3842345920",
           "name": "个人狂热与军狙强化",
           "workshop_sha1": "468941e1e276115c5b446ccec8ca9c78202764df",
-          "installed_sha256": "826b156795abc8b6e4f8cc62f5c68d76d66cab69a34d49d4fc3f92cfd2beb605",
+          "installed_sha256": "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4",
           "default_enabled": true,
           "addonlist_order": 39,
           "menu_title": "个人狂热与军狙强化"

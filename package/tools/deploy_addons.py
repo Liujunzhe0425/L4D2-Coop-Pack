@@ -298,8 +298,16 @@ def migrate_mp5_default(game, check):
 def sync_settings(game, groups, check):
     for group in groups:
         for source in (PACK / group).rglob("*"):
-            if source.is_file() and source.suffix.lower() != ".vpk":
-                sync_bytes(game / source.relative_to(PACK / group), source.read_bytes(), check)
+            if not source.is_file():
+                continue
+            rel = source.relative_to(PACK / group)
+            if source.suffix.lower() != ".vpk" or rel.as_posix() == "addons/coop_eight/arms_fallback.vpk":
+                sync_bytes(game / rel, source.read_bytes(), check)
+    if check and "plugin" in groups:
+        arms_vpk = game / "addons/coop_eight/arms_fallback.vpk"
+        if not arms_vpk.is_file():
+            raise ValueError(f"缺少八人房低优先级袖口回退包：{arms_vpk}")
+        crc_check(arms_vpk, None)
     listen = game / "cfg/listenserver.cfg"
     if not listen.is_file():
         if check:

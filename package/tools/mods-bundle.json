@@ -1,7 +1,7 @@
 {
-  "version": "v2026.12.09",
+  "version": "v2026.12.09.1",
   "asset": "L4D2-Mods-Bundle.zip",
-  "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.09/L4D2-Mods-Bundle.zip",
+  "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.09.1/L4D2-Mods-Bundle.zip",
   "sha256": "763d63828252bb90b446249dc35f1763bb164fc14a5381c66c08c1363180b80d",
   "size": 88754105,
   "count": 73,
@@ -497,7 +497,8 @@
       "group": "plugin",
       "member": "mods/local_3842345920.vpk",
       "sha256": "826b156795abc8b6e4f8cc62f5c68d76d66cab69a34d49d4fc3f92cfd2beb605",
-      "size": 8722
+      "size": 8722,
+      "build": "frenzy"
     },
     "local_3842832775.vpk": {
       "id": "3842832775",

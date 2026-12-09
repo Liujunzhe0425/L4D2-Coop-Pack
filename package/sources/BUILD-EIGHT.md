@@ -10,4 +10,4 @@
 py -3 build_eight.py --scripting "path\to\sourcemod\scripting" --hooks-include "path\to\left4dhooks\scripting\include" --sdk "path\to\hl2sdk-l4d2" --output "build"
 ```
 
-coop_autojoin.smx、coop_survivor_identity.smx 和 coop_team_status.smx 安装到房主游戏的 addons/sourcemod/plugins。coop_team_hud.dll 和配套的 plugin/addons/coop_team_hud.vdf 安装到所有玩家的 addons。安装器会使用玩家自己的游戏文件生成面板资源、核对 SHA-256，并将其纳入对应本地 VPK 的校验。SourcePawn 构建会清理输出中的开发机调试路径。
+coop_autojoin.smx、coop_survivor_identity.smx 和 coop_team_status.smx 安装到房主游戏的 addons/sourcemod/plugins。coop_team_hud.dll 和配套的 plugin/addons/coop_team_hud.vdf 安装到所有玩家的 addons；其中 coop_team_hud.dll 与 coop_team_status.smx 同时负责将每位玩家本地的滑铲、搬起倒地队友、检视武器按键配置上报并按玩家隔离（避免房主改键覆盖队友），以及在第一人称滑铲时自动切至第三人称并在动作结束后切回第一人称。安装器会使用玩家自己的游戏文件生成面板资源（合入 local_2314785668.vpk）以及独立的低优先级配对袖口回退包（addons/coop_eight/arms_fallback.vpk）、核对 SHA-256，由 coop_team_hud.dll 在运行时将其挂载到所有工坊与本地模组 VPK 之后、官方 pak01_dir.vpk 之前。SourcePawn 构建会清理输出中的开发机调试路径。

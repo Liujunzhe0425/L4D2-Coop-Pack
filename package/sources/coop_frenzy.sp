@@ -7,12 +7,12 @@
 
 public Plugin myinfo = {
     name="Co-operative weapon frenzy", author="Local",
-    description="Independent survivor and weapon-entity skill for a listen host", version="1.4"
+    description="Independent survivor and weapon-entity skill for a listen host", version="1.5"
 };
 
 #define SKILL_BUTTON (1 << 24)
 #define ACTIVE_TIME 8.0
-#define COOLDOWN 45.0
+#define COOLDOWN 30.0
 #define FIRE_SPEED 1.35
 #define MELEE_KIND 18
 
@@ -217,7 +217,7 @@ void StartSkill(int c,int w,int ref,int kind,int index,float now) {
         if(now<r.end) return;
         if(now<r.ready) {
             int remaining=RoundToCeil(r.ready-now);
-            SkillNotice(c,NoticeCooldown,melee?1:0,remaining>45?45:remaining);
+            SkillNotice(c,NoticeCooldown,melee?1:0,remaining>30?30:remaining);
             return;
         }
     }

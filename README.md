@@ -1,6 +1,6 @@
 # L4D2 自用合作战役整合包
 
-**v2026.12.09** 适用于 Windows Steam 版《求生之路 2》。房主与队友使用同一版即可开八人本地战役。全套有 73 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。安装后工坊订阅为零。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.09) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
+**v2026.12.09.1** 适用于 Windows Steam 版《求生之路 2》。房主与队友使用同一版即可开八人本地战役。全套有 73 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。安装后工坊订阅为零。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.09.1) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
 
 ## 安装
 
@@ -20,17 +20,19 @@
 ## 和好友开房
 
 1. 房主创建战役大厅，把服务器类型设为「本地服务器」，选图开始。默认四名生还者开局。第 5–8 位好友可以从 Steam 好友列表加入，进房后会自动进入生还者阵营。主动旁观后可输入 `!join` 归队。
-2. 超过四人时补齐另一代角色，模型、头像、语音及第一人称袖口按角色显示。B4B HUD 将本人状态栏留在左下，队友在上方分两列显示，有人离开时收拢。右下保留武器栏。
+2. 超过四人时补齐另一代角色，模型、头像、语音及第一人称袖口按角色显示；自行订阅的角色皮肤袖口始终自动优先于原版八人房配对袖口（即使后续新订阅也无需调整 `addonlist.txt`）。B4B HUD 将本人状态栏留在左下，队友在上方分两列显示，有人离开时收拢。右下保留武器栏。
 3. 在「附加内容」关闭 B4B HUD 并重新进入战役，可使用原版风格的八人队伍面板，白点准星与个人命中反馈继续生效。
 
 ## 武器与动作
 
-- **个人狂热**适用于主武器、手枪和普通近战，榴弹发射器与电锯除外。按 `Q` 或鼠标侧键 5 发动。持续 8 秒，射速或挥击速度为 1.35 倍。适用枪械锁定发动时的弹匣余量。结束后每把武器独立冷却 45 秒。
+- **个人狂热**适用于主武器、手枪和普通近战，榴弹发射器与电锯除外。按 `Q` 或鼠标侧键 5 发动。持续 8 秒，射速或挥击速度为 1.35 倍。适用枪械锁定发动时的弹匣余量。结束后每把武器独立冷却 30 秒。
 - 技能就绪、持续时间和冷却余时通过屏幕中下方居中的无框无图标动态文字气泡提示持有人（原版提示同款字体风格，略小字号，带淡入淡出动效），每条显示 2 秒；主副武器冷却就绪时无论是否持握均会提示。冷却中按技能键可查询余时。击杀提示与连跳气泡各自独立互不遮挡。
-- **滑铲**使用左 Alt。5 秒内可滑三次，第三次之后冷却 8 秒。起滑约 0.3 秒内按空格可接飞踢。
+- **滑铲**默认使用左 Alt（可按各自本地配置修改，房主改键不会影响队友）。在第一人称下发动滑铲会自动切至第三人称过肩视角，滑铲动作结束后自动切回第一人称；原本已在第三人称下发动则保持第三人称不变。5 秒内可滑三次，第三次之后冷却 8 秒。起滑约 0.3 秒内按空格可接飞踢。
 - 手枪、沙鹰、单喷、猎枪、军狙、Scout、AWP 和榴弹发射器支持按住左键持续开火。倒地时可按 3 切投掷物，获救后恢复原副武器。
 
 ## 常用键位
+
+> 所有功能按键均严格按玩家各自本地配置生效（包括 `cfg/coop_friend_keys.cfg` 与 `ems/` 中的滑铲、搬起倒地队友、检视武器按键配置，以及 `!slide keybind` 聊天改键）；房主自行修改按键或配置文件不会覆盖加入房间的队友。
 
 | 键位 | 功能 |
 |---|---|
@@ -92,11 +94,11 @@
 | [Chainsaw Antidrop](https://steamcommunity.com/sharedfiles/filedetails/?id=3560760655)、[Simple Chainsaw Refuel Script](https://steamcommunity.com/sharedfiles/filedetails/?id=3467703130) | 电锯快没油时自动切枪，持锯对普通红油桶按右键加油。 |
 | [Melee Radius Stagger](https://steamcommunity.com/sharedfiles/filedetails/?id=3644260696)、[Melee weapon increased ragdoll knockback](https://steamcommunity.com/sharedfiles/filedetails/?id=3246980935) | 近战可震退周边普感，击杀时大幅击飞尸体。 |
 | [Infinite Shove](https://steamcommunity.com/sharedfiles/filedetails/?id=1424724370) | 右键无限连续推击。 |
-| [Survivors Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=2314785668) | 显示全队当前关卡的路程进度，并在安装时结合本机游戏资源附加 8 人队伍面板控件与角色手臂适配。 |
+| [Survivors Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=2314785668) | 显示全队当前关卡的路程进度，并在安装时结合本机游戏资源附加 8 人队伍面板控件（角色袖口适配独立低优先级挂载，不遮挡玩家自订角色皮肤袖口）。 |
 | [物品高亮（原版材质）Glow Item(Default Textures)](https://steamcommunity.com/sharedfiles/filedetails/?id=3003460579) | 原版材质的医疗、弹药和投掷物在暗处发亮易识别。 |
 | [Riot Shield Unlocker](https://steamcommunity.com/sharedfiles/filedetails/?id=1827847412) | 解锁支持地图中的防暴盾近战。玩《黄昏时刻：后传》等自带专属近战的第三方图若遇近战缺失，全队在「附加内容」暂时取消勾选并重启游戏即可。 |
 | [更多生还者AI功能](https://steamcommunity.com/sharedfiles/filedetails/?id=1968764163) | 强化电脑队友救援、分药与投掷物能力，房主输入 `!botmenu` 可调。 |
-| [个人狂热与军狙强化](https://steamcommunity.com/sharedfiles/filedetails/?id=3842345920) | 长按左键连射 + 按 `Q` 或侧键 5 发动 8 秒个人狂热，枪械及普通近战统一冷却 45 秒（榴弹与电锯除外）。 |
+| [个人狂热与军狙强化](https://steamcommunity.com/sharedfiles/filedetails/?id=3842345920) | 长按左键连射 + 按 `Q` 或侧键 5 发动 8 秒个人狂热，枪械及普通近战统一冷却 30 秒（榴弹与电锯除外）。 |
 | [检视武器 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3566800973) | 第一人称满匣空闲时双按 `R` 检视武器。 |
 | [命中反馈 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3612420662)、[高清动态击杀反馈(HD dynamic Hitmarker)](https://steamcommunity.com/sharedfiles/filedetails/?id=3625063668) | 腰射与开镜的命中、爆头、击杀图标与音效均只提示射手本人。 |
 | [Left 4 Meow](https://steamcommunity.com/sharedfiles/filedetails/?id=3829022697) | 真人加入本地房生还者队伍后自动获得可背医疗物资的猫；`!catbye` 隐藏，`!cat` 召回。 |

@@ -22,6 +22,17 @@ static IVEngineClient *engine;
 static IEngineVGui *view;
 static vgui::IPanel *panels;
 static void *matSystem;
+static void *fileSystem;
+static std::string armFallbackVpk;
+static std::string gameRootDir;
+static std::wstring gameModDir;
+static bool armVpkMounted;
+static UINT_PTR menuWatchId;
+static UINT_PTR slideWatchId;
+static bool slideAutoThird;
+static double slideCamExpires;
+static int reportedSlide = 25, reportedCarry = 262144, reportedInspect = 8192;
+static bool localKeysReported;
 
 static ConVar *drawHud, *hideHud;
 extern "C" IMAGE_DOS_HEADER __ImageBase;
@@ -34,6 +45,306 @@ struct Member { int entity,character,health,temp,state,throwable,medical,pills; 
 static Member roster[8];
 
 static int rendered;
+
+// Retail L4D2 exports VFileSystem018 (filesystem_stdio.dll):
+//   slot 108 (+0x1B0): void RemoveVPKFile(const char *pszName)
+//   slot 109 (+0x1B4): void RepositionOrAddVPKFile(const char *pszName, int addType)
+// Placing addons\coop_eight\arms_fallback.vpk immediately before the official pak01_dir.vpk entries
+// in m_VPKFiles guarantees every enabled addon / Steam Workshop character skin VPK takes priority
+// over paired stock arms, while paired stock arms still override official update/pak01_dir.vpk.
+typedef void (__thiscall *RemoveVpkFn)(void *self, const char *pszName);
+typedef void (__thiscall *RepositionVpkFn)(void *self, const char *pszName, int addType);
+
+static std::string WideToAcpPath(const std::wstring &wpath) {
+    BOOL usedDefault = FALSE;
+    int needed = WideCharToMultiByte(CP_ACP, 0, wpath.c_str(), -1, nullptr, 0, nullptr, &usedDefault);
+    std::wstring chosen = wpath;
+    if (needed <= 1 || usedDefault) {
+        wchar_t shortPath[1024] = {};
+        DWORD slen = GetShortPathNameW(wpath.c_str(), shortPath, 1024);
+        if (slen && slen < 1024) chosen.assign(shortPath, slen);
+        needed = WideCharToMultiByte(CP_ACP, 0, chosen.c_str(), -1, nullptr, 0, nullptr, nullptr);
+        if (needed <= 1) return {};
+    }
+    std::string out(static_cast<size_t>(needed - 1), '\0');
+    if (WideCharToMultiByte(CP_ACP, 0, chosen.c_str(), -1, &out[0], needed, nullptr, nullptr) <= 1) return {};
+    return out;
+}
+
+static void ResolveGameModDir() {
+    if (!gameModDir.empty()) return;
+    wchar_t modPath[1024] = {};
+    DWORD len = GetModuleFileNameW(reinterpret_cast<HMODULE>(&__ImageBase), modPath, 1024);
+    if (!len || len >= 1024) return;
+    std::wstring waddons(modPath, len);
+    size_t slash = waddons.find_last_of(L"\\/");
+    if (slash == std::wstring::npos) return;
+    waddons.resize(slash);
+    size_t s1 = waddons.find_last_of(L"\\/");
+    if (s1 == std::wstring::npos) return;
+    gameModDir = waddons.substr(0, s1);
+}
+
+static void ResolveArmFallbackPaths() {
+    if (!armFallbackVpk.empty() && !gameRootDir.empty()) return;
+    ResolveGameModDir();
+    if (gameModDir.empty()) return;
+    std::wstring wvpk = gameModDir + L"\\addons\\coop_eight\\arms_fallback.vpk";
+    DWORD attr = GetFileAttributesW(wvpk.c_str());
+    if (attr == INVALID_FILE_ATTRIBUTES || (attr & FILE_ATTRIBUTE_DIRECTORY)) return;
+    size_t s2 = gameModDir.find_last_of(L"\\/");
+    if (s2 == std::wstring::npos) return;
+    std::wstring wroot = gameModDir.substr(0, s2);
+    armFallbackVpk = WideToAcpPath(wvpk);
+    gameRootDir = WideToAcpPath(wroot);
+}
+
+static bool ReadSmallTextFile(const std::wstring &path, std::string &out) {
+    out.clear();
+    HANDLE fh = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+        nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (fh == INVALID_HANDLE_VALUE) return false;
+    LARGE_INTEGER sz = {};
+    bool ok = GetFileSizeEx(fh, &sz) && sz.QuadPart > 0 && sz.QuadPart <= 65536;
+    if (ok) {
+        out.resize(static_cast<size_t>(sz.QuadPart));
+        DWORD got = 0;
+        ok = ReadFile(fh, &out[0], static_cast<DWORD>(sz.QuadPart), &got, nullptr) != 0;
+        out.resize(got);
+    }
+    CloseHandle(fh);
+    if (!ok) { out.clear(); return false; }
+    if (out.size() >= 3 && static_cast<unsigned char>(out[0]) == 0xEF &&
+        static_cast<unsigned char>(out[1]) == 0xBB && static_cast<unsigned char>(out[2]) == 0xBF) {
+        out.erase(0, 3);
+    }
+    return true;
+}
+
+static std::string TrimAscii(const std::string &s) {
+    size_t lo = 0, hi = s.size();
+    while (lo < hi && static_cast<unsigned char>(s[lo]) <= ' ') ++lo;
+    while (hi > lo && static_cast<unsigned char>(s[hi - 1]) <= ' ') --hi;
+    return s.substr(lo, hi - lo);
+}
+
+static bool ParseStrictPositiveInt(const std::string &s, int lo, int hi, int &out) {
+    if (s.empty()) return false;
+    size_t i = (s[0] == '+') ? 1 : 0;
+    if (i >= s.size()) return false;
+    long long v = 0;
+    for (; i < s.size(); ++i) {
+        if (s[i] < '0' || s[i] > '9') return false;
+        v = v * 10 + (s[i] - '0');
+        if (v > hi) return false;
+    }
+    if (v < lo) return false;
+    out = static_cast<int>(v);
+    return true;
+}
+
+static bool ParseKeyValueLine(const std::string &rawLine, std::string &key, std::string &val) {
+    std::string line = rawLine;
+    size_t cmt = line.find("//");
+    if (cmt != std::string::npos) line.resize(cmt);
+    size_t eq = line.find('=');
+    if (eq == std::string::npos) return false;
+    key = TrimAscii(line.substr(0, eq));
+    val = TrimAscii(line.substr(eq + 1));
+    return !key.empty() && !val.empty();
+}
+
+static int ReadLocalSlideBit() {
+    ResolveGameModDir();
+    std::string text;
+    if (gameModDir.empty() || !ReadSmallTextFile(gameModDir + L"\\ems\\wabisuke\\slide.cfg", text)) return 25;
+    size_t pos = 0;
+    while (pos < text.size()) {
+        size_t nl = text.find('\n', pos);
+        std::string line = (nl == std::string::npos) ? text.substr(pos) : text.substr(pos, nl - pos);
+        pos = (nl == std::string::npos) ? text.size() : nl + 1;
+        std::string k, v;
+        int bit = 25;
+        if (ParseKeyValueLine(line, k, v) && k == "keybind" && ParseStrictPositiveInt(v, 0, 30, bit))
+            return bit;
+    }
+    return 25;
+}
+
+static int ReadLocalCarryMask() {
+    ResolveGameModDir();
+    std::string text;
+    if (gameModDir.empty() || !ReadSmallTextFile(gameModDir + L"\\ems\\carryincap\\carryincapconfig.txt", text)) return 262144;
+    size_t pos = 0;
+    while (pos < text.size()) {
+        size_t nl = text.find('\n', pos);
+        std::string line = (nl == std::string::npos) ? text.substr(pos) : text.substr(pos, nl - pos);
+        pos = (nl == std::string::npos) ? text.size() : nl + 1;
+        std::string k, v;
+        int mask = 262144;
+        if (ParseKeyValueLine(line, k, v) && k == "grab_button" && ParseStrictPositiveInt(v, 1, 0x7FFFFFFF, mask))
+            return mask;
+    }
+    return 262144;
+}
+
+static int ResolveInspectButtonToken(const std::string &tok) {
+    struct BtnName { const char *name; int mask; };
+    static constexpr BtnName kBtns[] = {
+        { "BUTTON_ATTACK",    1 },        { "BUTTON_JUMP",      2 },
+        { "BUTTON_DUCK",      4 },        { "BUTTON_FORWARD",   8 },
+        { "BUTTON_BACK",      16 },       { "BUTTON_USE",       32 },
+        { "BUTTON_CANCEL",    64 },       { "BUTTON_LEFT",      128 },
+        { "BUTTON_RIGHT",     256 },      { "BUTTON_MOVELEFT",  512 },
+        { "BUTTON_MOVERIGHT", 1024 },     { "BUTTON_SHOVE",     2048 },
+        { "BUTTON_RUN",       4096 },     { "BUTTON_RELOAD",    8192 },
+        { "BUTTON_ALT1",      16384 },    { "BUTTON_ALT2",      32768 },
+        { "BUTTON_SCORE",     65536 },    { "BUTTON_WALK",      131072 },
+        { "BUTTON_SPEED",     131072 },   { "BUTTON_ZOOM",      524288 },
+        { "BUTTON_WEAPON1",   1048576 },  { "BUTTON_WEAPON2",   2097152 },
+        { "BUTTON_BULLRUSH",  4194304 },  { "BUTTON_GRENADE1",  8388608 },
+        { "BUTTON_GRENADE2",  16777216 }, { "BUTTON_LOOKSPIN",  33554432 },
+    };
+    for (const auto &b : kBtns) if (tok == b.name) return b.mask;
+    int num = 0;
+    return ParseStrictPositiveInt(tok, 1, 0x7FFFFFFF, num) ? num : 0;
+}
+
+static int ReadLocalInspectMask() {
+    ResolveGameModDir();
+    std::string text;
+    if (gameModDir.empty() || !ReadSmallTextFile(gameModDir + L"\\ems\\lxc\\inspect_weapon\\settings.txt", text)) return 8192;
+    size_t pos = 0;
+    while (pos < text.size()) {
+        size_t nl = text.find('\n', pos);
+        std::string line = (nl == std::string::npos) ? text.substr(pos) : text.substr(pos, nl - pos);
+        pos = (nl == std::string::npos) ? text.size() : nl + 1;
+        std::string k, v;
+        if (!ParseKeyValueLine(line, k, v) || k != "BindButton") continue;
+        int combined = 0;
+        size_t tp = 0;
+        while (tp < v.size()) {
+            size_t bar = v.find('|', tp);
+            std::string tok = TrimAscii((bar == std::string::npos) ? v.substr(tp) : v.substr(tp, bar - tp));
+            tp = (bar == std::string::npos) ? v.size() : bar + 1;
+            int part = ResolveInspectButtonToken(tok);
+            if (!part) { combined = 0; break; }
+            combined |= part;
+        }
+        if (combined > 0) return combined;
+    }
+    return 8192;
+}
+
+static bool ToggleThirdPersonShoulder() {
+    if (!g_pCVar) return false;
+    ConCommand *cmd = g_pCVar->FindCommand("thirdpersonshoulder");
+    if (!cmd) return false;
+    CCommand args;
+    args.Tokenize("thirdpersonshoulder");
+    cmd->Dispatch(args);
+    return true;
+}
+
+static void StopSlideWatch() {
+    if (slideWatchId && timerWindow) { KillTimer(timerWindow, slideWatchId); slideWatchId = 0; }
+}
+
+static void RestoreSlideCamera(bool forceCvarOff) {
+    StopSlideWatch();
+    if (!slideAutoThird) return;
+    slideAutoThird = false;
+    slideCamExpires = 0;
+    ConVar *tp = g_pCVar ? g_pCVar->FindVar("c_thirdpersonshoulder") : nullptr;
+    if (!tp || !tp->GetBool()) return;
+    if (engine && engine->IsInGame()) {
+        ToggleThirdPersonShoulder();
+    } else if (forceCvarOff) {
+        tp->SetValue(0);
+    }
+}
+
+static void SlideCamCommand(const CCommand &a) {
+    if (!engine || !engine->IsInGame() || !g_pCVar || a.ArgC() < 2) return;
+    int active = atoi(a[1]) != 0 ? 1 : 0;
+    ConVar *tp = g_pCVar->FindVar("c_thirdpersonshoulder");
+    if (!tp) return;
+    if (active) {
+        if (!slideAutoThird) {
+            if (tp->GetBool()) return; // Already in third-person; do not change camera.
+            if (!ToggleThirdPersonShoulder()) return;
+            if (!tp->GetBool()) return;
+            slideAutoThird = true;
+        } else if (!tp->GetBool()) {
+            ToggleThirdPersonShoulder();
+        }
+        slideCamExpires = Plat_FloatTime() + 5.0;
+        if (!slideWatchId && timerWindow) slideWatchId = SetTimer(timerWindow, 4, 200, nullptr);
+    } else {
+        RestoreSlideCamera(false);
+    }
+}
+
+static void CheckSlideCameraWatchdog() {
+    if (!slideAutoThird) { StopSlideWatch(); return; }
+    if (!engine || !engine->IsInGame() || Plat_FloatTime() >= slideCamExpires) {
+        RestoreSlideCamera(true);
+    }
+}
+
+static void ReportLocalKeys() {
+    if (!engine || !engine->IsConnected()) return;
+    reportedSlide = ReadLocalSlideBit();
+    reportedCarry = ReadLocalCarryMask();
+    reportedInspect = ReadLocalInspectMask();
+    localKeysReported = true;
+    char cmd[96];
+    sprintf_s(cmd, "coop_my_keys %d %d %d", reportedSlide, reportedCarry, reportedInspect);
+    engine->ServerCmd(cmd, true);
+}
+
+static void EnsureArmFallbackVpk() {
+    if (!fileSystem) {
+        HMODULE mod = GetModuleHandleW(L"filesystem_stdio.dll");
+        auto create = mod ? reinterpret_cast<CreateInterfaceFn>(GetProcAddress(mod, "CreateInterface")) : nullptr;
+        if (create) fileSystem = create("VFileSystem018", nullptr);
+    }
+    if (!fileSystem) return;
+    ResolveArmFallbackPaths();
+    if (armFallbackVpk.empty() || gameRootDir.empty()) return;
+    void **vtbl = *reinterpret_cast<void***>(fileSystem);
+    auto moveOrAdd = reinterpret_cast<RepositionVpkFn>(vtbl[109]);
+    moveOrAdd(fileSystem, armFallbackVpk.c_str(), 1);
+    static constexpr const char *kStockVpks[] = {
+        "\\update\\pak01",
+        "\\left4dead2_dlc3\\pak01",
+        "\\left4dead2_dlc2\\pak01",
+        "\\left4dead2_dlc1\\pak01",
+        "\\left4dead2\\pak02",
+        "\\left4dead2\\pak01",
+    };
+    for (const char *rel : kStockVpks) {
+        std::string base = gameRootDir + rel;
+        std::string dirFile = base + "_dir.vpk";
+        DWORD attr = GetFileAttributesA(dirFile.c_str());
+        if (attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY)) {
+            moveOrAdd(fileSystem, base.c_str(), 1);
+        }
+    }
+    armVpkMounted = true;
+}
+
+static void ReleaseArmFallbackVpk() {
+    if (armVpkMounted && fileSystem && !armFallbackVpk.empty() && GetModuleHandleW(L"filesystem_stdio.dll")) {
+        void **vtbl = *reinterpret_cast<void***>(fileSystem);
+        auto removeVpk = reinterpret_cast<RemoveVpkFn>(vtbl[108]);
+        removeVpk(fileSystem, armFallbackVpk.c_str());
+    }
+    armVpkMounted = false;
+    fileSystem = nullptr;
+    armFallbackVpk.clear();
+    gameRootDir.clear();
+}
 
 // Retail L4D2 exports VMaterialSystem080 where FindMaterial is at vtable slot 71 (0x11C).
 typedef IMaterial* (__thiscall *FindMaterialFn)(void *self, const char *name, const char *group, bool complain, const char *prefix);
@@ -212,6 +523,7 @@ static void StopClock(){if(clockId){KillTimer(timerWindow,clockId);clockId=0;}}
 static void ClearRoster(){used=0;local=0;ownFace=0;ownArm=0;l4d1Map=false;expires=0;}
 static void ResetLive(){StopClock();ClearRoster();display.Hide();OwnPortrait(0);ApplyArms(0);}
 static void LeaveLevel(){
+    RestoreSlideCamera(true);
     StopSkillNotice();
     ClearRoster();
     ApplyArms(0);
@@ -228,6 +540,8 @@ static void Tick(){
 }
 static LRESULT CALLBACK TimerWindowProc(HWND window,UINT message,WPARAM id,LPARAM data){
     if(message==WM_TIMER && id==2){ExpireSkillNotice();return 0;}
+    if(message==WM_TIMER && id==3){if(engine && !engine->IsInGame() && !engine->IsConnected())EnsureArmFallbackVpk();return 0;}
+    if(message==WM_TIMER && id==4){CheckSlideCameraWatchdog();return 0;}
     if(message==WM_TIMER && clockId && id==clockId){Tick();return 0;}
     return DefWindowProcW(window,message,id,data);
 }
@@ -240,8 +554,10 @@ static bool CreateClockWindow(){
     return timerWindow!=nullptr;
 }
 static void DestroyClockWindow(){
+    RestoreSlideCamera(true);
     StopSkillNotice();
     StopClock();
+    if(menuWatchId && timerWindow){KillTimer(timerWindow,menuWatchId);menuWatchId=0;}
     if(timerWindow){DestroyWindow(timerWindow);timerWindow=nullptr;UnregisterClassW(timerClass,reinterpret_cast<HINSTANCE>(&__ImageBase));}
 }
 static void Receive(const CCommand &a) {
@@ -265,12 +581,17 @@ static void Receive(const CCommand &a) {
     RefreshSkillNotice();display.Refresh();OwnPortrait(face);ApplyArms(arm);if(!clockId)clockId=SetTimer(timerWindow,1,150,nullptr);
 }
 static void Status() { display.Stats();
-    Msg("[coop_team] self=%d roster=%d paints=%d ownFace=%d ownArm=%d",local,used,rendered,ownFace,ownArm);
+    ConVar *tp = g_pCVar ? g_pCVar->FindVar("c_thirdpersonshoulder") : nullptr;
+    Msg("[coop_team] self=%d roster=%d paints=%d ownFace=%d ownArm=%d armFallback=%d keys=%d:%d/%d/%d slideCam=%d/%d",
+        local,used,rendered,ownFace,ownArm,int(armVpkMounted),int(localKeysReported),reportedSlide,reportedCarry,reportedInspect,
+        int(slideAutoThird),tp?int(tp->GetBool()):-1);
     for(int i=0;i<used;i++)if(roster[i].entity!=local)Msg(" %d/%d:%d+%d:%d:%d,%d,%d",roster[i].entity,roster[i].character,
         roster[i].health,roster[i].temp,roster[i].state,roster[i].throwable,roster[i].medical,roster[i].pills);
     Msg("\n");
 }
 static ConCommand receive("coop_team_state",Receive,"Receive a survivor roster from the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
+static ConCommand reportLocalKeys("coop_report_local_keys",ReportLocalKeys,"Report this client's local slide/carry/inspect key configs to the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
+static ConCommand slideCamCmd("coop_slide_cam",SlideCamCommand,"Temporarily switch first-person camera to third-person during quick slide.",FCVAR_SERVER_CAN_EXECUTE);
 static ConCommand status("coop_team_hud_status",Status,"Report this client's displayed roster.");
 class TeamHUD final: public IServerPluginCallbacks {
 public:
@@ -283,16 +604,19 @@ public:
             auto create=mod?reinterpret_cast<CreateInterfaceFn>(GetProcAddress(mod,"CreateInterface")):nullptr;
             if(create)matSystem=create("VMaterialSystem080",nullptr);
         }
+        fileSystem=factory("VFileSystem018",nullptr);
         if(!engine||!view||!panels)return false;
         ConnectTier1Libraries(&factory,1);
         if(!g_pCVar || !CreateClockWindow()){DisconnectTier1Libraries();return false;}
+        EnsureArmFallbackVpk();
+        menuWatchId=SetTimer(timerWindow,3,1000,nullptr);
         drawHud=g_pCVar->FindVar("cl_drawhud");hideHud=g_pCVar->FindVar("hidehud");ConVar_Register();return true;
     }
     // During engine shutdown VGUI and MaterialSystem may already be torn down.
-    void Unload() override{DestroyClockWindow();ClearRoster();armsModified=false;matSystem=nullptr;engine=nullptr;view=nullptr;panels=nullptr;ConVar_Unregister();DisconnectTier1Libraries();}
+    void Unload() override{DestroyClockWindow();ClearRoster();ReleaseArmFallbackVpk();gameModDir.clear();localKeysReported=false;armsModified=false;matSystem=nullptr;engine=nullptr;view=nullptr;panels=nullptr;ConVar_Unregister();DisconnectTier1Libraries();}
     void GameFrame(bool) override{} void Pause() override{} void UnPause() override{}
-    const char* GetPluginDescription() override{return "Co-op team HUD, B4B and arms 2.3";}
-    void LevelInit(const char*) override{LeaveLevel();} void LevelShutdown() override{LeaveLevel();}
+    const char* GetPluginDescription() override{return "Co-op team HUD, B4B, arms, key isolation and slide cam 2.6";}
+    void LevelInit(const char*) override{EnsureArmFallbackVpk();LeaveLevel();} void LevelShutdown() override{LeaveLevel();}
     void ServerActivate(edict_t*,int,int) override{} void ClientActive(edict_t*) override{} void ClientDisconnect(edict_t*) override{}
     void ClientPutInServer(edict_t*,const char*) override{} void SetCommandClient(int) override{} void ClientSettingsChanged(edict_t*) override{}
     PLUGIN_RESULT ClientConnect(bool*,edict_t*,const char*,const char*,char*,int) override{return PLUGIN_CONTINUE;}

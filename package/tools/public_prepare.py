@@ -174,7 +174,7 @@ def fetch(cache: Path, url: str, expected: str, *, label: str = "", resumable: b
     return cache
 
 
-def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path, *, plugins_only: bool = False):
+def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path, *, plugins_only: bool = False, arm_fallback_sha256: str = ""):
     import native_resource
     if game is None:
         raise ValueError("未指定 App 550 游戏目录。")
@@ -206,6 +206,7 @@ def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path,
                         game,
                         b4b=(build_kind == "b4b"),
                         hitmarker=(build_kind == "hitmarker"),
+                        frenzy=(build_kind == "frenzy"),
                     )
                     if checksum_file(built) != item["installed_sha256"]:
                         raise ValueError(f"{name} 成品校验失败，请在 Steam 验证游戏文件完整性后重试。")
@@ -229,6 +230,13 @@ def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path,
             target.parent.mkdir(parents=True, exist_ok=True)
             atomic(target, data)
 
+    if "2314785668" in items:
+        arms_target = pack / "plugin/addons/coop_eight/arms_fallback.vpk"
+        if not (arms_target.is_file() and arm_fallback_sha256 and checksum_file(arms_target) == arm_fallback_sha256):
+            native_resource.build_arm_fallback(arms_target, game)
+            if arm_fallback_sha256 and checksum_file(arms_target) != arm_fallback_sha256:
+                raise ValueError("arms_fallback.vpk 成品校验失败，请在 Steam 验证游戏文件完整性后重试。")
+
 
 def materialize(pack: Path, shared_cache: Path, *, plugins_only: bool = False, host: bool = True, game: Path = None):
     sys.path.insert(0, str(pack / "tools"))
@@ -240,7 +248,8 @@ def materialize(pack: Path, shared_cache: Path, *, plugins_only: bool = False, h
             continue
         for item in collection["items"]:
             items.setdefault(item["id"], (group, item))
-    localized_mods(pack, shared_cache, items, bundle_meta, game, plugins_only=plugins_only)
+    localized_mods(pack, shared_cache, items, bundle_meta, game, plugins_only=plugins_only,
+                   arm_fallback_sha256=manifest.get("arm_fallback_sha256", ""))
 
     if host:
         downloads = json.loads((pack / "tools/host-sources.json").read_text("utf-8"))["downloads"]
