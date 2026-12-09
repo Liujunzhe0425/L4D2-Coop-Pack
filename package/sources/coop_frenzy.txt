@@ -1,0 +1,16 @@
+"Games"
+{
+    "left4dead2"
+    {
+        "Offsets"
+        {
+            // Burst deadlines documented by LuxLuma/Weapon_Handling_API.
+            // The gun skill checks all three timestamps against the actual native shot.
+            "CRifle_Desert::BurstTimes_StartOffset"
+            {
+                "windows" "6128"
+                "linux"   "6132"
+            }
+        }
+    }
+}

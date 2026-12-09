@@ -1,0 +1,16 @@
+[
+  {
+    "name": "mmsource-1.12.0-git1225-windows.zip",
+    "file": "host/frameworks/mmsource-1.12.0-git1225-windows.zip",
+    "release": "https://github.com/alliedmodders/metamod-source/releases/tag/1.12.0.1225",
+    "download": "https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1225/mmsource-1.12.0-git1225-windows.zip",
+    "sha256": "568ad163a8bd48d9451193fb87aae4c790870bc1102f427e693635f5bea2c1a4"
+  },
+  {
+    "name": "sourcemod-1.12.0-git7246-windows.zip",
+    "file": "host/frameworks/sourcemod-1.12.0-git7246-windows.zip",
+    "release": "https://github.com/alliedmodders/sourcemod/releases/tag/1.12.0.7246",
+    "download": "https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7246/sourcemod-1.12.0-git7246-windows.zip",
+    "sha256": "564a50bca4cee553284ba63adfb9fc4049cb3acbc813b94c753e97da4b9a5309"
+  }
+]

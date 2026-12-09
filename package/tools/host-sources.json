@@ -1,0 +1,181 @@
+{
+  "downloads": [
+    {
+      "name": "mmsource-1.12.0-git1225-windows.zip",
+      "url": "https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1225/mmsource-1.12.0-git1225-windows.zip",
+      "source": "https://github.com/alliedmodders/metamod-source/releases/tag/1.12.0.1225",
+      "kind": "file",
+      "sha256": "568ad163a8bd48d9451193fb87aae4c790870bc1102f427e693635f5bea2c1a4",
+      "files": [
+        {
+          "member": null,
+          "target": "host/frameworks/mmsource-1.12.0-git1225-windows.zip",
+          "sha256": "568ad163a8bd48d9451193fb87aae4c790870bc1102f427e693635f5bea2c1a4"
+        }
+      ]
+    },
+    {
+      "name": "sourcemod-1.12.0-git7246-windows.zip",
+      "url": "https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7246/sourcemod-1.12.0-git7246-windows.zip",
+      "source": "https://github.com/alliedmodders/sourcemod/releases/tag/1.12.0.7246",
+      "kind": "file",
+      "sha256": "564a50bca4cee553284ba63adfb9fc4049cb3acbc813b94c753e97da4b9a5309",
+      "files": [
+        {
+          "member": null,
+          "target": "host/frameworks/sourcemod-1.12.0-git7246-windows.zip",
+          "sha256": "564a50bca4cee553284ba63adfb9fc4049cb3acbc813b94c753e97da4b9a5309"
+        }
+      ]
+    },
+    {
+      "name": "L4DToolZ 2.5.1",
+      "source": "https://github.com/lakwsh/l4dtoolz/releases/tag/2.5.1",
+      "url": "https://github.com/lakwsh/l4dtoolz/releases/download/2.5.1/l4dtoolz-2.5.1-main.zip",
+      "kind": "zip-members",
+      "sha256": "86c5461a69fd756b8c90d48553a7111a3d7814012aa0bd3c510aae5591fb1049",
+      "files": [
+        {
+          "member": "l4dtoolz.dll",
+          "target": "host/addons/l4dtoolz.dll",
+          "sha256": "7912278d9b3c5f15042c6ca78ebfbdac654d871974f3e5b7164f4d5b194a3003"
+        },
+        {
+          "member": "l4dtoolz.vdf",
+          "target": "host/addons/l4dtoolz.vdf",
+          "sha256": "ccb55de3ce3bc504c956c6ffd0c3062159a06b925882753eead79db0656befe7"
+        }
+      ]
+    },
+    {
+      "name": "left4dhooks.l4d1.cfg",
+      "kind": "file",
+      "sha256": "c63e8228eb06bcad8ce4152e34a25b22206ab0d7ecc5032c7e21087a7b2b4b63",
+      "source": "https://github.com/SilvDev/Left4DHooks/blob/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/data/left4dhooks.l4d1.cfg",
+      "url": "https://raw.githubusercontent.com/SilvDev/Left4DHooks/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/data/left4dhooks.l4d1.cfg",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/data/left4dhooks.l4d1.cfg",
+          "sha256": "c63e8228eb06bcad8ce4152e34a25b22206ab0d7ecc5032c7e21087a7b2b4b63"
+        }
+      ]
+    },
+    {
+      "name": "left4dhooks.l4d2.cfg",
+      "kind": "file",
+      "sha256": "fecbe6d63e7736a49f6fa721d91ac71537da6e6f78870359584ede5eed2a3451",
+      "source": "https://github.com/SilvDev/Left4DHooks/blob/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/data/left4dhooks.l4d2.cfg",
+      "url": "https://raw.githubusercontent.com/SilvDev/Left4DHooks/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/data/left4dhooks.l4d2.cfg",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/data/left4dhooks.l4d2.cfg",
+          "sha256": "fecbe6d63e7736a49f6fa721d91ac71537da6e6f78870359584ede5eed2a3451"
+        }
+      ]
+    },
+    {
+      "name": "left4dhooks.l4d1.txt",
+      "kind": "file",
+      "sha256": "64de14da318868b8920e558aada53db72fda40d8d772aa13c9545ee62aa9aa54",
+      "source": "https://github.com/SilvDev/Left4DHooks/blob/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/gamedata/left4dhooks.l4d1.txt",
+      "url": "https://raw.githubusercontent.com/SilvDev/Left4DHooks/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/gamedata/left4dhooks.l4d1.txt",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/gamedata/left4dhooks.l4d1.txt",
+          "sha256": "64de14da318868b8920e558aada53db72fda40d8d772aa13c9545ee62aa9aa54"
+        }
+      ]
+    },
+    {
+      "name": "left4dhooks.l4d2.txt",
+      "kind": "file",
+      "sha256": "32fa521bb018c1e949d5cee2b4c7edeebbf5dcb31f56422d38be9ad409fb8e29",
+      "source": "https://github.com/SilvDev/Left4DHooks/blob/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/gamedata/left4dhooks.l4d2.txt",
+      "url": "https://raw.githubusercontent.com/SilvDev/Left4DHooks/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/gamedata/left4dhooks.l4d2.txt",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/gamedata/left4dhooks.l4d2.txt",
+          "sha256": "32fa521bb018c1e949d5cee2b4c7edeebbf5dcb31f56422d38be9ad409fb8e29"
+        }
+      ]
+    },
+    {
+      "name": "left4dhooks.smx",
+      "kind": "file",
+      "sha256": "c3aebae9673ce03d40c60a759797f2378c0cd466cfc1f34417b54d35bb96707f",
+      "source": "https://github.com/SilvDev/Left4DHooks/blob/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/plugins/left4dhooks.smx",
+      "url": "https://raw.githubusercontent.com/SilvDev/Left4DHooks/f90ae5e62228e0b7baf12cda922e3fd40db844f4/sourcemod/plugins/left4dhooks.smx",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/plugins/left4dhooks.smx",
+          "sha256": "c3aebae9673ce03d40c60a759797f2378c0cd466cfc1f34417b54d35bb96707f"
+        }
+      ]
+    },
+    {
+      "name": "l4dmultislots.smx",
+      "kind": "file",
+      "sha256": "a05a58dd824278e97b32714d0075e34da168b4d9ff91fb7a4d67d9a81126155f",
+      "source": "https://github.com/fbef0102/L4D1_2-Plugins/blob/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4dmultislots/plugins/l4dmultislots.smx",
+      "url": "https://raw.githubusercontent.com/fbef0102/L4D1_2-Plugins/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4dmultislots/plugins/l4dmultislots.smx",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/plugins/l4dmultislots.smx",
+          "sha256": "a05a58dd824278e97b32714d0075e34da168b4d9ff91fb7a4d67d9a81126155f"
+        }
+      ]
+    },
+    {
+      "name": "l4dmultislots.phrases.txt",
+      "kind": "file",
+      "sha256": "a0cc3bbbddbcd296a95c912341a28b2703557a8333b91aa2940a7a0e902aca51",
+      "source": "https://github.com/fbef0102/L4D1_2-Plugins/blob/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4dmultislots/translations/l4dmultislots.phrases.txt",
+      "url": "https://raw.githubusercontent.com/fbef0102/L4D1_2-Plugins/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4dmultislots/translations/l4dmultislots.phrases.txt",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/translations/l4dmultislots.phrases.txt",
+          "sha256": "a0cc3bbbddbcd296a95c912341a28b2703557a8333b91aa2940a7a0e902aca51"
+        }
+      ]
+    },
+    {
+      "name": "l4d_CreateSurvivorBot.smx",
+      "kind": "file",
+      "sha256": "e73f1d67af5217466496a49fdd605df067575e11ace7a709d3932b350d7662a4",
+      "source": "https://github.com/fbef0102/L4D1_2-Plugins/blob/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4d_CreateSurvivorBot/plugins/l4d_CreateSurvivorBot.smx",
+      "url": "https://raw.githubusercontent.com/fbef0102/L4D1_2-Plugins/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4d_CreateSurvivorBot/plugins/l4d_CreateSurvivorBot.smx",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/plugins/l4d_CreateSurvivorBot.smx",
+          "sha256": "e73f1d67af5217466496a49fdd605df067575e11ace7a709d3932b350d7662a4"
+        }
+      ]
+    },
+    {
+      "name": "l4d_CreateSurvivorBot.txt",
+      "kind": "file",
+      "sha256": "58e63079f02ce88a85d04ad2df7ba6be4c008c2722d6800439a68617cde6774c",
+      "source": "https://github.com/fbef0102/L4D1_2-Plugins/blob/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4d_CreateSurvivorBot/gamedata/l4d_CreateSurvivorBot.txt",
+      "url": "https://raw.githubusercontent.com/fbef0102/L4D1_2-Plugins/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2/l4d_CreateSurvivorBot/gamedata/l4d_CreateSurvivorBot.txt",
+      "files": [
+        {
+          "member": null,
+          "target": "host/addons/sourcemod/gamedata/l4d_CreateSurvivorBot.txt",
+          "sha256": "58e63079f02ce88a85d04ad2df7ba6be4c008c2722d6800439a68617cde6774c"
+        }
+      ]
+    }
+  ],
+  "development": {
+    "source_sdk": "https://github.com/alliedmodders/hl2sdk/tree/ee978cde412bb8720453f1f89e5748ec1449a4b3",
+    "sourcepawn_compiler": "SourceMod 1.12.0.7246"
+  }
+}

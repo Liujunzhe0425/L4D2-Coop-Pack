@@ -1,0 +1,3 @@
+LowAmmoSoundCue 1
+EmptyAmmoSoundCue 1
+DryFiringSoundCue 1

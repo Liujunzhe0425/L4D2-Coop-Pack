@@ -1,0 +1,720 @@
+{
+  "app_id": 550,
+  "steam_collection_id": "3852395318",
+  "steam_collection_name": "自用整合包",
+  "required_load_order": [
+    [
+      "local_3842345920.vpk",
+      "local_2848399287.vpk"
+    ],
+    [
+      "local_3229160997.vpk",
+      "local_3612420662.vpk"
+    ],
+    [
+      "local_3229160997.vpk",
+      "local_2907351748.vpk"
+    ],
+    [
+      "local_3229160997.vpk",
+      "local_2314785668.vpk"
+    ]
+  ],
+  "collections": {
+    "plugin": {
+      "id": "3852395318",
+      "storage": "localized",
+      "keep_subscription": false,
+      "items": [
+        {
+          "id": "3576304760",
+          "name": "Revive Boost",
+          "workshop_sha1": "dd3d506f8250f8ac4118164afd2e092543c15ce5",
+          "installed_sha256": "abbc461e9027cbb6859f45749c0849d712d528b503b2b81c23b26d725bf9590a",
+          "default_enabled": true,
+          "addonlist_order": 61,
+          "menu_title": "被扶起后加速"
+        },
+        {
+          "id": "2871020083",
+          "name": "AI Stagger Claw Fix VScript",
+          "workshop_sha1": "9970dc25fc41640d9d7564ab9ef5ff379556c2e5",
+          "installed_sha256": "72b6f6c302229adfbb902446f936bb977d377605a05754dfaa1d49df0ec79633",
+          "default_enabled": true,
+          "addonlist_order": 5,
+          "menu_title": "AI Stagger Claw Fix VScript"
+        },
+        {
+          "id": "3777098698",
+          "name": "Glory Kill",
+          "workshop_sha1": "979164b5ea69a8dfd814dd02be769bc3ec978e94",
+          "installed_sha256": "c9bbda05fe0a50bc5d8686e4bb7038c88eb67ea40f32555471450aa9f4cb45a7",
+          "default_enabled": true,
+          "addonlist_order": 6,
+          "menu_title": "Glory Kill"
+        },
+        {
+          "id": "3322300698",
+          "name": "血量显示 MOD 修正增强版",
+          "workshop_sha1": "08afb9cc193a389a6a8949d4e5c47ca91e955157",
+          "installed_sha256": "7aca9ee9a13903894ec17e542422d10df023a5d83c7aa3f2393198a44b4241c7",
+          "default_enabled": true,
+          "addonlist_order": 8,
+          "menu_title": "血量显示 MOD 修正增强版",
+          "replaces": [
+            "2378181958"
+          ]
+        },
+        {
+          "id": "1965453299",
+          "name": "脚本mod文件前置",
+          "workshop_sha1": "8feb8d540045957e4beaf5dbb9af101e37543685",
+          "installed_sha256": "d87147a7be1e235f9047e628da293e3a11d0555138193b5b18a5fbd912b24dde",
+          "default_enabled": true,
+          "addonlist_order": 7,
+          "menu_title": "SomeScriptsLib"
+        },
+        {
+          "id": "1961515847",
+          "name": "自动连跳MOD",
+          "workshop_sha1": "3aa6cf8ee08271d9a409356c7dc59cc29c3e7586",
+          "installed_sha256": "1ac4f13cabd02e2d641ba6515f8d30c7320eb4b104fb97d426a21e6056755305",
+          "default_enabled": true,
+          "addonlist_order": 42,
+          "menu_title": "AutoBhop自动连跳"
+        },
+        {
+          "id": "3577533909",
+          "name": "连跳显示速度(气泡版)",
+          "workshop_sha1": "d0cda8ea1fe49f232c219e180a36ee1950a2ee83",
+          "installed_sha256": "a8cb7bd2b02e2f70e58fa34640cea71efb3ce760380244411da01b93f629a3e2",
+          "default_enabled": true,
+          "addonlist_order": 43,
+          "menu_title": "连跳速度显示(气泡版)"
+        },
+        {
+          "id": "3704275281",
+          "name": "Restore Checkpoint System v2",
+          "workshop_sha1": "652371473e9109eb2206c4377f487cc3fe519f11",
+          "installed_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
+          "default_enabled": true,
+          "addonlist_order": 10,
+          "menu_title": "Restore Checkpoint System v2026-09-24"
+        },
+        {
+          "id": "3806184599",
+          "name": "Boomer death attracts commons",
+          "workshop_sha1": "ae886f400201f0ff7add4d9115a4ac82a7fbc934",
+          "installed_sha256": "72767c9f1858034b79028f7e21d13ad5a1ccf8bfe930cb27d9aa87a2a8abfab3",
+          "default_enabled": true,
+          "addonlist_order": 70,
+          "menu_title": "胖子死亡吸引普感"
+        },
+        {
+          "id": "3789560943",
+          "name": "Smoker Tongue Cut Trainer & Timing Aid",
+          "workshop_sha1": "4a6df33d25234f231f6041318296036618de681d",
+          "installed_sha256": "f62c20eb9e5f1f50d3ac94ef8efc77facc4f8564bca0d58c2937e5cdf440adf3",
+          "default_enabled": true,
+          "addonlist_order": 11,
+          "menu_title": "Smoker Tongue Cut System"
+        },
+        {
+          "id": "3663949926",
+          "name": "[VSCRIPT] Trailer-Accurate Tank",
+          "workshop_sha1": "9fbd4864d5cb6dd02a51c572b10469e7570d242c",
+          "installed_sha256": "2a353764e0ac7fa70b347cc62e1eabdd00ef699bc433a58bc5d7f4137fac5b78",
+          "default_enabled": true,
+          "addonlist_order": 12,
+          "menu_title": "The Tank who doesnt like ANYTHING"
+        },
+        {
+          "id": "3842832775",
+          "name": "移除受击跳跃冷却",
+          "workshop_sha1": "0863ffc24c4e85519f733e988df7f9df626c0c42",
+          "installed_sha256": "85ee7820131a146b0aa98ff8c8bf573ba6bb9916f65698e1cf7fb0a2e99e654e",
+          "default_enabled": true,
+          "addonlist_order": 13,
+          "menu_title": "Attacked allows for immediate jumping"
+        },
+        {
+          "id": "3712601191",
+          "name": "Simple Wall & Object Climbing",
+          "workshop_sha1": "39d8a1d283fab15f25798f7a8fc2bb12d94411cf",
+          "installed_sha256": "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d",
+          "default_enabled": true,
+          "addonlist_order": 14,
+          "menu_title": "Climb Walls"
+        },
+        {
+          "id": "3636175261",
+          "name": "Wabisuke Shared Library",
+          "workshop_sha1": "8f489bd6384ab33723c8360694126f9f68b137e9",
+          "installed_sha256": "9f8f311028fe77d4515e59d5713fea645bbbfdcd13c342df1052b64033a5ef09",
+          "default_enabled": true,
+          "addonlist_order": 52,
+          "menu_title": "Wabisuke Shared Library"
+        },
+        {
+          "id": "3654144966",
+          "name": "Dropkick + Quick Slide",
+          "workshop_sha1": "8e0b93a21548744c0d8a8c3999261782173538ea",
+          "installed_sha256": "caff443e9a19d85bc42d3e264c5a5d716b0f4e10bc2694d8b41b00f050fe0c34",
+          "default_enabled": true,
+          "addonlist_order": 53,
+          "menu_title": "Quick Slide + Dropkick"
+        },
+        {
+          "id": "3319861107",
+          "name": "取消幸存者碰撞(push)",
+          "workshop_sha1": "be0b306ed7ac5bca62741acdde7288968a079a79",
+          "installed_sha256": "a6f1ea497479e4f041863aca80edfa5191e390a7d7e3756882559f6c751f8240",
+          "default_enabled": true,
+          "addonlist_order": 15,
+          "menu_title": "No Survivor collision"
+        },
+        {
+          "id": "3841737618",
+          "name": "[VScript] Animation Fixer",
+          "workshop_sha1": "9ae457c526a28048fc7303b7211caf58afeb8ecd",
+          "installed_sha256": "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a",
+          "default_enabled": true,
+          "addonlist_order": 72,
+          "menu_title": "幸存者动作修复"
+        },
+        {
+          "id": "3253831949",
+          "name": "[脚本] 玩家爬梯开枪",
+          "workshop_sha1": "35126cd6451eca5f150030e5a779f6558160f1ee",
+          "installed_sha256": "5085ffe5abb149d01a9a24aa7f187b92483f0c51a66bcf2225ddeb93d11cb635",
+          "default_enabled": true,
+          "addonlist_order": 57,
+          "menu_title": "玩家爬梯开枪"
+        },
+        {
+          "id": "3629419023",
+          "name": "Ladder Animation Fix",
+          "workshop_sha1": "a73d71371d9fcf38dffc3fef3e02f1072e4e6c24",
+          "installed_sha256": "85aa935c59b5ced3fb1d8ac84e97afcab2b570e67284039ba2b9c19050ef60f3",
+          "default_enabled": true,
+          "addonlist_order": 67,
+          "menu_title": "第三人称爬梯动作修复"
+        },
+        {
+          "id": "3260360794",
+          "name": "Sniper Bolt Animation VScript",
+          "workshop_sha1": "659ffed6abb25899cf47921e4228a99c795c5545",
+          "installed_sha256": "d4266ba9272825c64eb962ea235c26b5159fe28f77c7bc419d03dd9bfcb7afd5",
+          "default_enabled": true,
+          "addonlist_order": 16,
+          "menu_title": "Sniper Bolt Animation VScript"
+        },
+        {
+          "id": "3123223144",
+          "name": "Third-person Empty Pistol Reload Fix script",
+          "workshop_sha1": "3311a9923fcede7a00789a947d8fc2051597a7e6",
+          "installed_sha256": "355309da5bac0f4dcbb6628ebfd2b456cccfbe63d5abf8fc68e3a292c26e824c",
+          "default_enabled": true,
+          "addonlist_order": 17,
+          "menu_title": "Empty Pistol Reload Fix"
+        },
+        {
+          "id": "2471880321",
+          "name": "ThirdPerson Flashlight Fix [V3] (LOCAL SERVERS ONLY)",
+          "workshop_sha1": "06e7c1aca6cae7200ff7e15c98a3bd80714cbbe9",
+          "installed_sha256": "3f41851e8a7f8aca6111b6818849d4adc6157a21593e9ff1accafc23f6a4119b",
+          "default_enabled": true,
+          "addonlist_order": 18,
+          "menu_title": "第三人称手电方向修复"
+        },
+        {
+          "id": "2863006488",
+          "name": "INSTANT_WORLDMODEL_TURNRATE",
+          "workshop_sha1": "5be3d1918ea92a5394795f5af2fe825104e7e5c7",
+          "installed_sha256": "2ab69c012e1ccb65219749202a33ecca482d7e6143b89f2ce73c2c7b42975fcd",
+          "default_enabled": true,
+          "addonlist_order": 19,
+          "menu_title": "第三人称模型即时转向"
+        },
+        {
+          "id": "3628580986",
+          "name": "Third Person Aim Fix [Extend]",
+          "workshop_sha1": "8925e814bf10746f53b62f728599cf8579fa2098",
+          "installed_sha256": "cd4ddb0bbcf706cabf545b0a739a5683b5d86fbf836a23452407c3e004eb1da3",
+          "default_enabled": true,
+          "addonlist_order": 20,
+          "menu_title": "Third-person [Extend]"
+        },
+        {
+          "id": "3647734754",
+          "name": "Third Person Aim Fix [Type C]",
+          "workshop_sha1": "397d5548aadeb278c51af654decb9dd9bb1910eb",
+          "installed_sha256": "55b0f16c58dd887d4f8bac498cd26eb0f67b27e3232f7e399d2004a8f19dc461",
+          "default_enabled": true,
+          "addonlist_order": 21,
+          "menu_title": "Third-person Aim Fix [Type C] TEST"
+        },
+        {
+          "id": "3845148587",
+          "name": "[Vscript] Keep Primary on Empty Ammo",
+          "workshop_sha1": "2d3f7a0ce7cac3b098efb7f2090739004b519847",
+          "installed_sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
+          "default_enabled": true,
+          "addonlist_order": 22,
+          "menu_title": "Keep Primary on Empty Ammo Vscript"
+        },
+        {
+          "id": "3335801601",
+          "name": "Keep Ammo On Reload VScript",
+          "workshop_sha1": "35df154d8baf9b6d378484b65a7c56e41b9f3c25",
+          "installed_sha256": "023142c35d53a1cd75a9b7d90ad0c6ad8a59bb69148c0368735c81e399e9150f",
+          "default_enabled": true,
+          "addonlist_order": 29,
+          "menu_title": "Keep ammo on reload VScript"
+        },
+        {
+          "id": "3480207636",
+          "name": "Refill M60 and Grenade Launcher From Ammo Piles",
+          "workshop_sha1": "e885410825a7b68a8449c304dd40b15ec2fc3a66",
+          "installed_sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288",
+          "default_enabled": true,
+          "addonlist_order": 35,
+          "menu_title": "Refill M60 And Grenade Launcher Ammo"
+        },
+        {
+          "id": "3800907431",
+          "name": "Rocket Jumping [VSCRIPT]",
+          "workshop_sha1": "bc27a0d87aa4f2a43b61b811d04cc06941b7e7d7",
+          "installed_sha256": "4fb1d19bc48dcf900f739dac5e15b7f5d0e72d35cd05d120ec31427920d5db66",
+          "default_enabled": true,
+          "addonlist_order": 69,
+          "menu_title": "榴弹发射器火箭跳"
+        },
+        {
+          "id": "769926798",
+          "name": "Admin Menu 简体中文",
+          "workshop_sha1": "2c17b55e023f2c6ea828e2b5f02c8c8120420043",
+          "installed_sha256": "9d134026fa820629f8e798ba5041a886b7bdf960bdfd2f642b0a5a9d0bdcc625",
+          "default_enabled": true,
+          "addonlist_order": 23,
+          "menu_title": "Admin Menu 简体中文 201806"
+        },
+        {
+          "id": "214630948",
+          "name": "Admin System",
+          "workshop_sha1": "dc66079ab20efeac9d7ad5c8eaa677731bc4f51a",
+          "installed_sha256": "0e683dc1d70d07214f23c232245924e73c295505a7c0a6aece02ae9023f9fe38",
+          "default_enabled": true,
+          "addonlist_order": 36,
+          "menu_title": "Admin System"
+        },
+        {
+          "id": "3781111297",
+          "name": "[VScript] Droppable Weapons and Items",
+          "workshop_sha1": "ceff8723362ce16fef4fbf8a86c886546870e477",
+          "installed_sha256": "b955adcfb13666f1467beba4907bcd0013afb17614ad787d9a18d47cf47bd8e6",
+          "default_enabled": true,
+          "addonlist_order": 24,
+          "menu_title": "Droppable Weapons and Items"
+        },
+        {
+          "id": "2410233860",
+          "name": "【L4D2】战役8人插件",
+          "workshop_sha1": "f8046d783407f0d144c1585e9bf2ab109b62cfb8",
+          "installed_sha256": "c64ae1dee0bb6efcb1a837e0b6fe422e4b030aaf3c40eacf0efd7d1a808e852b",
+          "default_enabled": true,
+          "addonlist_order": 25,
+          "menu_title": "8 Slots Lobby Mod"
+        },
+        {
+          "id": "3138124345",
+          "name": "去除队友伤害 No Friendly Fire",
+          "workshop_sha1": "4a5223ca4b4de6f2901b0f655dd2317222d38cd8",
+          "installed_sha256": "7643e06412a3e277668f564168f6b875f0b6bc79aedffac1ae8a29e638759998",
+          "default_enabled": true,
+          "addonlist_order": 26,
+          "menu_title": "去除队友伤害 No Friendly Fire"
+        },
+        {
+          "id": "3731722570",
+          "name": "Grab and carry incapacitated survivors!",
+          "workshop_sha1": "b1abf55f27c40e2cc4877e6b16ebce44a1353c24",
+          "installed_sha256": "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703",
+          "default_enabled": true,
+          "addonlist_order": 68,
+          "menu_title": "搬运倒地队友"
+        },
+        {
+          "id": "1424839258",
+          "name": "Survivor Crawling",
+          "workshop_sha1": "9328d16924bf03aa9637cf6fea6e900f1577d460",
+          "installed_sha256": "9af6732730e5e033d41e197da491bd4be4ab58710795704703bca71b0c954f09",
+          "default_enabled": true,
+          "addonlist_order": 27,
+          "menu_title": "Survivor Crawling"
+        },
+        {
+          "id": "3423884475",
+          "name": "Use Grenades While Incapped",
+          "workshop_sha1": "40ce7f69f2bbdeb8c8a6bede83917e0cd92031ef",
+          "installed_sha256": "c22ededeb79e00db1478d65081f41a45bf5be5abf2fc6f9e011b2f49822b8048",
+          "default_enabled": true,
+          "addonlist_order": 44,
+          "menu_title": "Use Grenades While Incapped"
+        },
+        {
+          "id": "2638628508",
+          "name": "Contextual Ping System",
+          "workshop_sha1": "c44d36ef63c1f51cd32db6ce25627cd5b397018e",
+          "installed_sha256": "a6469054a4445e009d7e3a7445803c2fb5dbba1332ad06a43064abc00d37647e",
+          "default_enabled": true,
+          "addonlist_order": 28,
+          "menu_title": "Contextual Ping System"
+        },
+        {
+          "id": "3560760655",
+          "name": "Chainsaw Antidrop",
+          "workshop_sha1": "e7793bf63292b78052bc61af148a4c2ac2b55070",
+          "installed_sha256": "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f",
+          "default_enabled": true,
+          "addonlist_order": 30,
+          "menu_title": "Chainsaw Antidrop"
+        },
+        {
+          "id": "3467703130",
+          "name": "Simple Chainsaw Refuel Script",
+          "workshop_sha1": "7a672194f0b9096175f6af3e6f6fd71f4ee9bf0f",
+          "installed_sha256": "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10",
+          "default_enabled": true,
+          "addonlist_order": 31,
+          "menu_title": "Simple Chainsaw Refuel"
+        },
+        {
+          "id": "3644260696",
+          "name": "Melee Radius Stagger",
+          "workshop_sha1": "7b676e0f7d6bace449586cd8d08dbe59f45653fc",
+          "installed_sha256": "4032cee3c24a2ece2953af6c27367b77e2060c9b3252494516ef5e3ae823c90b",
+          "default_enabled": true,
+          "addonlist_order": 32,
+          "menu_title": "Melee Radius Stagger"
+        },
+        {
+          "id": "3246980935",
+          "name": "Melee weapon increased ragdoll knockback",
+          "workshop_sha1": "89ac537991beca28539038f54f5c5a35d0930f6f",
+          "installed_sha256": "5fb0269852e6062d5ac4832fc98d979a6b0ff47d1a623fdbe656e0d4969d0ae7",
+          "default_enabled": true,
+          "addonlist_order": 45,
+          "menu_title": "Home Run (Every Melee)"
+        },
+        {
+          "id": "1424724370",
+          "name": "Infinite Shove",
+          "workshop_sha1": "aea32d854ed236ffd302e808718c6395261d8468",
+          "installed_sha256": "9c39151dd2bb5bae2088c85f88c7a09c42c0a5d6598d51f7cfafde3f46b0984c",
+          "default_enabled": true,
+          "addonlist_order": 33,
+          "menu_title": "Infinite Shove"
+        },
+        {
+          "id": "2314785668",
+          "name": "Survivors Progress",
+          "workshop_sha1": "18577316a6a2617f87e21d2cf56ce38afadb6488",
+          "installed_sha256": "937294adc4873e48ce3a05a1d8eaec77cec3a4c66f9d1dd090d22dd5d784e899",
+          "default_enabled": true,
+          "addonlist_order": 34,
+          "menu_title": "Survivor Progress"
+        },
+        {
+          "id": "3003460579",
+          "name": "物品高亮（原版材质）Glow Item(Default Textures)",
+          "workshop_sha1": "9efc9c29b4ae80829d255e057095021d5566fd1c",
+          "installed_sha256": "9c112120c7b1e053c5e3a1f8bda0cc69cd2d9a737f8ba474899f5d4a97b1fd1f",
+          "default_enabled": true,
+          "addonlist_order": 49,
+          "menu_title": "物品高亮（原版材质）Glow Item(Default Textures)"
+        },
+        {
+          "id": "1827847412",
+          "name": "Riot Shield Unlocker",
+          "workshop_sha1": "cf5cc08ed11c4db960b2de2373a0e262997463cd",
+          "installed_sha256": "aefb945b359e8d27793ec0c15d224e7f134fcd28b4d8c569f84dae17f15fe50d",
+          "default_enabled": true,
+          "addonlist_order": 40,
+          "menu_title": "Scripts: Riot Shield Unlocker"
+        },
+        {
+          "id": "1968764163",
+          "name": "更多生还者AI功能",
+          "workshop_sha1": "555750911b59a39b5efecc2935abba8d7681f398",
+          "installed_sha256": "2fd22bd579531c786fef7aefd75b0380ebd4dc90133bd877249473796bfea4cf",
+          "default_enabled": true,
+          "addonlist_order": 38,
+          "menu_title": "[Advanced Bot AI]更多生还者Bot功能"
+        },
+        {
+          "id": "3842345920",
+          "name": "个人狂热与军狙强化",
+          "workshop_sha1": "468941e1e276115c5b446ccec8ca9c78202764df",
+          "installed_sha256": "826b156795abc8b6e4f8cc62f5c68d76d66cab69a34d49d4fc3f92cfd2beb605",
+          "default_enabled": true,
+          "addonlist_order": 39,
+          "menu_title": "个人狂热与军狙强化"
+        },
+        {
+          "id": "3566800973",
+          "name": "检视武器 [VScript]",
+          "workshop_sha1": "8d1d7e9dd7acf2c0091080d396c6dc90e78c626b",
+          "installed_sha256": "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff",
+          "default_enabled": true,
+          "addonlist_order": 41,
+          "menu_title": "Inspect Weapon [VScript]"
+        },
+        {
+          "id": "3612420662",
+          "name": "命中反馈 [VScript]",
+          "workshop_sha1": "ba12003f21f0e39d68d16a27b3bfe35448888df3",
+          "installed_sha256": "b08d2f6c7408eadaba7fada71464184102ff1b4985495f6e2124f34b80b6eee7",
+          "default_enabled": true,
+          "addonlist_order": 9,
+          "menu_title": "Hit Marker For ADS [VScript]"
+        },
+        {
+          "id": "3625063668",
+          "name": "高清动态击杀反馈(HD dynamic Hitmarker)",
+          "workshop_sha1": "59d3497cce7504d48789d0902406b28d7dcfd9d0",
+          "installed_sha256": "abf4badef3fcaedf67e092a427bb576507e5d8a2d24b8823e2bc32df5a8d9026",
+          "default_enabled": true,
+          "addonlist_order": 66,
+          "menu_title": "高清动态击杀反馈"
+        },
+        {
+          "id": "3829022697",
+          "name": "Left 4 Meow",
+          "workshop_sha1": "33652a823165cdd49312d935d55e383ac6e3f7fb",
+          "installed_sha256": "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86",
+          "default_enabled": true,
+          "addonlist_order": 46,
+          "menu_title": "Left 4 Meow"
+        },
+        {
+          "id": "3828748697",
+          "name": "Tf2 Sentry Gun",
+          "workshop_sha1": "e69b3a7a566f50306fa56705ffebd8673f105b54",
+          "installed_sha256": "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96",
+          "default_enabled": true,
+          "addonlist_order": 47,
+          "menu_title": "TF2 Sentry Gun"
+        },
+        {
+          "id": "3426183287",
+          "name": "Lib Collections",
+          "workshop_sha1": "97c8783ad1dd405a95f1b2665dd1aa1aaa2f6003",
+          "installed_sha256": "91ddfceb5209dcfc7fe620d541ecfef98fa69d2f99aa751da77af5fab6426239",
+          "default_enabled": true,
+          "addonlist_order": 62,
+          "menu_title": "Lib Collections",
+          "requires": []
+        },
+        {
+          "id": "3426183582",
+          "name": "Scripted Mode Hooks Loader",
+          "workshop_sha1": "ba400e40dcf21a901eebce4550be73819ee9ad63",
+          "installed_sha256": "b0790485f37b82236504d930da1d14381ae62558ebf76518a9fe45a3cae96eb1",
+          "default_enabled": true,
+          "addonlist_order": 63,
+          "menu_title": "Scripted Mode Hooks Loader",
+          "requires": [
+            "3426183287"
+          ]
+        },
+        {
+          "id": "3506353460",
+          "name": "No Revive Interrupt",
+          "workshop_sha1": "05053b6dc02c09390cb145dfc5ef279207e2e3b5",
+          "installed_sha256": "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a",
+          "default_enabled": true,
+          "addonlist_order": 64,
+          "menu_title": "No Revive Interrupt",
+          "requires": [
+            "3426183287",
+            "3426183582"
+          ]
+        },
+        {
+          "id": "3466220150",
+          "name": "Freely Healing",
+          "workshop_sha1": "0e13b85724ceea36a9bc9cae6ec4387feacbc5ea",
+          "installed_sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
+          "default_enabled": true,
+          "addonlist_order": 65,
+          "menu_title": "Freely Healing",
+          "requires": [
+            "3426183287"
+          ]
+        },
+        {
+          "id": "213445426",
+          "name": "Manacat Common Library",
+          "workshop_sha1": "81dd499f40ccfc8b3bf9c21bce1b514594b0eed2",
+          "installed_sha256": "8fb7b52d165bfa17d63dfb14ee033dc8ae3600ec6e68c63c5d9c1f05a30e5ae6",
+          "default_enabled": true,
+          "addonlist_order": 54,
+          "menu_title": "Manacat 通用脚本库"
+        },
+        {
+          "id": "2294680496",
+          "name": "[辅助] 安全屋回血 / Checkpoint Heal",
+          "workshop_sha1": "5292435487447f6591cb1736c5bb1a8352c9c1d0",
+          "installed_sha256": "218b8c60b04b454fa3e54f4041cb4c7d1ed0cf5a01cec84691f72ccf01088234",
+          "default_enabled": true,
+          "addonlist_order": 73,
+          "menu_title": "安全屋回血"
+        }
+      ],
+      "selection": "whole_collection"
+    },
+    "immersion": {
+      "id": "3852395318",
+      "storage": "localized",
+      "keep_subscription": false,
+      "items": [
+        {
+          "id": "2582265366",
+          "name": "[Improved] Headshot Feedback Effect",
+          "workshop_sha1": "23e8a7604207181fb56b2eb806fd7c9bf4c55507",
+          "installed_sha256": "ec972fb61f828a80eefabd8bde1e927ccbcc89ec08c14e1fa587133a9d2df803",
+          "default_enabled": true,
+          "addonlist_order": 55,
+          "menu_title": "命中与爆头血花反馈"
+        },
+        {
+          "id": "2848125719",
+          "name": "Zombie no cam shake",
+          "workshop_sha1": "f98c90bdf56e1ab9864abde7d1f06dfc3276344c",
+          "installed_sha256": "c0192cb2f50ff13dd95c9a0a60d7e34f3ef136f61adcf30509fe4276fa202ef8",
+          "default_enabled": true,
+          "addonlist_order": 2,
+          "menu_title": "zombie no cam shake"
+        },
+        {
+          "id": "3233665119",
+          "name": "移除机器人射击你时造成的屏幕晃动 [VScript]",
+          "workshop_sha1": "203d05bb9f6943723d7267e5cb7a8fa7401b7234",
+          "installed_sha256": "fd5eea4d5dfce79da6e3fdc3908bc7799349286f0af98bbaf8c33446f3f23e4f",
+          "default_enabled": true,
+          "addonlist_order": 3,
+          "menu_title": "No Camera Shake When Bots Shoot You [VScript]"
+        },
+        {
+          "id": "3806318059",
+          "name": "【粒子特效版】 Spitter酸液真实伤害范围修复",
+          "workshop_sha1": "c93b5393b36a1f4218c21d047c91f704ae58c805",
+          "installed_sha256": "bc04aa1264164ea97bdb57c5100b9c758fe490eb429e2ead604342595844d67c",
+          "default_enabled": true,
+          "addonlist_order": 4,
+          "menu_title": "[VFX] Spitter酸液真实伤害范围修复粒子特效版"
+        },
+        {
+          "id": "2478222952",
+          "name": "Stronger Flashlight (LOCAL SERVERS ONLY)",
+          "workshop_sha1": "80b83cfd856de8ba6a80ba56b898e1bd9827a653",
+          "installed_sha256": "6b087cbfc2ac03410616ae1ad92f580cc76131794cc4e51cf4c25e1d3f24ba1a",
+          "default_enabled": true,
+          "addonlist_order": 37,
+          "menu_title": "增强手电筒"
+        },
+        {
+          "id": "3809533666",
+          "name": "Unrecord Redesigned",
+          "workshop_sha1": "048ea8076ad252ace4d67f50ee1d1f5560d866d6",
+          "installed_sha256": "ee3b58bd24fced8c6f349af9e843fb7f023ec17dc6e93da36cb0a2e2548526ac",
+          "default_enabled": true,
+          "addonlist_order": 71,
+          "menu_title": "Unrecord 持枪惯性与机瞄"
+        },
+        {
+          "id": "2907351748",
+          "name": "White Dot Crosshair",
+          "workshop_sha1": "49b488a7c9455c206d46bbf541214388101b24fc",
+          "installed_sha256": "70a6d27d64047e91919d2cc5727cf9be6e59e3e86b41a636ebf9a492a2dc65e5",
+          "default_enabled": true,
+          "addonlist_order": 48,
+          "menu_title": "White Dot Crosshair"
+        },
+        {
+          "id": "3229160997",
+          "name": "B4B Modified HUD & UI（自用改版）",
+          "workshop_sha1": "42070f2ab2fa964f4d4913c2360a77ac7e654c9f",
+          "installed_sha256": "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2",
+          "default_enabled": true,
+          "addonlist_order": 1,
+          "menu_title": "B4BHUD"
+        }
+      ],
+      "selection": "whole_collection"
+    },
+    "challenge": {
+      "id": "3852395318",
+      "storage": "localized",
+      "keep_subscription": false,
+      "items": [
+        {
+          "id": "3447827348",
+          "name": "Improved Infecteds [ UPDATE 2.0 ]",
+          "workshop_sha1": "280a649fd3d77e2f75b677452aab95cfe7912d60",
+          "installed_sha256": "3d2038d86bff360ca9d3c735714439127b2592a0e9888fffda40b8be12c80a25",
+          "default_enabled": true,
+          "addonlist_order": 59,
+          "menu_title": "加强特感"
+        },
+        {
+          "id": "3438924859",
+          "name": "Special Infected Attacking More Frequently 2.0",
+          "workshop_sha1": "0be7b1225518b120babc401853cb1da779bac165",
+          "installed_sha256": "1545d0aa913a3ac8c963b0567f5bae39ab1a1b8162c9f9f880817b7347b21cb9",
+          "default_enabled": true,
+          "addonlist_order": 58,
+          "menu_title": "高频特感"
+        },
+        {
+          "id": "3548015440",
+          "name": "普通感染者默认上限 100",
+          "workshop_sha1": "3dd39dd2deee451b41300218f023567bf5a9e55e",
+          "installed_sha256": "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705",
+          "default_enabled": true,
+          "addonlist_order": 60,
+          "menu_title": "普感上限 100"
+        },
+        {
+          "id": "3347919027",
+          "name": "Gunshots Attract Hordes",
+          "workshop_sha1": "eb47be12f8cc6998980754ca8bba4e386558a14c",
+          "installed_sha256": "0eef81109ce7e4abb440f80d2e037263eb166744f80f32f08b1422a16a2ee566",
+          "default_enabled": true,
+          "addonlist_order": 51,
+          "menu_title": "Gunshots attract hordes"
+        },
+        {
+          "id": "3313363046",
+          "name": "Better Reserve Ammo",
+          "workshop_sha1": "b357779c5e75f549e57cde3639462d903fc481c6",
+          "installed_sha256": "9546c80c63d87790ac8b7ceee6b1ea49c338e5e71cdc0d9b0510636bf100d554",
+          "default_enabled": true,
+          "addonlist_order": 50,
+          "menu_title": "Better Reserve Ammo"
+        },
+        {
+          "id": "2848399287",
+          "name": "主弹匣1.5倍子弹（Weapon magazine 1.5x）",
+          "workshop_sha1": "1347f82f801b54df9dab22eb22c93103bdf4f069",
+          "installed_sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72",
+          "default_enabled": true,
+          "addonlist_order": 56,
+          "menu_title": "主弹匣 1.5 倍子弹"
+        }
+      ],
+      "selection": "whole_collection"
+    }
+  }
+}
