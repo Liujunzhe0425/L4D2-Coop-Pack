@@ -10,7 +10,6 @@ public Plugin myinfo = {
 
 static const int DEFAULT_SLIDE_BIT = 25;
 static const int DEFAULT_CARRY_MASK = 262144;
-static const int DEFAULT_INSPECT_MASK = 8192;
 
 static const char Items[][] = {
     "", "weapon_pipe_bomb", "weapon_molotov", "weapon_vomitjar", "weapon_first_aid_kit",
@@ -27,11 +26,26 @@ ConVar pillDecay;
 int nextArrival;
 int arrival[MAXPLAYERS + 1];
 int arrivalUser[MAXPLAYERS + 1];
-char lastSent[MAXPLAYERS + 1][256];
+native int CoopMultiItems_GetMask(int client);
+public APLRes AskPluginLoad2(Handle me,bool late,char[] error,int length) {
+    MarkNativeAsOptional("CoopMultiItems_GetMask");
+    return APLRes_Success;
+}
+#if defined VNEXT_HUD_TOGGLE
+bool g_MapTransition, g_HudSent[MAXPLAYERS+1];
+StringMap g_HudTravelers, g_HudArrivals;
+char g_HudNext[PLATFORM_MAX_PATH];
+public void MapTransition(Event event,const char[] name,bool quiet){g_MapTransition=true;}
+void RememberNextChapter(){
+    if(g_HudNext[0])return;
+    int e=FindEntityByClassname(-1,"info_changelevel");
+    if(e>MaxClients && HasEntProp(e,Prop_Data,"m_mapName"))GetEntPropString(e,Prop_Data,"m_mapName",g_HudNext,sizeof(g_HudNext));
+}
+#endif
+char lastSent[MAXPLAYERS + 1][320];
 float lastTime[MAXPLAYERS + 1];
 int g_SlideBit[MAXPLAYERS + 1];
 int g_CarryMask[MAXPLAYERS + 1];
-int g_InspectMask[MAXPLAYERS + 1];
 bool g_KeysKnown[MAXPLAYERS + 1];
 bool g_KeysSynced[MAXPLAYERS + 1];
 int g_KeyReqTries[MAXPLAYERS + 1];
@@ -40,6 +54,11 @@ bool g_HooksPending;
 int g_HookTicks;
 
 public void OnPluginStart() {
+#if defined VNEXT_HUD_TOGGLE
+    g_HudTravelers=new StringMap();
+    g_HudArrivals=new StringMap();
+    HookEvent("map_transition", MapTransition, EventHookMode_PostNoCopy);
+#endif
     pillDecay = FindConVar("pain_pills_decay_rate");
     HookEvent("player_team", TeamChanged, EventHookMode_Post);
     HookEvent("round_start", OnRoundRefresh, EventHookMode_PostNoCopy);
@@ -47,7 +66,7 @@ public void OnPluginStart() {
     HookEvent("player_say", OnPlayerSay, EventHookMode_Post);
     HookEvent("player_bot_replace", OnPlayerBotReplace, EventHookMode_Post);
     HookEvent("player_death", OnPlayerDeath, EventHookMode_Post);
-    RegConsoleCmd("coop_my_keys", Cmd_MyKeys, "Receive this client's local slide/carry/inspect key settings.");
+    RegConsoleCmd("coop_my_keys", Cmd_MyKeys, "Receive this client's local slide/carry key settings.");
     RegConsoleCmd("coop_keys_status", Cmd_KeysStatus, "Inspect per-player local key isolation state.");
     RegServerCmd("coop_slide_evt", Cmd_SlideEvt, "Forward VScript slide camera transitions to the sliding player.");
     for (int i = 1; i <= MAXPLAYERS; i++) ResetKeys(i, true);
@@ -57,8 +76,18 @@ public void OnPluginStart() {
 }
 
 public void OnMapStart() {
+#if defined VNEXT_HUD_TOGGLE
+    char map[PLATFORM_MAX_PATH];GetCurrentMap(map,sizeof(map));
+    StringMap spare=g_HudArrivals;g_HudArrivals=g_HudTravelers;g_HudTravelers=spare;g_HudTravelers.Clear();
+    if(!g_MapTransition && (!g_HudNext[0] || !StrEqual(g_HudNext,map,false)))g_HudArrivals.Clear();
+    g_HudNext[0]=0;
+    g_MapTransition=false;
+#endif
     for (int i = 1; i <= MaxClients; i++) {
         Reset(i);
+#if defined VNEXT_HUD_TOGGLE
+        g_HudSent[i]=false;
+#endif
         ResetKeys(i, false);
     }
     g_HooksPending = true;
@@ -66,6 +95,9 @@ public void OnMapStart() {
 }
 public void OnClientPutInServer(int client) {
     Reset(client);
+#if defined VNEXT_HUD_TOGGLE
+    g_HudSent[client]=false;
+#endif
     ResetKeys(client, true);
     if (arrivalUser[client]!=GetClientUserId(client)) {
         arrival[client]=0;
@@ -127,7 +159,6 @@ void ResetKeys(int client, bool clearValues) {
     if (clearValues) {
         g_SlideBit[client] = DEFAULT_SLIDE_BIT;
         g_CarryMask[client] = DEFAULT_CARRY_MASK;
-        g_InspectMask[client] = DEFAULT_INSPECT_MASK;
         g_KeysKnown[client] = false;
     }
     g_KeysSynced[client] = false;
@@ -202,18 +233,6 @@ void InstallKeyIsolationHooks() {
         "local b=(_coopUid in _coopGrab)?_coopGrab[_coopUid]:((_coopUid==hu)?CarryIncapConfig.Get().grab_button:262144);" ...
         "if(b<=0)b=262144;return ((cm&b)!=0)&&((pm&b)==0);};}"
     );
-    ExecVScriptSafe(
-        "if(\"L4D2Lxc_IW\" in getroottable()&&!(\"_coopKeyIso\" in ::L4D2Lxc_IW)){" ...
-        "::L4D2Lxc_IW._coopKeyIso<-true;::L4D2Lxc_IW._coopInspect<-{};" ...
-        "::L4D2Lxc_IW._coopOrigBtn<-::L4D2Lxc_IW.IsPlayerPressedButton;" ...
-        "::L4D2Lxc_IW.IsPlayerPressedButton=function(p,btn,tm,insp=0){" ...
-        "local s=BindButton,u=(p&&p.IsValid())?p.GetPlayerUserId():0;" ...
-        "local h=GetListenServerHost(),hu=(h&&h.IsValid())?h.GetPlayerUserId():-1;" ...
-        "local m=(u in _coopInspect)?_coopInspect[u]:((u==hu)?s:8192);" ...
-        "if(m>0)BindButton=m;local r=false;" ...
-        "try{r=_coopOrigBtn.call(this,p,btn,tm,insp);}catch(e){BindButton=s;throw e;}" ...
-        "BindButton=s;return r;};}"
-    );
 }
 void PushClientKeysToVScript(int client) {
     if (!IsServerProcessing() || !IsValidEntity(0)) return;
@@ -223,9 +242,8 @@ void PushClientKeysToVScript(int client) {
     char code[384];
     Format(code, sizeof(code),
         "if(\"Slide\" in getroottable()&&\"_coopKeys\" in ::Slide)::Slide._coopKeys[%d]<-%d;" ...
-        "if(\"CarryIncap\" in getroottable()&&\"_coopGrab\" in ::CarryIncap)::CarryIncap._coopGrab[%d]<-%d;" ...
-        "if(\"L4D2Lxc_IW\" in getroottable()&&\"_coopInspect\" in ::L4D2Lxc_IW)::L4D2Lxc_IW._coopInspect[%d]<-%d;",
-        uid, g_SlideBit[client], uid, g_CarryMask[client], uid, g_InspectMask[client]);
+        "if(\"CarryIncap\" in getroottable()&&\"_coopGrab\" in ::CarryIncap)::CarryIncap._coopGrab[%d]<-%d;",
+        uid, g_SlideBit[client], uid, g_CarryMask[client]);
     L4D2_ExecVScriptCode(code);
 }
 void RemoveClientKeysFromVScript(int uid) {
@@ -234,9 +252,8 @@ void RemoveClientKeysFromVScript(int uid) {
     Format(code, sizeof(code),
         "if(\"Slide\" in getroottable()&&\"_coopKeys\" in ::Slide&&%d in ::Slide._coopKeys)delete ::Slide._coopKeys[%d];" ...
         "if(\"Slide\" in getroottable()&&\"_coopCam\" in ::Slide&&%d in ::Slide._coopCam)delete ::Slide._coopCam[%d];" ...
-        "if(\"CarryIncap\" in getroottable()&&\"_coopGrab\" in ::CarryIncap&&%d in ::CarryIncap._coopGrab)delete ::CarryIncap._coopGrab[%d];" ...
-        "if(\"L4D2Lxc_IW\" in getroottable()&&\"_coopInspect\" in ::L4D2Lxc_IW&&%d in ::L4D2Lxc_IW._coopInspect)delete ::L4D2Lxc_IW._coopInspect[%d];",
-        uid, uid, uid, uid, uid, uid, uid, uid);
+        "if(\"CarryIncap\" in getroottable()&&\"_coopGrab\" in ::CarryIncap&&%d in ::CarryIncap._coopGrab)delete ::CarryIncap._coopGrab[%d];",
+        uid, uid, uid, uid, uid, uid);
     L4D2_ExecVScriptCode(code);
 }
 void PushAllKnownKeysToVScript() {
@@ -256,15 +273,8 @@ public Action Cmd_MyKeys(int client, int args) {
     GetCmdArg(2, buf, sizeof(buf));
     int carryMask = StringToInt(buf);
     if (carryMask <= 0) carryMask = DEFAULT_CARRY_MASK;
-    int inspectMask = DEFAULT_INSPECT_MASK;
-    if (args >= 3) {
-        GetCmdArg(3, buf, sizeof(buf));
-        int parsed = StringToInt(buf);
-        if (parsed > 0) inspectMask = parsed;
-    }
     g_SlideBit[client] = slideBit;
     g_CarryMask[client] = carryMask;
-    g_InspectMask[client] = inspectMask;
     g_KeysKnown[client] = true;
     g_KeysSynced[client] = true;
     InstallKeyIsolationHooks();
@@ -277,7 +287,7 @@ public void OnPlayerSay(Event event, const char[] name, bool silent) {
     char text[128];
     event.GetString("text", text, sizeof(text));
     TrimString(text);
-    if (StrEqual(text, "!slide", false) || StrEqual(text, "!carryreload", false) || StrEqual(text, "!iw reload", false)) {
+    if (StrEqual(text, "!slide", false) || StrEqual(text, "!carryreload", false)) {
         g_KeysSynced[client] = false;
         g_KeyReqTries[client] = 0;
         ClientCommand(client, "coop_report_local_keys");
@@ -301,8 +311,7 @@ public Action Cmd_KeysStatus(int client, int args) {
         "<RETURN>(\"Slide\" in getroottable()&&\"_coopKeyIso\" in ::Slide?\"S=1\":\"S=0\")+\" \"+" ...
         "(\"Slide\" in getroottable()&&\"_coopCamHook\" in ::Slide?\"SC=1\":\"SC=0\")+\" \"+" ...
         "(\"Wabisuke\" in getroottable()&&\"_coopKeyIso\" in ::Wabisuke?\"W=1\":\"W=0\")+\" \"+" ...
-        "(\"CarryIncap\" in getroottable()&&\"_coopKeyIso\" in ::CarryIncap?\"C=1\":\"C=0\")+\" \"+" ...
-        "(\"L4D2Lxc_IW\" in getroottable()&&\"_coopKeyIso\" in ::L4D2Lxc_IW?\"I=1\":\"I=0\")</RETURN>;");
+        "(\"CarryIncap\" in getroottable()&&\"_coopKeyIso\" in ::CarryIncap?\"C=1\":\"C=0\")</RETURN>;");
     if (IsServerProcessing() && IsValidEntity(0)) {
         L4D2_GetVScriptOutput(query, vs, sizeof(vs));
     } else {
@@ -311,9 +320,9 @@ public Action Cmd_KeysStatus(int client, int args) {
     ReplyToCommand(client, "[coop_keys] vscript={%s} pending=%d", vs, g_HooksPending ? 1 : 0);
     for (int i = 1; i <= MaxClients; i++) {
         if (!IsClientInGame(i) || IsFakeClient(i)) continue;
-        ReplyToCommand(client, "[coop_keys] client=%d uid=%d synced=%d known=%d slide=%d carry=%d inspect=%d",
+        ReplyToCommand(client, "[coop_keys] client=%d uid=%d synced=%d known=%d slide=%d carry=%d",
             i, GetClientUserId(i), g_KeysSynced[i] ? 1 : 0, g_KeysKnown[i] ? 1 : 0,
-            g_SlideBit[i], g_CarryMask[i], g_InspectMask[i]);
+            g_SlideBit[i], g_CarryMask[i]);
     }
     return Plugin_Handled;
 }
@@ -350,7 +359,8 @@ int Item(int client, int slot) {
     return 0;
 }
 public Action Publish(Handle timer) {
-    char members[256], line[36];
+    char members[288], line[40];
+    bool multi=LibraryExists("coop_multi_items");
     int count, ownFace[MAXPLAYERS + 1], ownArm[MAXPLAYERS + 1], oldBankCount;
     bool oldBank[MAXPLAYERS + 1];
     int mission=L4D2_GetSurvivorSetMap();
@@ -383,6 +393,15 @@ public Action Publish(Handle timer) {
         if(alive && mission==1 && actor<4) ownArm[i]=actor+1;
         Format(line, sizeof(line), " %d,%d,%d,%d,%d,%d,%d,%d", i, actor, Clamp(health), Clamp(RoundToCeil(buffer)), state,
             alive ? Item(i, 2) : 0, alive ? Item(i, 3) : 0, alive ? Item(i, 4) : 0);
+        if(multi){
+            int mask=0;
+            if(alive && IsFakeClient(i)){
+                // Existing three-slot wire IDs are 1-based and predate the nine-bit bag.
+                static const int bits[]={0,1,2,4,8,16,64,32,256,128};
+                for(int slot=2;slot<=4;slot++) mask|=bits[Item(i,slot)];
+            }else if(alive) mask=CoopMultiItems_GetMask(i);
+            char extra[8];FormatEx(extra,sizeof(extra),",%d",mask);StrCat(line,sizeof(line),extra);
+        }
         StrCat(members, sizeof(members), line);
     }
     int l4d1 = (mission == 1) ? 1 : 0;
@@ -393,9 +412,22 @@ public Action Publish(Handle timer) {
             g_LastKeyReq[i] = now;
             g_KeyReqTries[i]++;
         }
-        char message[256];
+#if defined VNEXT_HUD_TOGGLE
+        if(!g_HudSent[i] && GetClientTeam(i)==2 && IsPlayerAlive(i)){
+            RememberNextChapter();
+            char id[40];int travel;
+            if(GetClientAuthId(i,AuthId_Steam2,id,sizeof(id))){
+                g_HudTravelers.SetValue(id,1);
+                if(g_HudArrivals.GetValue(id,travel)){
+                    ClientCommand(i,"coop_hud_reset resume");g_HudArrivals.Remove(id);
+                } else ClientCommand(i,"coop_hud_reset");
+                g_HudSent[i]=true;
+            }
+        }
+#endif
+        char message[320];
         if (GetClientTeam(i) == 2 && count<=8) {
-            bool showRoster=count>=5 || (count>=2 && oldBankCount>(oldBank[i]?1:0));
+            bool showRoster=(multi && count>=2) || count>=5 || (count>=2 && oldBankCount>(oldBank[i]?1:0));
             if(showRoster) Format(message,sizeof(message)," %d %d %d%s",ownFace[i],ownArm[i],l4d1,members);
             else if(ownFace[i] || ownArm[i]) Format(message,sizeof(message)," %d %d %d",ownFace[i],ownArm[i],l4d1);
         }

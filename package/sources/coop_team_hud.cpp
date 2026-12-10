@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <algorithm>
 #include <string>
+#include <vector>
 #include "cdll_int.h"
 #include "ienginevgui.h"
 #include "engine/iserverplugin.h"
@@ -31,7 +32,7 @@ static UINT_PTR menuWatchId;
 static UINT_PTR slideWatchId;
 static bool slideAutoThird;
 static double slideCamExpires;
-static int reportedSlide = 25, reportedCarry = 262144, reportedInspect = 8192;
+static int reportedSlide = 25, reportedCarry = 262144;
 static bool localKeysReported;
 
 static ConVar *drawHud, *hideHud;
@@ -41,7 +42,7 @@ static HWND timerWindow;
 static UINT_PTR clockId;
 static double expires;
 static int local, used;
-struct Member { int entity,character,health,temp,state,throwable,medical,pills; };
+struct Member { int entity,character,health,temp,state,throwable,medical,pills,mask; };
 static Member roster[8];
 
 static int rendered;
@@ -188,54 +189,6 @@ static int ReadLocalCarryMask() {
     return 262144;
 }
 
-static int ResolveInspectButtonToken(const std::string &tok) {
-    struct BtnName { const char *name; int mask; };
-    static constexpr BtnName kBtns[] = {
-        { "BUTTON_ATTACK",    1 },        { "BUTTON_JUMP",      2 },
-        { "BUTTON_DUCK",      4 },        { "BUTTON_FORWARD",   8 },
-        { "BUTTON_BACK",      16 },       { "BUTTON_USE",       32 },
-        { "BUTTON_CANCEL",    64 },       { "BUTTON_LEFT",      128 },
-        { "BUTTON_RIGHT",     256 },      { "BUTTON_MOVELEFT",  512 },
-        { "BUTTON_MOVERIGHT", 1024 },     { "BUTTON_SHOVE",     2048 },
-        { "BUTTON_RUN",       4096 },     { "BUTTON_RELOAD",    8192 },
-        { "BUTTON_ALT1",      16384 },    { "BUTTON_ALT2",      32768 },
-        { "BUTTON_SCORE",     65536 },    { "BUTTON_WALK",      131072 },
-        { "BUTTON_SPEED",     131072 },   { "BUTTON_ZOOM",      524288 },
-        { "BUTTON_WEAPON1",   1048576 },  { "BUTTON_WEAPON2",   2097152 },
-        { "BUTTON_BULLRUSH",  4194304 },  { "BUTTON_GRENADE1",  8388608 },
-        { "BUTTON_GRENADE2",  16777216 }, { "BUTTON_LOOKSPIN",  33554432 },
-    };
-    for (const auto &b : kBtns) if (tok == b.name) return b.mask;
-    int num = 0;
-    return ParseStrictPositiveInt(tok, 1, 0x7FFFFFFF, num) ? num : 0;
-}
-
-static int ReadLocalInspectMask() {
-    ResolveGameModDir();
-    std::string text;
-    if (gameModDir.empty() || !ReadSmallTextFile(gameModDir + L"\\ems\\lxc\\inspect_weapon\\settings.txt", text)) return 8192;
-    size_t pos = 0;
-    while (pos < text.size()) {
-        size_t nl = text.find('\n', pos);
-        std::string line = (nl == std::string::npos) ? text.substr(pos) : text.substr(pos, nl - pos);
-        pos = (nl == std::string::npos) ? text.size() : nl + 1;
-        std::string k, v;
-        if (!ParseKeyValueLine(line, k, v) || k != "BindButton") continue;
-        int combined = 0;
-        size_t tp = 0;
-        while (tp < v.size()) {
-            size_t bar = v.find('|', tp);
-            std::string tok = TrimAscii((bar == std::string::npos) ? v.substr(tp) : v.substr(tp, bar - tp));
-            tp = (bar == std::string::npos) ? v.size() : bar + 1;
-            int part = ResolveInspectButtonToken(tok);
-            if (!part) { combined = 0; break; }
-            combined |= part;
-        }
-        if (combined > 0) return combined;
-    }
-    return 8192;
-}
-
 static bool ToggleThirdPersonShoulder() {
     if (!g_pCVar) return false;
     ConCommand *cmd = g_pCVar->FindCommand("thirdpersonshoulder");
@@ -296,10 +249,9 @@ static void ReportLocalKeys() {
     if (!engine || !engine->IsConnected()) return;
     reportedSlide = ReadLocalSlideBit();
     reportedCarry = ReadLocalCarryMask();
-    reportedInspect = ReadLocalInspectMask();
     localKeysReported = true;
     char cmd[96];
-    sprintf_s(cmd, "coop_my_keys %d %d %d", reportedSlide, reportedCarry, reportedInspect);
+    sprintf_s(cmd, "coop_my_keys %d %d", reportedSlide, reportedCarry);
     engine->ServerCmd(cmd, true);
 }
 
@@ -412,12 +364,15 @@ static bool ReadInt(const char *&p, int lo, int hi, char sep, int &out) {
     return true;
 }
 static bool Decode(const char *p, Member &m) {
+    m.mask=-1;
+    const bool withMask=std::count(p,p+strlen(p),',')==8;
     return ReadInt(p,1,64,',',m.entity) && ReadInt(p,0,7,',',m.character) &&
         ReadInt(p,0,999,',',m.health) && ReadInt(p,0,999,',',m.temp) && ReadInt(p,0,2,',',m.state) &&
-        ReadInt(p,0,9,',',m.throwable) && ReadInt(p,0,9,',',m.medical) && ReadInt(p,0,9,0,m.pills);
+        ReadInt(p,0,9,',',m.throwable) && ReadInt(p,0,9,',',m.medical) && ReadInt(p,0,9,withMask?',':0,m.pills) && (!withMask || ReadInt(p,0,511,0,m.mask));
 }
 static VPANEL FindNamed(VPANEL root,const char* name,int remaining);
 static VPANEL VisibleLocal(VPANEL root,int depth);
+static bool VisibleBranch(VPANEL panel);
 
 struct PersonalAnchor {
     int savedX=0, appliedX=0;
@@ -454,7 +409,39 @@ static void AnchorPersonal(bool expanded) {
     }
 }
 
+#if defined(VNEXT_MULTI_ITEMS) && __has_include("multi_item_hud.inc")
+#define COOP_MULTI_HUD
+namespace Multi { static void CardRow(int,VPANEL,int,int,int,int); }
+#endif
+#if defined(VNEXT_HUD_TOGGLE) && __has_include("hud_toggle.inc")
+#define COOP_HUD_TOGGLE
+#include "hud_toggle.inc"
+#endif
 #include "native_roster.inc"
+#ifdef COOP_MULTI_HUD
+#include "multi_item_hud.inc"
+#endif
+#ifdef VNEXT_FRENZY_LOCK_R
+#include "reload_input.inc"
+#endif
+static void PaintExtraHud(){
+#ifdef VNEXT_FRENZY_LOCK_R
+    ReloadInput::Check();
+#endif
+    bool hidden=false;
+#ifdef COOP_HUD_TOGGLE
+    bool dead=false;
+    const int viewer=engine?engine->GetLocalPlayer():0;
+    for(int i=0;i<used;i++)if(roster[i].entity==viewer){dead=roster[i].state==2;break;}
+    hidden=CampaignHud::Sync(dead);
+#endif
+#ifdef COOP_MULTI_HUD
+    Multi::Paint(hidden);
+#endif
+#ifdef COOP_HUD_TOGGLE
+    CampaignHud::Paint();
+#endif
+}
 static NativeRoster display;
 // Attach only the corrected portrait to the original Head control. Its owner
 // still decides when the card is visible, its dimensions and its other states.
@@ -523,6 +510,15 @@ static void StopClock(){if(clockId){KillTimer(timerWindow,clockId);clockId=0;}}
 static void ClearRoster(){used=0;local=0;ownFace=0;ownArm=0;l4d1Map=false;expires=0;}
 static void ResetLive(){StopClock();ClearRoster();display.Hide();OwnPortrait(0);ApplyArms(0);}
 static void LeaveLevel(){
+#ifdef VNEXT_FRENZY_LOCK_R
+    ReloadInput::Enable(false);
+#endif
+#ifdef COOP_MULTI_HUD
+    Multi::Forget();
+#endif
+#ifdef COOP_HUD_TOGGLE
+    CampaignHud::moved.clear();CampaignHud::stockHidden=CampaignHud::deadLocal=false;
+#endif
     RestoreSlideCamera(true);
     StopSkillNotice();
     ClearRoster();
@@ -536,11 +532,16 @@ static void Tick(){
     if(!engine->IsInGame()){LeaveLevel();return;}
     RefreshSkillNotice();
     if(Plat_FloatTime()>=expires){ResetLive();return;}
-    display.Refresh();OwnPortrait(ownFace);ApplyArms(ownArm);
+    display.Refresh();OwnPortrait(ownFace);ApplyArms(ownArm);PaintExtraHud();
 }
 static LRESULT CALLBACK TimerWindowProc(HWND window,UINT message,WPARAM id,LPARAM data){
     if(message==WM_TIMER && id==2){ExpireSkillNotice();return 0;}
-    if(message==WM_TIMER && id==3){if(engine && !engine->IsInGame() && !engine->IsConnected())EnsureArmFallbackVpk();return 0;}
+    if(message==WM_TIMER && id==3){if(engine && !engine->IsInGame() && !engine->IsConnected()){
+        EnsureArmFallbackVpk();
+#ifdef COOP_HUD_TOGGLE
+        CampaignHud::hidden=false;
+#endif
+    }else if(!clockId)PaintExtraHud();return 0;}
     if(message==WM_TIMER && id==4){CheckSlideCameraWatchdog();return 0;}
     if(message==WM_TIMER && clockId && id==clockId){Tick();return 0;}
     return DefWindowProcW(window,message,id,data);
@@ -564,7 +565,7 @@ static void Receive(const CCommand &a) {
     if(!engine || !engine->IsInGame() || a.ArgC()<2 || a.ArgC()>13)return;
     int target;const char *field=a[1];
     if(!ReadInt(field,1,64,0,target)||target!=engine->GetLocalPlayer())return;
-    if(a.ArgC()==2){ResetLive();return;}
+    if(a.ArgC()==2){ResetLive();PaintExtraHud();return;}
     if(a.ArgC()<5)return;
     int face, arm, l4d1;
     field=a[2];if(!ReadInt(field,0,8,0,face))return;
@@ -578,19 +579,37 @@ static void Receive(const CCommand &a) {
     }
     if(count && !present[target])return;
     memcpy(roster,update,count*sizeof(Member));used=count;local=target;ownFace=face;ownArm=arm;l4d1Map=l4d1!=0;expires=Plat_FloatTime()+6.0;
-    RefreshSkillNotice();display.Refresh();OwnPortrait(face);ApplyArms(arm);if(!clockId)clockId=SetTimer(timerWindow,1,150,nullptr);
+    RefreshSkillNotice();display.Refresh();OwnPortrait(face);ApplyArms(arm);PaintExtraHud();if(!clockId)clockId=SetTimer(timerWindow,1,150,nullptr);
 }
 static void Status() { display.Stats();
+#ifdef COOP_HUD_TOGGLE
+    Msg("[coop_battle] toggle=%d autoHidden=%d dead=%d\n",int(CampaignHud::hidden),int(CampaignHud::stockHidden),int(CampaignHud::deadLocal));
+#endif
     ConVar *tp = g_pCVar ? g_pCVar->FindVar("c_thirdpersonshoulder") : nullptr;
-    Msg("[coop_team] self=%d roster=%d paints=%d ownFace=%d ownArm=%d armFallback=%d keys=%d:%d/%d/%d slideCam=%d/%d",
-        local,used,rendered,ownFace,ownArm,int(armVpkMounted),int(localKeysReported),reportedSlide,reportedCarry,reportedInspect,
+#ifdef COOP_MULTI_HUD
+    if(auto root=view->GetPanel(PANEL_CLIENTDLL)){
+        auto dump=[](auto&& self,VPANEL p,int depth)->void{
+            if(!p||depth>8)return;
+            const char* n=panels->GetName(p);
+            if(n && (strstr(n,"WeaponSelection")||!strcmp(n,"CoopOwnItem3")||!strcmp(n,"CoopOwnItemBg")||!strcmp(n,"CHudLocalPlayerDisplay")||!strcmp(n,"CItemPickupPanel")||!strcmp(n,"Arc-ai")||!strcmp(n,"CoopMultiRightBg8")||!strcmp(n,"CHudTeamDisplay")||!strncmp(n,"time_",5)||!strcmp(n,"digits5"))){
+                int x,y,w,h;panels->GetAbsPos(p,x,y);panels->GetSize(p,w,h);
+                Msg("[coop_layout] %s parent=%s visible=%d/%d xy=%d,%d wh=%d,%d\n",n,panels->GetName(panels->GetParent(p)),int(panels->IsVisible(p)),int(VisibleBranch(p)),x,y,w,h);
+            }
+            for(int j=0;j<panels->GetChildCount(p);j++)self(self,panels->GetChild(p,j),depth+1);
+        };
+        Msg("[coop_multi] active=%d mask=%d selected=%d pickupHook=%d privateCuesSuppressed=%u\n",int(Multi::active),Multi::mask,Multi::selected,int(Multi::PackPickup::slot!=nullptr),Multi::PackPickup::suppressed);
+        dump(dump,root,0);
+    }
+#endif
+    Msg("[coop_team] self=%d roster=%d paints=%d ownFace=%d ownArm=%d armFallback=%d keys=%d:%d/%d slideCam=%d/%d",
+        local,used,rendered,ownFace,ownArm,int(armVpkMounted),int(localKeysReported),reportedSlide,reportedCarry,
         int(slideAutoThird),tp?int(tp->GetBool()):-1);
     for(int i=0;i<used;i++)if(roster[i].entity!=local)Msg(" %d/%d:%d+%d:%d:%d,%d,%d",roster[i].entity,roster[i].character,
         roster[i].health,roster[i].temp,roster[i].state,roster[i].throwable,roster[i].medical,roster[i].pills);
     Msg("\n");
 }
 static ConCommand receive("coop_team_state",Receive,"Receive a survivor roster from the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
-static ConCommand reportLocalKeys("coop_report_local_keys",ReportLocalKeys,"Report this client's local slide/carry/inspect key configs to the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
+static ConCommand reportLocalKeys("coop_report_local_keys",ReportLocalKeys,"Report this client's local slide/carry key configs to the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
 static ConCommand slideCamCmd("coop_slide_cam",SlideCamCommand,"Temporarily switch first-person camera to third-person during quick slide.",FCVAR_SERVER_CAN_EXECUTE);
 static ConCommand status("coop_team_hud_status",Status,"Report this client's displayed roster.");
 class TeamHUD final: public IServerPluginCallbacks {
@@ -613,7 +632,15 @@ public:
         drawHud=g_pCVar->FindVar("cl_drawhud");hideHud=g_pCVar->FindVar("hidehud");ConVar_Register();return true;
     }
     // During engine shutdown VGUI and MaterialSystem may already be torn down.
-    void Unload() override{DestroyClockWindow();ClearRoster();ReleaseArmFallbackVpk();gameModDir.clear();localKeysReported=false;armsModified=false;matSystem=nullptr;engine=nullptr;view=nullptr;panels=nullptr;ConVar_Unregister();DisconnectTier1Libraries();}
+    void Unload() override{
+#ifdef VNEXT_FRENZY_LOCK_R
+        ReloadInput::Enable(false);
+#endif
+#ifdef COOP_MULTI_HUD
+        Multi::Forget();
+        Multi::PackPickup::Unhook();
+#endif
+        DestroyClockWindow();ClearRoster();ReleaseArmFallbackVpk();gameModDir.clear();localKeysReported=false;armsModified=false;matSystem=nullptr;engine=nullptr;view=nullptr;panels=nullptr;ConVar_Unregister();DisconnectTier1Libraries();}
     void GameFrame(bool) override{} void Pause() override{} void UnPause() override{}
     const char* GetPluginDescription() override{return "Co-op team HUD, B4B, arms, key isolation and slide cam 2.6";}
     void LevelInit(const char*) override{EnsureArmFallbackVpk();LeaveLevel();} void LevelShutdown() override{LeaveLevel();}

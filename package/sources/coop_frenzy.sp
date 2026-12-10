@@ -104,6 +104,16 @@ void NewRound() {
     for(int c=1;c<=MaxClients;c++) ClearClient(c);
 }
 
+public APLRes AskPluginLoad2(Handle me,bool late,char[] error,int maxlength) {
+    CreateNative("CoopFrenzy_IsActive", Native_IsActive);
+    RegPluginLibrary("coop_frenzy");
+    return APLRes_Success;
+}
+public any Native_IsActive(Handle plugin,int params) {
+    int c=GetNativeCell(1);
+    return enabled && c>=1 && c<=MaxClients && LiveSurvivor(c) && Running(c,GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon"));
+}
+
 public void OnPluginStart() {
     records=new ArrayList(sizeof(Record));
     meleeSwingTimer=FindSendPropInfo("CTerrorMeleeWeapon","m_meleeSwingTimer");

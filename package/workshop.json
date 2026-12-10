@@ -277,7 +277,7 @@
           "id": "3480207636",
           "name": "Refill M60 and Grenade Launcher From Ammo Piles",
           "workshop_sha1": "e885410825a7b68a8449c304dd40b15ec2fc3a66",
-          "installed_sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288",
+          "installed_sha256": "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299",
           "default_enabled": true,
           "addonlist_order": 35,
           "menu_title": "Refill M60 And Grenade Launcher Ammo"
@@ -340,7 +340,7 @@
           "id": "3731722570",
           "name": "Grab and carry incapacitated survivors!",
           "workshop_sha1": "b1abf55f27c40e2cc4877e6b16ebce44a1353c24",
-          "installed_sha256": "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703",
+          "installed_sha256": "a7eca248b1a6208bbab318401f66ced4c4e60d1c8babd44d135f98060525abac",
           "default_enabled": true,
           "addonlist_order": 68,
           "menu_title": "搬运倒地队友"
@@ -371,15 +371,6 @@
           "default_enabled": true,
           "addonlist_order": 28,
           "menu_title": "Contextual Ping System"
-        },
-        {
-          "id": "3560760655",
-          "name": "Chainsaw Antidrop",
-          "workshop_sha1": "e7793bf63292b78052bc61af148a4c2ac2b55070",
-          "installed_sha256": "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f",
-          "default_enabled": true,
-          "addonlist_order": 30,
-          "menu_title": "Chainsaw Antidrop"
         },
         {
           "id": "3467703130",
@@ -421,7 +412,7 @@
           "id": "2314785668",
           "name": "Survivors Progress",
           "workshop_sha1": "18577316a6a2617f87e21d2cf56ce38afadb6488",
-          "installed_sha256": "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c",
+          "installed_sha256": "69be1cb69631a0b8bf1b56c04c78aa43ef640bbd39817e68171fc948a82cf742",
           "default_enabled": true,
           "addonlist_order": 34,
           "menu_title": "Survivor Progress"
@@ -466,7 +457,7 @@
           "id": "3566800973",
           "name": "检视武器 [VScript]",
           "workshop_sha1": "8d1d7e9dd7acf2c0091080d396c6dc90e78c626b",
-          "installed_sha256": "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff",
+          "installed_sha256": "ab059f4db5498c54074e68cb769c734031ead3ab177d4632d854c8bd1a0ac909",
           "default_enabled": true,
           "addonlist_order": 41,
           "menu_title": "Inspect Weapon [VScript]"
@@ -488,15 +479,6 @@
           "default_enabled": true,
           "addonlist_order": 66,
           "menu_title": "高清动态击杀反馈"
-        },
-        {
-          "id": "3829022697",
-          "name": "Left 4 Meow",
-          "workshop_sha1": "33652a823165cdd49312d935d55e383ac6e3f7fb",
-          "installed_sha256": "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86",
-          "default_enabled": true,
-          "addonlist_order": 46,
-          "menu_title": "Left 4 Meow"
         },
         {
           "id": "3828748697",
@@ -647,7 +629,7 @@
           "id": "3229160997",
           "name": "B4B Modified HUD & UI（自用改版）",
           "workshop_sha1": "42070f2ab2fa964f4d4913c2360a77ac7e654c9f",
-          "installed_sha256": "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2",
+          "installed_sha256": "441412823ee93de66dcea9859be4b7632faec0fee075227c5bbb9977f6375675",
           "default_enabled": true,
           "addonlist_order": 1,
           "menu_title": "B4BHUD"
@@ -680,12 +662,12 @@
         },
         {
           "id": "3548015440",
-          "name": "普通感染者默认上限 100",
+          "name": "普通感染者默认上限 150",
           "workshop_sha1": "3dd39dd2deee451b41300218f023567bf5a9e55e",
-          "installed_sha256": "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705",
+          "installed_sha256": "ac3f7ddcc44f117e7c22aeab3f08db335d7ab0f2a92141b858058829c3b7eb69",
           "default_enabled": true,
           "addonlist_order": 60,
-          "menu_title": "普感上限 100"
+          "menu_title": "普感上限 150"
         },
         {
           "id": "3347919027",
@@ -709,7 +691,7 @@
           "id": "2848399287",
           "name": "主弹匣1.5倍子弹（Weapon magazine 1.5x）",
           "workshop_sha1": "1347f82f801b54df9dab22eb22c93103bdf4f069",
-          "installed_sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72",
+          "installed_sha256": "b24d5c004a0fdac7e91abd3173962173b3385264f3b6837677ff30aa4a215410",
           "default_enabled": true,
           "addonlist_order": 56,
           "menu_title": "主弹匣 1.5 倍子弹"

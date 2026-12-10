@@ -174,12 +174,16 @@ def fetch(cache: Path, url: str, expected: str, *, label: str = "", resumable: b
     return cache
 
 
-def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path, *, plugins_only: bool = False, arm_fallback_sha256: str = ""):
+def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path, *,
+                   plugins_only: bool = False, arm_fallback_sha256: str = "", overlays: bool = False):
     import native_resource
+    if overlays:
+        import release_resources
     if game is None:
         raise ValueError("未指定 App 550 游戏目录。")
     bundle = fetch(cache / meta["sha256"], meta["url"], meta["sha256"],
-                   label="本地模组封存包（L4D2-Mods-Bundle.zip）", resumable=True, local_filename=meta["asset"])
+                   label="GitHub 本地模组封存包（L4D2-Mods-Bundle.zip）", resumable=True,
+                   local_filename=meta.get("offline_name",meta["asset"]))
     pack_root = pack.resolve()
     print(f"安装：正在解包并校验 {len(items)} 个锁定版本本地模组...", flush=True)
     with zipfile.ZipFile(bundle) as archive:
@@ -198,6 +202,7 @@ def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path,
                     shutil.copyfileobj(src, dst)
                 if checksum_file(extracted) != entry["sha256"]:
                     raise ValueError(f"{name} 封存成员校验失败，请重新下载本地模组封存包。")
+                built = extracted
                 if build_kind:
                     built = work / name
                     native_resource.build(
@@ -208,13 +213,19 @@ def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path,
                         hitmarker=(build_kind == "hitmarker"),
                         frenzy=(build_kind == "frenzy"),
                     )
-                    if checksum_file(built) != item["installed_sha256"]:
-                        raise ValueError(f"{name} 成品校验失败，请在 Steam 验证游戏文件完整性后重试。")
-                    replace_ready(built, target)
-                else:
-                    if checksum_file(extracted) != item["installed_sha256"]:
-                        raise ValueError(f"{name} 成品校验失败。")
-                    replace_ready(extracted, target)
+                if overlays:
+                    if checksum_file(built) != entry["previous_installed_sha256"]:
+                        raise ValueError(f"{name} 与 GitHub 上版封存基底不符。")
+                    needs_patch = wid in release_resources.PATCH_IDS
+                    if needs_patch != (entry["previous_installed_sha256"] != item["installed_sha256"]):
+                        raise ValueError(f"{name} 发行覆盖白名单不一致。")
+                    if needs_patch:
+                        updated = work / "patched.vpk"
+                        release_resources.gameplay(wid,built,updated,game)
+                        built = updated
+                if checksum_file(built) != item["installed_sha256"]:
+                    raise ValueError(f"{name} 成品校验失败，请在 Steam 验证游戏文件完整性后重试。")
+                replace_ready(built, target)
             if index % 15 == 0 or index == len(items):
                 print(f"安装：已就绪 {index}/{len(items)} 个本地模组。", flush=True)
 
@@ -238,6 +249,23 @@ def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path,
                 raise ValueError("arms_fallback.vpk 成品校验失败，请在 Steam 验证游戏文件完整性后重试。")
 
 
+def apply_settings_overlay(pack,cache,meta,plugins_only):
+    own=fetch(cache/meta["sha256"],meta["url"],meta["sha256"],
+              label="GitHub 本版整合包自有设置",resumable=True,local_filename=meta["asset"])
+    root=pack.resolve()
+    with zipfile.ZipFile(own) as archive:
+        for rel,spec in meta["settings"].items():
+            if plugins_only and spec["group"]!="plugin":
+                continue
+            target=(pack/rel).resolve()
+            if not target.is_relative_to(root):
+                raise ValueError("预设路径超出配置包。")
+            values=archive.read(spec["member"])
+            if checksum_bytes(values)!=spec["sha256"]:
+                raise ValueError("整合包自有设置校验失败。")
+            atomic(target,values)
+
+
 def materialize(pack: Path, shared_cache: Path, *, plugins_only: bool = False, host: bool = True, game: Path = None):
     sys.path.insert(0, str(pack / "tools"))
     manifest = json.loads((pack / "workshop.json").read_text("utf-8"))
@@ -248,8 +276,17 @@ def materialize(pack: Path, shared_cache: Path, *, plugins_only: bool = False, h
             continue
         for item in collection["items"]:
             items.setdefault(item["id"], (group, item))
-    localized_mods(pack, shared_cache, items, bundle_meta, game, plugins_only=plugins_only,
-                   arm_fallback_sha256=manifest.get("arm_fallback_sha256", ""))
+    if bundle_meta.get("source")=="github-pinned-foundation-v1":
+        foundation=bundle_meta["foundation"]
+        # Both VPK inputs and our own settings come from immutable GitHub assets.
+        if foundation.get("tag")!="v2026.12.09.1" or foundation.get("tagged_commit")!="9e21c3ec7a7a437269df43285302aacd1ee04439":
+            raise ValueError("不受支持的 GitHub 基底引用。")
+        localized_mods(pack, shared_cache, items, foundation, game, plugins_only=plugins_only,
+                       arm_fallback_sha256=manifest.get("arm_fallback_sha256", ""), overlays=True)
+        apply_settings_overlay(pack,shared_cache,bundle_meta["settings_overlay"],plugins_only)
+    else:
+        localized_mods(pack, shared_cache, items, bundle_meta, game, plugins_only=plugins_only,
+                       arm_fallback_sha256=manifest.get("arm_fallback_sha256", ""))
 
     if host:
         downloads = json.loads((pack / "tools/host-sources.json").read_text("utf-8"))["downloads"]

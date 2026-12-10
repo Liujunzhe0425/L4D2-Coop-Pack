@@ -3,9 +3,9 @@
   "profiles": {
     "FullHost": {
       "addonlist.txt": [
-        2206,
-        "dafca8915224bc3840f6d05d5b8c2e625c662912",
-        "e213aeb0b84c4283c3bb067da640cd29c1aef58443a73b99b6653ca96b37cdc8"
+        2146,
+        "62f4fd2da551eb89103c9b21b66191bf957cd0c2",
+        "14f3b937477b7b6ca5c262b4073eafb4b1b920529fa82b2cba057679bcd4ae04"
       ],
       "addons/coop_eight/arms_fallback.vpk": [
         2345117,
@@ -33,9 +33,9 @@
         "a3b94180d580b585a6098b8747824be054692bc8ee2d0e85e2abad2b4bebf897"
       ],
       "addons/coop_team_hud.dll": [
-        286720,
-        "c9033990cfb7213ab99ad3771f9afa84c54a6e17",
-        "9c74391688dd634c5d5f6ee769c39b76a84b2f56b85be2c7c07df5256d9127e8"
+        295936,
+        "056973624931226e496a2162c5810c57873215e6",
+        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -104,8 +104,8 @@
       ],
       "addons/local_2314785668.vpk": [
         135941,
-        "ec69cde62e0655f1e38e03337fc9d70f1431af25",
-        "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c"
+        "575fc202052e2b4a9fc238f858964b7c8b8bfe17",
+        "69be1cb69631a0b8bf1b56c04c78aa43ef640bbd39817e68171fc948a82cf742"
       ],
       "addons/local_2410233860.vpk": [
         37255,
@@ -138,9 +138,9 @@
         "c0192cb2f50ff13dd95c9a0a60d7e34f3ef136f61adcf30509fe4276fa202ef8"
       ],
       "addons/local_2848399287.vpk": [
-        80998,
-        "cbbb6b2bc5079b9e700173a86171c2cbe8917c00",
-        "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72"
+        202520,
+        "71197135ee357a01451e8da25c9d13fe117763cc",
+        "b24d5c004a0fdac7e91abd3173962173b3385264f3b6837677ff30aa4a215410"
       ],
       "addons/local_2863006488.vpk": [
         1010,
@@ -173,9 +173,9 @@
         "7643e06412a3e277668f564168f6b875f0b6bc79aedffac1ae8a29e638759998"
       ],
       "addons/local_3229160997.vpk": [
-        31984428,
-        "7023621a7fe3b260628c817cf5eb11a51960097d",
-        "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2"
+        32040718,
+        "69e5fa3015cbf96daf6c5c5c5d7d1ccdaf3fe9ea",
+        "441412823ee93de66dcea9859be4b7632faec0fee075227c5bbb9977f6375675"
       ],
       "addons/local_3233665119.vpk": [
         264711,
@@ -258,9 +258,9 @@
         "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10"
       ],
       "addons/local_3480207636.vpk": [
-        3764,
-        "62bd5ce55e313d65f2779a67ec5cac145a8c8e00",
-        "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288"
+        3735,
+        "5534b3e286e9f376bd189270f1226e6ae136feb4",
+        "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299"
       ],
       "addons/local_3506353460.vpk": [
         21274,
@@ -268,19 +268,14 @@
         "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a"
       ],
       "addons/local_3548015440.vpk": [
-        470,
-        "3dfc67cb784ead35d4c7b7c3712265793cc551aa",
-        "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705"
-      ],
-      "addons/local_3560760655.vpk": [
-        3309,
-        "e7793bf63292b78052bc61af148a4c2ac2b55070",
-        "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f"
+        489,
+        "89d6e111bb57eecf4b285dab4b2a5e19df0dbc64",
+        "ac3f7ddcc44f117e7c22aeab3f08db335d7ab0f2a92141b858058829c3b7eb69"
       ],
       "addons/local_3566800973.vpk": [
-        242687,
-        "f5805603ca0d14e70809ad1f970c9c22b6c66f13",
-        "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff"
+        240511,
+        "317739581d353006d62719d4416cb48d995fec65",
+        "ab059f4db5498c54074e68cb769c734031ead3ab177d4632d854c8bd1a0ac909"
       ],
       "addons/local_3576304760.vpk": [
         707,
@@ -348,9 +343,9 @@
         "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
       ],
       "addons/local_3731722570.vpk": [
-        38880,
-        "9011b02115091c94d0b7a6a3b42e894734baa310",
-        "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703"
+        38888,
+        "d7cd11e33a5515fc57feff3f7439e63574f286b1",
+        "a7eca248b1a6208bbab318401f66ced4c4e60d1c8babd44d135f98060525abac"
       ],
       "addons/local_3777098698.vpk": [
         103319,
@@ -391,11 +386,6 @@
         58181550,
         "e69b3a7a566f50306fa56705ffebd8673f105b54",
         "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
-      ],
-      "addons/local_3829022697.vpk": [
-        138733502,
-        "65b2bffb485ec5509f6a0d14b0e12eba44a050f6",
-        "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86"
       ],
       "addons/local_3841737618.vpk": [
         1042174,
@@ -2117,10 +2107,20 @@
         "e7de29f5bf292e094cc1f30890146c80fccb102e",
         "d0ddafd8b3b068392f850f29c5ac80558b8784c2da631d667adf9fed3aafb986"
       ],
+      "addons/sourcemod/plugins/coop_air_slide.smx": [
+        7169,
+        "0179869f79e54072e1c19200d0426a677d71c673",
+        "da4cb3a3e9cef25ded3fac84e66427234f2a14a36e4717264cb745c18d211e9e"
+      ],
       "addons/sourcemod/plugins/coop_autojoin.smx": [
         9060,
         "f94572b69cf49d2d2b86cfba832caa3844b1150d",
         "676818a27a483a56fbbe3462d35375d9dc3a96759dfc1d6d7e26457134b10080"
+      ],
+      "addons/sourcemod/plugins/coop_chainsaw.smx": [
+        6776,
+        "d91b5274cf1cba03322036a4874488ab0997d081",
+        "aa3506583241849a54c70840df9b3877b8d78b1e4a1252498f2cf9b141cefb0d"
       ],
       "addons/sourcemod/plugins/coop_feedback.smx": [
         3910,
@@ -2128,9 +2128,24 @@
         "a86bf2249b6df195e6826041d802dccb2f3bd62182a124e035186fd9f3171202"
       ],
       "addons/sourcemod/plugins/coop_frenzy.smx": [
-        16054,
-        "9d0f7752959d120bb395a95eba289c52f9576656",
-        "8941ecc958c7ce1cb1aa7bf64c5adfa295352ac861623c42e1e870285cf80925"
+        16403,
+        "a2638dbb3ddf3909ab8da36a7d2044c76fb7d17b",
+        "9fc86cf5522c2e804b2e4425ce13de1904b884713692e0f546b97013a6f3bba4"
+      ],
+      "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [
+        5910,
+        "7b531564eb5894433b459bae4baaad3a4589d81f",
+        "d16199921f92c7303f0e36e5c645abb49f85e867a5b945bdff65fb494d6946e4"
+      ],
+      "addons/sourcemod/plugins/coop_gl.smx": [
+        3255,
+        "f91e687006b84adbd61f09827ebfe32c30abed41",
+        "4d419228ba3b2044a804a56a17249fdc8b645662e2807dd91e5496646ed4767d"
+      ],
+      "addons/sourcemod/plugins/coop_multi_items.smx": [
+        17707,
+        "3fd2f4229e32411370e65e964d983e53cb894fd9",
+        "06cec7dc4c3d3be743c2e4d1ab0baa64855b73843b8177793887567b0819bd82"
       ],
       "addons/sourcemod/plugins/coop_sight_server.smx": [
         4510,
@@ -2143,9 +2158,9 @@
         "e2978ff8ee22ee2ecc6413e448ba2c39d9153971b740a9e0a301fcdbc4456820"
       ],
       "addons/sourcemod/plugins/coop_team_status.smx": [
-        14301,
-        "7875b84fd271a086ba7406582ea30740ca816396",
-        "68649126667bc13fddf4796b4a0da3355517f98fb1c524625b9aff65c3e0d3ae"
+        15689,
+        "48b9e5398df55369022402bc10f7b78c4a280207",
+        "91c029ffcc1517784744253ff870c7a90a8752fcf7e1485c376dff1438159b6c"
       ],
       "addons/sourcemod/plugins/disabled/admin-sql-prefetch.smx": [
         6790,
@@ -6238,14 +6253,14 @@
         "5306198050b24aff0dac5e55ff2a4be9ab8ba97a9165387904309f0295df3b4b"
       ],
       "cfg/autoexec.cfg": [
-        90,
-        "fa80d56b34f64649bb517c6de95ec31c6890b03d",
-        "717db82bf92d33ad7a1627a27702133063000b4970aa643a631eac8a93d61091"
+        115,
+        "af1a6f92e2afa65fbe31c5c918d14640e03fbae2",
+        "a0672a2d85ac6256f9726352d5c0fbb73ba71f504897d40917f32df6ea08b304"
       ],
       "cfg/coop_friend_keys.cfg": [
-        1639,
-        "819357c30800590769504093ab3e8411bda962ac",
-        "f2a45b670e5709beeca5a81fe31774142879942560542ce6be1c958ff988a81c"
+        1691,
+        "f67962f6db2f9db360fdfe757c352d5aed88baf8",
+        "3e57cc46fc0b40f4d3781a5bb0a6241863d43cb8cfaaeb747cc52394898a7f95"
       ],
       "cfg/coop_unrecord_preset.cfg": [
         4759,
@@ -6257,10 +6272,15 @@
         "f5fde4e5d3b469ef233320e5419d955e62d23c62",
         "1748a2b1b3d7e01db990c9a375fc548b2a097859507b16b3c9e6ae2a45dacabb"
       ],
+      "cfg/coop_user_keys.cfg": [
+        244,
+        "5d803af3983ea040136c985c8c2611ed1afb9abd",
+        "9f39d1bb1d0057baa19f6db4b7324c1f9e476269de5bdd162b9f76adc40eda31"
+      ],
       "cfg/l4d2_workshop_visuals.cfg": [
-        1728,
-        "b6368a8ada8d102ba5b1f62c7b7ee5dbd0a78b23",
-        "74641da176341a05fd495a20196ff2758387372bc4b421edcf6bade80e4223a0"
+        1716,
+        "e31e7657b7ae4fd5deb2a16507a6d011b0180c4b",
+        "0796651d145cea2be2ef1b9c4c56ef86a004165e53edcfb934b1e0df331b3244"
       ],
       "cfg/listenserver.cfg": [
         162,
@@ -6338,9 +6358,9 @@
         "61a35d92b7b9b573cc2fff733db381df4079f0eb58a8013ada6cf998960ad3f9"
       ],
       "ems/carryincap/carryincapconfig.txt": [
-        959,
-        "ad5c15a2ab69d5712bfbd85f33a70435531a60a9",
-        "af8fd827b740c2aa813676470fe189cd69df5597cbb30b50146d3d7a7c5b8462"
+        462,
+        "15cdee29fd374f22582966fbe070cbe83797fdfe",
+        "2d5181d2fc42832c7c0c9234a04b74837aa84f75dd29038515b003090610221e"
       ],
       "ems/feedback/bodyshot.txt": [
         1,
@@ -6358,9 +6378,9 @@
         "3ce99b050288aff953478af0546b5bab1f9d24fdd36160aa6a06bdf71b57fc70"
       ],
       "ems/gunshot_hordes/weapon_volume.txt": [
-        1262,
-        "2c05ae190b929084aabe0b91854a4b5d8e8eba21",
-        "b7ff65e168265acec733dd99e137f0e04fc41fe633211bd1a64d33c4e6f08be3"
+        602,
+        "4070456d0ca3d389dd8f6b5a6ced8357a0147d99",
+        "7e04c94e64738a19bab1a2e179b34f12e02b1ac2b7c2a82421a6cb563bd179f9"
       ],
       "ems/lxc/ads_hitmarker/settings.txt": [
         924,
@@ -6368,14 +6388,14 @@
         "659db4fa3deb043c21690fbf477269b7e45fe6cb25a2fabcfc055f11a7b18cf3"
       ],
       "ems/lxc/inspect_weapon/settings.txt": [
-        1427,
-        "3735f0b50909828021a6ab59f574cd2e1d8bef67",
-        "f5e0b5e1122b9086f97ce44beabc4a9693a12a9428533f475fac810b2533beaf"
+        1255,
+        "ac040bba344217f5de6cb576bbd54efda92ea0b4",
+        "9167e4e30663df37c4fcd584ce338e82e72f9c2da94d203f2d37444b52f9c31c"
       ],
       "ems/mantle_system/config.cfg": [
-        918,
-        "9595749fd6958df712985af7ce4f954543695a45",
-        "a1d4689a931c3203721a3b9a55ec55cb5c8d8e60102f6088ec2d7af982df376e"
+        165,
+        "4d5fc3911332a3b6784f3351fad7d780b690a83c",
+        "6325bbd204c487b77244b4d5c3f94c51dafc47c8f8ddf9033f1b312f1ef8d3cd"
       ],
       "ems/noreviveinterrupt/settings.tbl": [
         22,
@@ -6383,14 +6403,14 @@
         "a781cb97a4ff5a0de02541a0579ad626269f01d8e6c2b8f2824d505bdbf23559"
       ],
       "ems/restore_checkpoint_system/rscp_settings.txt": [
-        5403,
-        "19b3b3293092edcfe9bd3e67a865c2fda3633177",
-        "7c255bbad74c9e895900d2ad0cdc0330adc32d3e3369fb72a640b7e3ad0aeff3"
+        676,
+        "04085eecd7cb566e3e92013a3028c2e0a4a0c688",
+        "83b77d29919be9d66e3c8d5123cd4c8e2ad27013ffbdb1199550755fd4d54c17"
       ],
       "ems/shoulder aim assist/setting(2.3).txt": [
-        949,
-        "ea50a02b999a2edc0a4bcdd71d673b53619d2ad5",
-        "8cca7a55be7cb6d1ef3afb9cf6bb149d10a1f6f374f1d7e56bd0558165a42d6b"
+        352,
+        "f2a1825c3a0bf63bcebb35a64e5982d9d7831446",
+        "8d1264784ac355cd6ef1bb5a8012aba282ee5616a6cc636a4c2ba05d5d6ffdd0"
       ],
       "ems/usernameiskouga/keep primary on empty ammo.txt": [
         61,
@@ -6405,9 +6425,9 @@
     },
     "FullGuest": {
       "addonlist.txt": [
-        2206,
-        "dafca8915224bc3840f6d05d5b8c2e625c662912",
-        "e213aeb0b84c4283c3bb067da640cd29c1aef58443a73b99b6653ca96b37cdc8"
+        2146,
+        "62f4fd2da551eb89103c9b21b66191bf957cd0c2",
+        "14f3b937477b7b6ca5c262b4073eafb4b1b920529fa82b2cba057679bcd4ae04"
       ],
       "addons/coop_eight/arms_fallback.vpk": [
         2345117,
@@ -6435,9 +6455,9 @@
         "a3b94180d580b585a6098b8747824be054692bc8ee2d0e85e2abad2b4bebf897"
       ],
       "addons/coop_team_hud.dll": [
-        286720,
-        "c9033990cfb7213ab99ad3771f9afa84c54a6e17",
-        "9c74391688dd634c5d5f6ee769c39b76a84b2f56b85be2c7c07df5256d9127e8"
+        295936,
+        "056973624931226e496a2162c5810c57873215e6",
+        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -6496,8 +6516,8 @@
       ],
       "addons/local_2314785668.vpk": [
         135941,
-        "ec69cde62e0655f1e38e03337fc9d70f1431af25",
-        "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c"
+        "575fc202052e2b4a9fc238f858964b7c8b8bfe17",
+        "69be1cb69631a0b8bf1b56c04c78aa43ef640bbd39817e68171fc948a82cf742"
       ],
       "addons/local_2410233860.vpk": [
         37255,
@@ -6530,9 +6550,9 @@
         "c0192cb2f50ff13dd95c9a0a60d7e34f3ef136f61adcf30509fe4276fa202ef8"
       ],
       "addons/local_2848399287.vpk": [
-        80998,
-        "cbbb6b2bc5079b9e700173a86171c2cbe8917c00",
-        "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72"
+        202520,
+        "71197135ee357a01451e8da25c9d13fe117763cc",
+        "b24d5c004a0fdac7e91abd3173962173b3385264f3b6837677ff30aa4a215410"
       ],
       "addons/local_2863006488.vpk": [
         1010,
@@ -6565,9 +6585,9 @@
         "7643e06412a3e277668f564168f6b875f0b6bc79aedffac1ae8a29e638759998"
       ],
       "addons/local_3229160997.vpk": [
-        31984428,
-        "7023621a7fe3b260628c817cf5eb11a51960097d",
-        "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2"
+        32040718,
+        "69e5fa3015cbf96daf6c5c5c5d7d1ccdaf3fe9ea",
+        "441412823ee93de66dcea9859be4b7632faec0fee075227c5bbb9977f6375675"
       ],
       "addons/local_3233665119.vpk": [
         264711,
@@ -6650,9 +6670,9 @@
         "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10"
       ],
       "addons/local_3480207636.vpk": [
-        3764,
-        "62bd5ce55e313d65f2779a67ec5cac145a8c8e00",
-        "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288"
+        3735,
+        "5534b3e286e9f376bd189270f1226e6ae136feb4",
+        "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299"
       ],
       "addons/local_3506353460.vpk": [
         21274,
@@ -6660,19 +6680,14 @@
         "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a"
       ],
       "addons/local_3548015440.vpk": [
-        470,
-        "3dfc67cb784ead35d4c7b7c3712265793cc551aa",
-        "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705"
-      ],
-      "addons/local_3560760655.vpk": [
-        3309,
-        "e7793bf63292b78052bc61af148a4c2ac2b55070",
-        "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f"
+        489,
+        "89d6e111bb57eecf4b285dab4b2a5e19df0dbc64",
+        "ac3f7ddcc44f117e7c22aeab3f08db335d7ab0f2a92141b858058829c3b7eb69"
       ],
       "addons/local_3566800973.vpk": [
-        242687,
-        "f5805603ca0d14e70809ad1f970c9c22b6c66f13",
-        "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff"
+        240511,
+        "317739581d353006d62719d4416cb48d995fec65",
+        "ab059f4db5498c54074e68cb769c734031ead3ab177d4632d854c8bd1a0ac909"
       ],
       "addons/local_3576304760.vpk": [
         707,
@@ -6740,9 +6755,9 @@
         "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
       ],
       "addons/local_3731722570.vpk": [
-        38880,
-        "9011b02115091c94d0b7a6a3b42e894734baa310",
-        "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703"
+        38888,
+        "d7cd11e33a5515fc57feff3f7439e63574f286b1",
+        "a7eca248b1a6208bbab318401f66ced4c4e60d1c8babd44d135f98060525abac"
       ],
       "addons/local_3777098698.vpk": [
         103319,
@@ -6784,11 +6799,6 @@
         "e69b3a7a566f50306fa56705ffebd8673f105b54",
         "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
       ],
-      "addons/local_3829022697.vpk": [
-        138733502,
-        "65b2bffb485ec5509f6a0d14b0e12eba44a050f6",
-        "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86"
-      ],
       "addons/local_3841737618.vpk": [
         1042174,
         "0f8eb7f19a9acd8e8c42b4c1a78b423d612c99d4",
@@ -6815,14 +6825,14 @@
         "9d134026fa820629f8e798ba5041a886b7bdf960bdfd2f642b0a5a9d0bdcc625"
       ],
       "cfg/autoexec.cfg": [
-        90,
-        "fa80d56b34f64649bb517c6de95ec31c6890b03d",
-        "717db82bf92d33ad7a1627a27702133063000b4970aa643a631eac8a93d61091"
+        115,
+        "af1a6f92e2afa65fbe31c5c918d14640e03fbae2",
+        "a0672a2d85ac6256f9726352d5c0fbb73ba71f504897d40917f32df6ea08b304"
       ],
       "cfg/coop_friend_keys.cfg": [
-        1639,
-        "819357c30800590769504093ab3e8411bda962ac",
-        "f2a45b670e5709beeca5a81fe31774142879942560542ce6be1c958ff988a81c"
+        1691,
+        "f67962f6db2f9db360fdfe757c352d5aed88baf8",
+        "3e57cc46fc0b40f4d3781a5bb0a6241863d43cb8cfaaeb747cc52394898a7f95"
       ],
       "cfg/coop_unrecord_preset.cfg": [
         4759,
@@ -6834,10 +6844,15 @@
         "f5fde4e5d3b469ef233320e5419d955e62d23c62",
         "1748a2b1b3d7e01db990c9a375fc548b2a097859507b16b3c9e6ae2a45dacabb"
       ],
+      "cfg/coop_user_keys.cfg": [
+        244,
+        "5d803af3983ea040136c985c8c2611ed1afb9abd",
+        "9f39d1bb1d0057baa19f6db4b7324c1f9e476269de5bdd162b9f76adc40eda31"
+      ],
       "cfg/l4d2_workshop_visuals.cfg": [
-        1728,
-        "b6368a8ada8d102ba5b1f62c7b7ee5dbd0a78b23",
-        "74641da176341a05fd495a20196ff2758387372bc4b421edcf6bade80e4223a0"
+        1716,
+        "e31e7657b7ae4fd5deb2a16507a6d011b0180c4b",
+        "0796651d145cea2be2ef1b9c4c56ef86a004165e53edcfb934b1e0df331b3244"
       ],
       "cfg/listenserver.cfg": [
         51,
@@ -6880,9 +6895,9 @@
         "61a35d92b7b9b573cc2fff733db381df4079f0eb58a8013ada6cf998960ad3f9"
       ],
       "ems/carryincap/carryincapconfig.txt": [
-        959,
-        "ad5c15a2ab69d5712bfbd85f33a70435531a60a9",
-        "af8fd827b740c2aa813676470fe189cd69df5597cbb30b50146d3d7a7c5b8462"
+        462,
+        "15cdee29fd374f22582966fbe070cbe83797fdfe",
+        "2d5181d2fc42832c7c0c9234a04b74837aa84f75dd29038515b003090610221e"
       ],
       "ems/feedback/bodyshot.txt": [
         1,
@@ -6900,9 +6915,9 @@
         "3ce99b050288aff953478af0546b5bab1f9d24fdd36160aa6a06bdf71b57fc70"
       ],
       "ems/gunshot_hordes/weapon_volume.txt": [
-        1262,
-        "2c05ae190b929084aabe0b91854a4b5d8e8eba21",
-        "b7ff65e168265acec733dd99e137f0e04fc41fe633211bd1a64d33c4e6f08be3"
+        602,
+        "4070456d0ca3d389dd8f6b5a6ced8357a0147d99",
+        "7e04c94e64738a19bab1a2e179b34f12e02b1ac2b7c2a82421a6cb563bd179f9"
       ],
       "ems/lxc/ads_hitmarker/settings.txt": [
         924,
@@ -6910,14 +6925,14 @@
         "659db4fa3deb043c21690fbf477269b7e45fe6cb25a2fabcfc055f11a7b18cf3"
       ],
       "ems/lxc/inspect_weapon/settings.txt": [
-        1427,
-        "3735f0b50909828021a6ab59f574cd2e1d8bef67",
-        "f5e0b5e1122b9086f97ce44beabc4a9693a12a9428533f475fac810b2533beaf"
+        1255,
+        "ac040bba344217f5de6cb576bbd54efda92ea0b4",
+        "9167e4e30663df37c4fcd584ce338e82e72f9c2da94d203f2d37444b52f9c31c"
       ],
       "ems/mantle_system/config.cfg": [
-        918,
-        "9595749fd6958df712985af7ce4f954543695a45",
-        "a1d4689a931c3203721a3b9a55ec55cb5c8d8e60102f6088ec2d7af982df376e"
+        165,
+        "4d5fc3911332a3b6784f3351fad7d780b690a83c",
+        "6325bbd204c487b77244b4d5c3f94c51dafc47c8f8ddf9033f1b312f1ef8d3cd"
       ],
       "ems/noreviveinterrupt/settings.tbl": [
         22,
@@ -6925,14 +6940,14 @@
         "a781cb97a4ff5a0de02541a0579ad626269f01d8e6c2b8f2824d505bdbf23559"
       ],
       "ems/restore_checkpoint_system/rscp_settings.txt": [
-        5403,
-        "19b3b3293092edcfe9bd3e67a865c2fda3633177",
-        "7c255bbad74c9e895900d2ad0cdc0330adc32d3e3369fb72a640b7e3ad0aeff3"
+        676,
+        "04085eecd7cb566e3e92013a3028c2e0a4a0c688",
+        "83b77d29919be9d66e3c8d5123cd4c8e2ad27013ffbdb1199550755fd4d54c17"
       ],
       "ems/shoulder aim assist/setting(2.3).txt": [
-        949,
-        "ea50a02b999a2edc0a4bcdd71d673b53619d2ad5",
-        "8cca7a55be7cb6d1ef3afb9cf6bb149d10a1f6f374f1d7e56bd0558165a42d6b"
+        352,
+        "f2a1825c3a0bf63bcebb35a64e5982d9d7831446",
+        "8d1264784ac355cd6ef1bb5a8012aba282ee5616a6cc636a4c2ba05d5d6ffdd0"
       ],
       "ems/usernameiskouga/keep primary on empty ammo.txt": [
         61,
@@ -6947,9 +6962,9 @@
     },
     "PluginsHost": {
       "addonlist.txt": [
-        1786,
-        "e03d5aafc245f186efd37fcb76e6cd272d914e67",
-        "87a5bcc759851af9c0654258aeeddb66d15acb389ed5b9a4373ed9d81a6b0b62"
+        1726,
+        "1373143e9a5e12227d7bac7f2fb9e4499e874a48",
+        "816cd2e21c0251c935d6c179178d5c14d89eb69219881fc1a267af58ce9eefbe"
       ],
       "addons/coop_eight/arms_fallback.vpk": [
         2345117,
@@ -6967,9 +6982,9 @@
         "1633a852f318ce56991a46b62164e431477d07e1c03cef54c15cf4d00f86aa5d"
       ],
       "addons/coop_team_hud.dll": [
-        286720,
-        "c9033990cfb7213ab99ad3771f9afa84c54a6e17",
-        "9c74391688dd634c5d5f6ee769c39b76a84b2f56b85be2c7c07df5256d9127e8"
+        295936,
+        "056973624931226e496a2162c5810c57873215e6",
+        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -7033,8 +7048,8 @@
       ],
       "addons/local_2314785668.vpk": [
         135941,
-        "ec69cde62e0655f1e38e03337fc9d70f1431af25",
-        "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c"
+        "575fc202052e2b4a9fc238f858964b7c8b8bfe17",
+        "69be1cb69631a0b8bf1b56c04c78aa43ef640bbd39817e68171fc948a82cf742"
       ],
       "addons/local_2410233860.vpk": [
         37255,
@@ -7132,24 +7147,19 @@
         "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10"
       ],
       "addons/local_3480207636.vpk": [
-        3764,
-        "62bd5ce55e313d65f2779a67ec5cac145a8c8e00",
-        "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288"
+        3735,
+        "5534b3e286e9f376bd189270f1226e6ae136feb4",
+        "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299"
       ],
       "addons/local_3506353460.vpk": [
         21274,
         "05053b6dc02c09390cb145dfc5ef279207e2e3b5",
         "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a"
       ],
-      "addons/local_3560760655.vpk": [
-        3309,
-        "e7793bf63292b78052bc61af148a4c2ac2b55070",
-        "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f"
-      ],
       "addons/local_3566800973.vpk": [
-        242687,
-        "f5805603ca0d14e70809ad1f970c9c22b6c66f13",
-        "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff"
+        240511,
+        "317739581d353006d62719d4416cb48d995fec65",
+        "ab059f4db5498c54074e68cb769c734031ead3ab177d4632d854c8bd1a0ac909"
       ],
       "addons/local_3576304760.vpk": [
         707,
@@ -7217,9 +7227,9 @@
         "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
       ],
       "addons/local_3731722570.vpk": [
-        38880,
-        "9011b02115091c94d0b7a6a3b42e894734baa310",
-        "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703"
+        38888,
+        "d7cd11e33a5515fc57feff3f7439e63574f286b1",
+        "a7eca248b1a6208bbab318401f66ced4c4e60d1c8babd44d135f98060525abac"
       ],
       "addons/local_3777098698.vpk": [
         103319,
@@ -7250,11 +7260,6 @@
         58181550,
         "e69b3a7a566f50306fa56705ffebd8673f105b54",
         "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
-      ],
-      "addons/local_3829022697.vpk": [
-        138733502,
-        "65b2bffb485ec5509f6a0d14b0e12eba44a050f6",
-        "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86"
       ],
       "addons/local_3841737618.vpk": [
         1042174,
@@ -8976,10 +8981,20 @@
         "e7de29f5bf292e094cc1f30890146c80fccb102e",
         "d0ddafd8b3b068392f850f29c5ac80558b8784c2da631d667adf9fed3aafb986"
       ],
+      "addons/sourcemod/plugins/coop_air_slide.smx": [
+        7169,
+        "0179869f79e54072e1c19200d0426a677d71c673",
+        "da4cb3a3e9cef25ded3fac84e66427234f2a14a36e4717264cb745c18d211e9e"
+      ],
       "addons/sourcemod/plugins/coop_autojoin.smx": [
         9060,
         "f94572b69cf49d2d2b86cfba832caa3844b1150d",
         "676818a27a483a56fbbe3462d35375d9dc3a96759dfc1d6d7e26457134b10080"
+      ],
+      "addons/sourcemod/plugins/coop_chainsaw.smx": [
+        6776,
+        "d91b5274cf1cba03322036a4874488ab0997d081",
+        "aa3506583241849a54c70840df9b3877b8d78b1e4a1252498f2cf9b141cefb0d"
       ],
       "addons/sourcemod/plugins/coop_feedback.smx": [
         3910,
@@ -8987,9 +9002,24 @@
         "a86bf2249b6df195e6826041d802dccb2f3bd62182a124e035186fd9f3171202"
       ],
       "addons/sourcemod/plugins/coop_frenzy.smx": [
-        16054,
-        "9d0f7752959d120bb395a95eba289c52f9576656",
-        "8941ecc958c7ce1cb1aa7bf64c5adfa295352ac861623c42e1e870285cf80925"
+        16403,
+        "a2638dbb3ddf3909ab8da36a7d2044c76fb7d17b",
+        "9fc86cf5522c2e804b2e4425ce13de1904b884713692e0f546b97013a6f3bba4"
+      ],
+      "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [
+        5910,
+        "7b531564eb5894433b459bae4baaad3a4589d81f",
+        "d16199921f92c7303f0e36e5c645abb49f85e867a5b945bdff65fb494d6946e4"
+      ],
+      "addons/sourcemod/plugins/coop_gl.smx": [
+        3255,
+        "f91e687006b84adbd61f09827ebfe32c30abed41",
+        "4d419228ba3b2044a804a56a17249fdc8b645662e2807dd91e5496646ed4767d"
+      ],
+      "addons/sourcemod/plugins/coop_multi_items.smx": [
+        17707,
+        "3fd2f4229e32411370e65e964d983e53cb894fd9",
+        "06cec7dc4c3d3be743c2e4d1ab0baa64855b73843b8177793887567b0819bd82"
       ],
       "addons/sourcemod/plugins/coop_survivor_identity.smx": [
         11170,
@@ -8997,9 +9027,9 @@
         "e2978ff8ee22ee2ecc6413e448ba2c39d9153971b740a9e0a301fcdbc4456820"
       ],
       "addons/sourcemod/plugins/coop_team_status.smx": [
-        14301,
-        "7875b84fd271a086ba7406582ea30740ca816396",
-        "68649126667bc13fddf4796b4a0da3355517f98fb1c524625b9aff65c3e0d3ae"
+        15689,
+        "48b9e5398df55369022402bc10f7b78c4a280207",
+        "91c029ffcc1517784744253ff870c7a90a8752fcf7e1485c376dff1438159b6c"
       ],
       "addons/sourcemod/plugins/disabled/admin-sql-prefetch.smx": [
         6790,
@@ -13092,14 +13122,19 @@
         "5306198050b24aff0dac5e55ff2a4be9ab8ba97a9165387904309f0295df3b4b"
       ],
       "cfg/autoexec.cfg": [
-        27,
-        "aed8b007a505339691a873d6ef6631fab86b9de5",
-        "47f8081e3d60075684ffdc69fdd4ef0908eb44634312a718624ac7e3cfb2a9e4"
+        52,
+        "fef376a3a252ecf09768ce0693330c9c189dbcf2",
+        "89b71abee321276af0660e30c4c05bfe08567222446fcf4f5ec561440a3908de"
       ],
       "cfg/coop_friend_keys.cfg": [
-        1639,
-        "819357c30800590769504093ab3e8411bda962ac",
-        "f2a45b670e5709beeca5a81fe31774142879942560542ce6be1c958ff988a81c"
+        1691,
+        "f67962f6db2f9db360fdfe757c352d5aed88baf8",
+        "3e57cc46fc0b40f4d3781a5bb0a6241863d43cb8cfaaeb747cc52394898a7f95"
+      ],
+      "cfg/coop_user_keys.cfg": [
+        244,
+        "5d803af3983ea040136c985c8c2611ed1afb9abd",
+        "9f39d1bb1d0057baa19f6db4b7324c1f9e476269de5bdd162b9f76adc40eda31"
       ],
       "cfg/listenserver.cfg": [
         162,
@@ -13177,9 +13212,9 @@
         "61a35d92b7b9b573cc2fff733db381df4079f0eb58a8013ada6cf998960ad3f9"
       ],
       "ems/carryincap/carryincapconfig.txt": [
-        959,
-        "ad5c15a2ab69d5712bfbd85f33a70435531a60a9",
-        "af8fd827b740c2aa813676470fe189cd69df5597cbb30b50146d3d7a7c5b8462"
+        462,
+        "15cdee29fd374f22582966fbe070cbe83797fdfe",
+        "2d5181d2fc42832c7c0c9234a04b74837aa84f75dd29038515b003090610221e"
       ],
       "ems/freelyhealing/settings.tbl": [
         49,
@@ -13192,14 +13227,14 @@
         "659db4fa3deb043c21690fbf477269b7e45fe6cb25a2fabcfc055f11a7b18cf3"
       ],
       "ems/lxc/inspect_weapon/settings.txt": [
-        1427,
-        "3735f0b50909828021a6ab59f574cd2e1d8bef67",
-        "f5e0b5e1122b9086f97ce44beabc4a9693a12a9428533f475fac810b2533beaf"
+        1255,
+        "ac040bba344217f5de6cb576bbd54efda92ea0b4",
+        "9167e4e30663df37c4fcd584ce338e82e72f9c2da94d203f2d37444b52f9c31c"
       ],
       "ems/mantle_system/config.cfg": [
-        918,
-        "9595749fd6958df712985af7ce4f954543695a45",
-        "a1d4689a931c3203721a3b9a55ec55cb5c8d8e60102f6088ec2d7af982df376e"
+        165,
+        "4d5fc3911332a3b6784f3351fad7d780b690a83c",
+        "6325bbd204c487b77244b4d5c3f94c51dafc47c8f8ddf9033f1b312f1ef8d3cd"
       ],
       "ems/noreviveinterrupt/settings.tbl": [
         22,
@@ -13207,14 +13242,14 @@
         "a781cb97a4ff5a0de02541a0579ad626269f01d8e6c2b8f2824d505bdbf23559"
       ],
       "ems/restore_checkpoint_system/rscp_settings.txt": [
-        5403,
-        "19b3b3293092edcfe9bd3e67a865c2fda3633177",
-        "7c255bbad74c9e895900d2ad0cdc0330adc32d3e3369fb72a640b7e3ad0aeff3"
+        676,
+        "04085eecd7cb566e3e92013a3028c2e0a4a0c688",
+        "83b77d29919be9d66e3c8d5123cd4c8e2ad27013ffbdb1199550755fd4d54c17"
       ],
       "ems/shoulder aim assist/setting(2.3).txt": [
-        949,
-        "ea50a02b999a2edc0a4bcdd71d673b53619d2ad5",
-        "8cca7a55be7cb6d1ef3afb9cf6bb149d10a1f6f374f1d7e56bd0558165a42d6b"
+        352,
+        "f2a1825c3a0bf63bcebb35a64e5982d9d7831446",
+        "8d1264784ac355cd6ef1bb5a8012aba282ee5616a6cc636a4c2ba05d5d6ffdd0"
       ],
       "ems/usernameiskouga/keep primary on empty ammo.txt": [
         61,
@@ -13229,9 +13264,9 @@
     },
     "PluginsGuest": {
       "addonlist.txt": [
-        1786,
-        "e03d5aafc245f186efd37fcb76e6cd272d914e67",
-        "87a5bcc759851af9c0654258aeeddb66d15acb389ed5b9a4373ed9d81a6b0b62"
+        1726,
+        "1373143e9a5e12227d7bac7f2fb9e4499e874a48",
+        "816cd2e21c0251c935d6c179178d5c14d89eb69219881fc1a267af58ce9eefbe"
       ],
       "addons/coop_eight/arms_fallback.vpk": [
         2345117,
@@ -13249,9 +13284,9 @@
         "1633a852f318ce56991a46b62164e431477d07e1c03cef54c15cf4d00f86aa5d"
       ],
       "addons/coop_team_hud.dll": [
-        286720,
-        "c9033990cfb7213ab99ad3771f9afa84c54a6e17",
-        "9c74391688dd634c5d5f6ee769c39b76a84b2f56b85be2c7c07df5256d9127e8"
+        295936,
+        "056973624931226e496a2162c5810c57873215e6",
+        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -13305,8 +13340,8 @@
       ],
       "addons/local_2314785668.vpk": [
         135941,
-        "ec69cde62e0655f1e38e03337fc9d70f1431af25",
-        "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c"
+        "575fc202052e2b4a9fc238f858964b7c8b8bfe17",
+        "69be1cb69631a0b8bf1b56c04c78aa43ef640bbd39817e68171fc948a82cf742"
       ],
       "addons/local_2410233860.vpk": [
         37255,
@@ -13404,24 +13439,19 @@
         "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10"
       ],
       "addons/local_3480207636.vpk": [
-        3764,
-        "62bd5ce55e313d65f2779a67ec5cac145a8c8e00",
-        "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288"
+        3735,
+        "5534b3e286e9f376bd189270f1226e6ae136feb4",
+        "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299"
       ],
       "addons/local_3506353460.vpk": [
         21274,
         "05053b6dc02c09390cb145dfc5ef279207e2e3b5",
         "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a"
       ],
-      "addons/local_3560760655.vpk": [
-        3309,
-        "e7793bf63292b78052bc61af148a4c2ac2b55070",
-        "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f"
-      ],
       "addons/local_3566800973.vpk": [
-        242687,
-        "f5805603ca0d14e70809ad1f970c9c22b6c66f13",
-        "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff"
+        240511,
+        "317739581d353006d62719d4416cb48d995fec65",
+        "ab059f4db5498c54074e68cb769c734031ead3ab177d4632d854c8bd1a0ac909"
       ],
       "addons/local_3576304760.vpk": [
         707,
@@ -13489,9 +13519,9 @@
         "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
       ],
       "addons/local_3731722570.vpk": [
-        38880,
-        "9011b02115091c94d0b7a6a3b42e894734baa310",
-        "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703"
+        38888,
+        "d7cd11e33a5515fc57feff3f7439e63574f286b1",
+        "a7eca248b1a6208bbab318401f66ced4c4e60d1c8babd44d135f98060525abac"
       ],
       "addons/local_3777098698.vpk": [
         103319,
@@ -13523,11 +13553,6 @@
         "e69b3a7a566f50306fa56705ffebd8673f105b54",
         "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
       ],
-      "addons/local_3829022697.vpk": [
-        138733502,
-        "65b2bffb485ec5509f6a0d14b0e12eba44a050f6",
-        "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86"
-      ],
       "addons/local_3841737618.vpk": [
         1042174,
         "0f8eb7f19a9acd8e8c42b4c1a78b423d612c99d4",
@@ -13554,14 +13579,19 @@
         "9d134026fa820629f8e798ba5041a886b7bdf960bdfd2f642b0a5a9d0bdcc625"
       ],
       "cfg/autoexec.cfg": [
-        27,
-        "aed8b007a505339691a873d6ef6631fab86b9de5",
-        "47f8081e3d60075684ffdc69fdd4ef0908eb44634312a718624ac7e3cfb2a9e4"
+        52,
+        "fef376a3a252ecf09768ce0693330c9c189dbcf2",
+        "89b71abee321276af0660e30c4c05bfe08567222446fcf4f5ec561440a3908de"
       ],
       "cfg/coop_friend_keys.cfg": [
-        1639,
-        "819357c30800590769504093ab3e8411bda962ac",
-        "f2a45b670e5709beeca5a81fe31774142879942560542ce6be1c958ff988a81c"
+        1691,
+        "f67962f6db2f9db360fdfe757c352d5aed88baf8",
+        "3e57cc46fc0b40f4d3781a5bb0a6241863d43cb8cfaaeb747cc52394898a7f95"
+      ],
+      "cfg/coop_user_keys.cfg": [
+        244,
+        "5d803af3983ea040136c985c8c2611ed1afb9abd",
+        "9f39d1bb1d0057baa19f6db4b7324c1f9e476269de5bdd162b9f76adc40eda31"
       ],
       "cfg/listenserver.cfg": [
         51,
@@ -13604,9 +13634,9 @@
         "61a35d92b7b9b573cc2fff733db381df4079f0eb58a8013ada6cf998960ad3f9"
       ],
       "ems/carryincap/carryincapconfig.txt": [
-        959,
-        "ad5c15a2ab69d5712bfbd85f33a70435531a60a9",
-        "af8fd827b740c2aa813676470fe189cd69df5597cbb30b50146d3d7a7c5b8462"
+        462,
+        "15cdee29fd374f22582966fbe070cbe83797fdfe",
+        "2d5181d2fc42832c7c0c9234a04b74837aa84f75dd29038515b003090610221e"
       ],
       "ems/freelyhealing/settings.tbl": [
         49,
@@ -13619,14 +13649,14 @@
         "659db4fa3deb043c21690fbf477269b7e45fe6cb25a2fabcfc055f11a7b18cf3"
       ],
       "ems/lxc/inspect_weapon/settings.txt": [
-        1427,
-        "3735f0b50909828021a6ab59f574cd2e1d8bef67",
-        "f5e0b5e1122b9086f97ce44beabc4a9693a12a9428533f475fac810b2533beaf"
+        1255,
+        "ac040bba344217f5de6cb576bbd54efda92ea0b4",
+        "9167e4e30663df37c4fcd584ce338e82e72f9c2da94d203f2d37444b52f9c31c"
       ],
       "ems/mantle_system/config.cfg": [
-        918,
-        "9595749fd6958df712985af7ce4f954543695a45",
-        "a1d4689a931c3203721a3b9a55ec55cb5c8d8e60102f6088ec2d7af982df376e"
+        165,
+        "4d5fc3911332a3b6784f3351fad7d780b690a83c",
+        "6325bbd204c487b77244b4d5c3f94c51dafc47c8f8ddf9033f1b312f1ef8d3cd"
       ],
       "ems/noreviveinterrupt/settings.tbl": [
         22,
@@ -13634,14 +13664,14 @@
         "a781cb97a4ff5a0de02541a0579ad626269f01d8e6c2b8f2824d505bdbf23559"
       ],
       "ems/restore_checkpoint_system/rscp_settings.txt": [
-        5403,
-        "19b3b3293092edcfe9bd3e67a865c2fda3633177",
-        "7c255bbad74c9e895900d2ad0cdc0330adc32d3e3369fb72a640b7e3ad0aeff3"
+        676,
+        "04085eecd7cb566e3e92013a3028c2e0a4a0c688",
+        "83b77d29919be9d66e3c8d5123cd4c8e2ad27013ffbdb1199550755fd4d54c17"
       ],
       "ems/shoulder aim assist/setting(2.3).txt": [
-        949,
-        "ea50a02b999a2edc0a4bcdd71d673b53619d2ad5",
-        "8cca7a55be7cb6d1ef3afb9cf6bb149d10a1f6f374f1d7e56bd0558165a42d6b"
+        352,
+        "f2a1825c3a0bf63bcebb35a64e5982d9d7831446",
+        "8d1264784ac355cd6ef1bb5a8012aba282ee5616a6cc636a4c2ba05d5d6ffdd0"
       ],
       "ems/usernameiskouga/keep primary on empty ammo.txt": [
         61,

@@ -1,7 +1,7 @@
 // coop_skill_notice <recipient> <event> <weapon kind/slot> <seconds>
 // Independent, box-free, icon-free dynamic caption for the active player's weapon skill.
 namespace {
-enum SkillEvent { HideActive, ActiveTime, RemainingCooldown, WeaponReady };
+enum SkillEvent { HideActive, ActiveTime, RemainingCooldown, WeaponReady, ChainsawLow, ChainsawEmpty };
 static constexpr int kNoticeLevels = 10;
 static constexpr ULONGLONG kNoticeLifetimeMs = 2000;
 static constexpr ULONGLONG kNoticeFadeInMs = 180;
@@ -201,7 +201,7 @@ static void ReceiveSkillNotice(const CCommand &args) {
     int recipient, type, detail, seconds;
     const char *field = args[1];
     if (!ReadInt(field, 1, 64, 0, recipient) || recipient != engine->GetLocalPlayer()) return;
-    field = args[2]; if (!ReadInt(field, HideActive, WeaponReady, 0, type)) return;
+    field = args[2]; if (!ReadInt(field, HideActive, ChainsawEmpty, 0, type)) return;
     field = args[3]; if (!ReadInt(field, 0, 19, 0, detail)) return;
     field = args[4]; if (!ReadInt(field, 0, 45, 0, seconds)) return;
 
@@ -224,6 +224,14 @@ static void ReceiveSkillNotice(const CCommand &args) {
         case RemainingCooldown:
             if (detail > 1 || !seconds) return;
             swprintf_s(noticeText, L"%ls狂热冷却 | 还剩 %d 秒", detail ? L"近战" : L"枪械", seconds);
+            break;
+        case ChainsawLow:
+            if (detail || seconds < 1 || seconds > 15) return;
+            swprintf_s(noticeText, L"电锯油量不足 5%% | 还需约 %d 秒启动", seconds);
+            break;
+        case ChainsawEmpty:
+            if (detail || seconds) return;
+            wcscpy_s(noticeText, L"电锯油量已耗尽 | 正在自动补油");
             break;
         case WeaponReady:
             if (detail > 1 || seconds) return;

@@ -161,9 +161,16 @@ class NativeRoster {
             if(solid.w)put(down?35:11+color,solid);
             if(!down && m.temp){Box temporary=bar;temporary.x+=solid.w;temporary.w=bar.w*total/maxhp-solid.w;if(temporary.w>0)put(14+color,temporary);}
             if(!down){
-                if(m.throwable)put(25+m.throwable,Shape(normal,"IconForSlot_Grenade",{84,23,14,14},h));
-                if(m.medical)put(25+m.medical,Shape(normal,"IconForSlot_First_Aid",{98,23,14,14},h));
-                if(m.pills)put(25+m.pills,Shape(normal,"IconForSlot_Pills",{112,23,14,14},h));
+                static constexpr int itemPart[]={0,26,27,28,29,30,
+#ifdef COOP_MULTI_HUD
+                    32,31,34,33
+#else
+                    31,32,33,34
+#endif
+                };
+                if(m.throwable)put(itemPart[m.throwable],Shape(normal,"IconForSlot_Grenade",{84,23,14,14},h));
+                if(m.medical)put(itemPart[m.medical],Shape(normal,"IconForSlot_First_Aid",{98,23,14,14},h));
+                if(m.pills)put(itemPart[m.pills],Shape(normal,"IconForSlot_Pills",{112,23,14,14},h));
             }
         } else put(17,Shape(normal,"Dead",{0,16,256,128},h));
         for(int k=0;k<PartCount;k++)if(!shown[k])panels->SetVisible(p[k],false);
@@ -200,14 +207,27 @@ class NativeRoster {
                 numberHandles[card]=p[20];numberValues[card]=total;
             }
             place(20,4,{down?111:110,25,20,10});
-            place(21,3,{102,25,12,12});
+            int kitX=102;
+#ifdef COOP_MULTI_HUD
+            if(m.mask>=0) kitX=126-(total>=100?3:total>=10?2:1)*6-9;
+#endif
+            place(21,3,{kitX,25,12,12});
             if(down)place(24,3,{45,25,55,12});
-            else{
+            else if(m.mask<0){
                 if(m.throwable)place(25+m.throwable,3,{45,25,10,10});
                 if(m.medical)place(25+m.medical,3,{56,25,10,10});
                 if(m.pills)place(25+m.pills,3,{67,25,10,10});
             }
         }
+#ifdef COOP_MULTI_HUD
+        if(m.mask>=0){
+            int count=0;
+            for(int b=0;b<9;b++)if(m.mask&(1<<b)){
+                place(26+b,3,{12+(27*count+1)/2,62,11,11});count++;
+            }
+            Multi::CardRow(card,parent,x,y,height,count);
+        }
+#endif
         NameLabel(p[9],card,name);
         // Native B4B's dead graphic covers the usual name area.
         if(m.state!=2)place(9,3,{45,35,96,12});
@@ -275,6 +295,11 @@ public:
             }
             if(best>=0){match[j]=best;represented[best]=true;lastLookup[j]=roster[best].entity;}
         }
+        bool multiLayout=false;
+#ifdef COOP_MULTI_HUD
+        multiLayout=b4bLayout && roster[0].mask>=0;
+#endif
+        if(multiLayout && match[3]>=0){represented[match[3]]=false;match[3]=-1;}
         if(match[3]>=0){
             represented[match[3]]=false;
             int first=0;while(first<used && (represented[first] || roster[first].entity==local))++first;
@@ -286,7 +311,7 @@ public:
         auto bg=Shape(vertical?0:normal,"BackgroundImage",{-3,9,143,70},h);
         for(int j=0;j<7;j++){
             int idx=(j<4)?match[j]:-1;
-            if(j<4 && idx>=0 && !(l4d1Map && roster[idx].character<4)){
+            if(!multiLayout && j<4 && idx>=0 && !(l4d1Map && roster[idx].character<4)){
                 if(vertical)Position(j,slots[j],base[j],seats[j].x,seats[j].y);
                 else Restore(original[j],slots[j]);
                 cardIds[j]=nativeIds[j]=roster[idx].entity;
@@ -300,13 +325,20 @@ public:
                 if(j<4 && slots[j] && panels->IsVisible(slots[j]) && draw)Position(j,slots[j],base[j],Offscreen,seats[j].y);
             }
             if(idx<0 || !draw || (j<4 && nativeIds[j])){
+#ifdef COOP_MULTI_HUD
+                if(multiLayout)Multi::CardRow(j,parent,0,0,h,0);
+#endif
                 for(auto p:parts.slots[j])panels->SetVisible(p,false);
                 continue;
             }
             int col=j%4;
             int x=origin.x+seats[col].x, y=origin.y+seats[col].y;
             if(b4bLayout){
-                if(j>=4)x+=seats[col].w;
+                if(multiLayout){
+                    const int rows[]={324,276,228,180,324,276,228};
+                    x=origin.x+base[0].x+(j>=4?MulDiv(147,h,480):0);
+                    y=MulDiv(rows[j],h,480);
+                }else if(j>=4)x+=seats[col].w;
                 DrawB4B(parts,parent,j,roster[idx],names[idx],x,y,h);
                 continue;
             }

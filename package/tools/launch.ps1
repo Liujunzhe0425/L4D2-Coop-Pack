@@ -2,6 +2,7 @@
     [ValidateSet('FullHost','FullGuest','PluginsHost','PluginsGuest')][string]$Profile='FullHost',
     [ValidateSet('Install','Resume','Restore','Vanilla','VerifyPackage')][string]$Action='Install',
     [string]$Snapshot,
+    [string]$IsolatedGame,
     [switch]$ConfirmReset
 )
 $ErrorActionPreference='Stop'
@@ -127,6 +128,7 @@ try {
         if($Profile -like '*Guest'){$arguments+='--guest'}
         if($Action -eq 'Resume'){$arguments+='--resume'}
         if($ConfirmReset){$arguments+='--confirm-reset'}
+        if($IsolatedGame){$arguments+=@('--isolated-game',$IsolatedGame)}
     }
     & (Join-Path $folder 'python.exe') -I -S -B -X utf8 (Join-Path $PSScriptRoot 'run.py') --pack $pack @arguments
     if($LASTEXITCODE -ne 0){throw "操作未完成（退出码 $LASTEXITCODE）。"}

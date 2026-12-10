@@ -1,6 +1,6 @@
 # L4D2 自用合作战役整合包
 
-**v2026.12.09.1** 适用于 Windows Steam 版《求生之路 2》。房主与队友使用同一版即可开八人本地战役。全套有 73 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。安装后工坊订阅为零。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.09.1) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
+**v2026.12.10** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 71 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.10) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
 
 ## 安装
 
@@ -8,14 +8,34 @@
 
 | 菜单 | 适用场景 |
 |---|---|
-| **1 安装全套 · 八人房主** | 创建本地房，也可以加入好友。Steam 启动项为 `-insecure +sv_setmax 31 -maxplayers 31`。 |
-| **2 安装全套 · 仅作客机** | 加入好友的房间。Steam 启动项为 `-insecure`。 |
+| **1 安装全套 · 八人房主** | 创建本地房，也可以加入好友。建议添加 Steam 启动项 `-insecure +sv_setmax 31 -maxplayers 31`。 |
+| **2 安装全套 · 仅作客机** | 加入好友的房间。建议添加 Steam 启动项 `-insecure`。 |
 | **3 恢复首次安装前的备份** | 还原备份中的个人模组、配置、启动项和原有订阅。核对后输入 `RESTORE`。 |
 | **4 恢复纯净原版** | 按本机 Steam 官方文件清单恢复游戏，清除当前账号的 App 550 工坊订阅、云配置、启动项以及游戏目录内的非原版内容，包括个人存档与截图。核对后输入 `VANILLA`。 |
 
-选 1 或 2 后，安装器先联网确认最新正式版，再按所选方案核对本机文件内容、加载顺序、配置、工坊订阅和启动项。全部一致时提示已是最新版。只要有差异，输入 `RESET` 后，安装器会备份当前内容、清理旧模组与相关配置、从零部署，再读取游戏目录完成复核。房主和客机切换也走这一流程。备份位于 `%LOCALAPPDATA%\L4D2-Coop-Setup` 下，完成时会显示本轮快照路径。
+选 1 或 2 会从 GitHub 取校验过的新版配置、固定版本的模组底包与自有设置；先在准备目录重建，再更新游戏。保留个人皮肤、模组、配置、启用开关、Steam 云、订阅与启动项；同名但来源不明的插件或模组会触发保护。同版本 SourceMod 框架已在运行中更新的官方 gamedata 保持原样，不会被发行副本降级覆盖。请保留输出的回滚备份路径。
 
-安装器从 GitHub 正式版一次拉取锁定版本的本地模组封存包（约 85 MB，内含全部 73 项已定版模组及配置，不依赖工坊原件直链，免受上游作者更新导致的 404 断链），并在本地结合本机官方游戏资源生成队伍面板、袖口与命中反馈资源。配置包提供安装程序与基础配置；两个 ZIP 均可提前放到安装器同目录直接复用。每一份封存成员与成品均校验 SHA-256。安装前请为现有个人模组另预留足够的备份空间。 [配置包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Coop-Pack.zip) · [本地模组封存包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Mods-Bundle.zip) · [Agent 部署提示词](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Prompt.md)
+从 GitHub 获取[配置包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Coop-Pack.zip)、[自有设置与来源](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Mods-Bundle.zip)与[部署提示词](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Prompt.md)。71 项模组从 GitHub 已封存的 v2026.12.09.1 固定底包取得，按固定摘要在本机重建；不请求工坊原作者页面、Steam Workshop 或其 CDN。最终成品见 [版本锁](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Version-Lock.json)。不打包、下载或订阅个人武器／角色皮肤及皮肤合集。
+
+## 个人换键
+
+1. Steam 游戏库 → 右键《求生之路 2》→ 管理 → 浏览本地文件。
+2. 用记事本打开 `left4dead2/cfg/coop_user_keys.cfg`。按 `F4` 打开控制台，用 `bind p` 确认 P 没有绑定，再在文件末尾加两行（示例把检视从 X 移到 P）：
+   ```cfg
+   unbind "x"
+   bind "p" "scripted_user_func iw_key_pressed,1"
+   ```
+3. 重启游戏，或在控制台输入 exec coop_user_keys.cfg 立即应用。搬运使用 `+walk`，HUD 使用 `coop_toggle_hud`，换弹保留 `+reload`（技能锁针对换弹命令，不是物理 R 键）。不要直接改受管的 `coop_friend_keys.cfg`，也不要覆盖移动、互动或技能等已有绑定。客机在自己电脑设置，不需要改房主文件。
+
+## 本版变化
+
+- 九种物资同种各一件。投掷真正离手、药品实际使用才扣；取消前摇不扣，快速切换不重复扣。死亡掉落集中在身旁，安全屋换章保留库存。
+- 右侧九格按原格尺寸，不再叠旧三格；左下也去重。统一战斗 HUD 的过场、死亡、复活和 K 显隐。
+- 电锯保留长按攻击，只缩短启动前摇；榴弹堆按 E 真实补到 40 发可发射。
+- 普通感染者默认同屏上限从 100 调至 150；不改特感上限、尸潮规模或生成规则。
+- R 无双击检视延迟；技能期间完全不响应，按住跨技能结束后得松开重按。X 检视，B 搬运。
+- 安装只更新整合包可核验的文件。旧电锯和旧背包退役，不再加载；Steam 集合可以保留历史来源。没有用私人模组、皮肤或皮肤兼容补丁作为发行输入。
+- 本机验收为真人房主；未声称已验证双端真人客机。
 
 ## 和好友开房
 
@@ -32,7 +52,7 @@
 
 ## 常用键位
 
-> 所有功能按键均严格按玩家各自本地配置生效（包括 `cfg/coop_friend_keys.cfg` 与 `ems/` 中的滑铲、搬起倒地队友、检视武器按键配置，以及 `!slide keybind` 聊天改键）；房主自行修改按键或配置文件不会覆盖加入房间的队友。
+> 换键请编辑自己的 left4dead2/cfg/coop_user_keys.cfg，这个文件最后加载且升级保留。房主与客机都在自己电脑设置。
 
 | 键位 | 功能 |
 |---|---|
@@ -43,10 +63,12 @@
 | `Z` / `C` | 按住向左／向右探身，松开回正。 |
 | `V`、`侧键 4` | 进入过肩视角／切换第一与第三人称。房主第三人称持普通枪按住 `Shift + 中键` 可肩瞄。 |
 | `F` | 按下切主武器，松开切副武器。 |
-| `1–5`、`滚轮` | 选择装备或滚动切换武器。 |
-| `Q`、`鼠标侧键 5` | 发动个人狂热或查询冷却。B 键留空。 |
-| `R` | 换弹。第一人称满匣空闲时双按检视武器。 |
-| `E`、`X` | `E` 交互、扶人、回收哨戒枪；对准倒地队友按 `X` 搬起，左键抛出、右键放下。 |
+| 1–2、3/4/5、滚轮 | 1/2 选武器；3/4/5 循环携带的投掷物、大型物资、小型物资。只有真实拾取才显示拾取图标。 |
+| `Q`、`鼠标侧键 5` | 发动个人狂热或查询冷却。 |
+| R | 换弹，无双击动作；狂热期间不换弹也不会播放换弹动画。 |
+| X | 单按检视武器。 |
+| K | 战斗 HUD 显隐；切换过场或死亡时同步隐藏。 |
+| E、B | E 交互、扶人、回收哨戒枪；对准倒地队友按 B 搬起，松开 B 不放下，左键抛出、右键放下。 |
 | `G`、`T` | `G` 丢弃当前武器或物品；`T` 短按标点，长按开标点轮盘。 |
 | `J`、`H` | 开关手电、喷漆。 |
 | `[`、`]`、`\` | 指令轮盘、问答轮盘、按住语音说话。 |
@@ -58,7 +80,7 @@
 
 ## 工坊收录清单
 
-#### 一、功能与合作插件 · 59 项
+#### 一、功能与合作插件 · 57 项
 
 | 工坊项目 | 简介与操作 |
 |---|---|
@@ -87,11 +109,11 @@
 | [\[VScript\] Droppable Weapons and Items](https://steamcommunity.com/sharedfiles/filedetails/?id=3781111297) | 按 `G` 丢弃当前武器或物品，最后一把武器受保护。 |
 | [【L4D2】战役8人插件](https://steamcommunity.com/sharedfiles/filedetails/?id=2410233860) | 配合房主端组件开放 8 人战役槽位，观察席输入 `!join` 上场。 |
 | [去除队友伤害 No Friendly Fire](https://steamcommunity.com/sharedfiles/filedetails/?id=3138124345) | 关闭枪械与近战友伤，降低火焰和爆炸友伤。 |
-| [Grab and carry incapacitated survivors!](https://steamcommunity.com/sharedfiles/filedetails/?id=3731722570) | 对准倒地队友按 `X` 搬起，左键抛出、右键放下。 |
+| [Grab and carry incapacitated survivors!](https://steamcommunity.com/sharedfiles/filedetails/?id=3731722570) | 对准倒地队友按 `B` 搬起，左键抛出、右键放下。 |
 | [Survivor Crawling](https://steamcommunity.com/sharedfiles/filedetails/?id=1424839258) | 倒地后仍可缓慢爬行。 |
 | [Use Grenades While Incapped](https://steamcommunity.com/sharedfiles/filedetails/?id=3423884475) | 倒地按 `3` 切投掷物；副槽近战或电锯暂换手枪，获救后归还原武器和电锯余油。 |
 | [Contextual Ping System](https://steamcommunity.com/sharedfiles/filedetails/?id=2638628508) | `T` 短按标点，长按开标点轮盘，全队共享标记。 |
-| [Chainsaw Antidrop](https://steamcommunity.com/sharedfiles/filedetails/?id=3560760655)、[Simple Chainsaw Refuel Script](https://steamcommunity.com/sharedfiles/filedetails/?id=3467703130) | 电锯快没油时自动切枪，持锯对普通红油桶按右键加油。 |
+| [Simple Chainsaw Refuel Script](https://steamcommunity.com/sharedfiles/filedetails/?id=3467703130) | 电锯保留耗油及油桶右键加油；起锯缩短由本包自研功能提供。 |
 | [Melee Radius Stagger](https://steamcommunity.com/sharedfiles/filedetails/?id=3644260696)、[Melee weapon increased ragdoll knockback](https://steamcommunity.com/sharedfiles/filedetails/?id=3246980935) | 近战可震退周边普感，击杀时大幅击飞尸体。 |
 | [Infinite Shove](https://steamcommunity.com/sharedfiles/filedetails/?id=1424724370) | 右键无限连续推击。 |
 | [Survivors Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=2314785668) | 显示全队当前关卡的路程进度，并在安装时结合本机游戏资源附加 8 人队伍面板控件（角色袖口适配独立低优先级挂载，不遮挡玩家自订角色皮肤袖口）。 |
@@ -99,9 +121,8 @@
 | [Riot Shield Unlocker](https://steamcommunity.com/sharedfiles/filedetails/?id=1827847412) | 解锁支持地图中的防暴盾近战。玩《黄昏时刻：后传》等自带专属近战的第三方图若遇近战缺失，全队在「附加内容」暂时取消勾选并重启游戏即可。 |
 | [更多生还者AI功能](https://steamcommunity.com/sharedfiles/filedetails/?id=1968764163) | 强化电脑队友救援、分药与投掷物能力，房主输入 `!botmenu` 可调。 |
 | [个人狂热与军狙强化](https://steamcommunity.com/sharedfiles/filedetails/?id=3842345920) | 长按左键连射 + 按 `Q` 或侧键 5 发动 8 秒个人狂热，枪械及普通近战统一冷却 30 秒（榴弹与电锯除外）。 |
-| [检视武器 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3566800973) | 第一人称满匣空闲时双按 `R` 检视武器。 |
+| [检视武器 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3566800973) | 按 X 检视武器；不再和换弹共用按键。 |
 | [命中反馈 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3612420662)、[高清动态击杀反馈(HD dynamic Hitmarker)](https://steamcommunity.com/sharedfiles/filedetails/?id=3625063668) | 腰射与开镜的命中、爆头、击杀图标与音效均只提示射手本人。 |
-| [Left 4 Meow](https://steamcommunity.com/sharedfiles/filedetails/?id=3829022697) | 真人加入本地房生还者队伍后自动获得可背医疗物资的猫；`!catbye` 隐藏，`!cat` 召回。 |
 | [Tf2 Sentry Gun](https://steamcommunity.com/sharedfiles/filedetails/?id=3828748697) | 部署高爆／燃烧弹药包分别架起普通／迷你哨戒枪；放置前右键旋转，近战可维护，长按 `E` 约 3 秒回收。 |
 | [Lib Collections](https://steamcommunity.com/sharedfiles/filedetails/?id=3426183287)、[Scripted Mode Hooks Loader](https://steamcommunity.com/sharedfiles/filedetails/?id=3426183582)、[No Revive Interrupt](https://steamcommunity.com/sharedfiles/filedetails/?id=3506353460)、[Freely Healing](https://steamcommunity.com/sharedfiles/filedetails/?id=3466220150) | 持续按 `E` 扶人时倒地者受击保留进度；急救包左键自疗、右键疗友，自动切第三人称边走边包扎。 |
 | [Manacat Common Library](https://steamcommunity.com/sharedfiles/filedetails/?id=213445426)、[\[辅助\] 安全屋回血 / Checkpoint Heal](https://steamcommunity.com/sharedfiles/filedetails/?id=2294680496) | 过安全屋时为低实血生还者补血并清除倒地次数（例如 20 实血过章可恢复至 60）。 |
@@ -124,7 +145,7 @@
 |---|---|
 | [Improved Infecteds \[ UPDATE 2.0 \]](https://steamcommunity.com/sharedfiles/filedetails/?id=3447827348) | 全面强化六种特感以及 Tank、Witch 的行动与技能。 |
 | [Special Infected Attacking More Frequently 2.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3438924859) | 简单／普通／高级与专家的特感刷新间隔分别缩短至 20／15／10 秒（改难度后建议重开当前章节）。 |
-| [普通感染者默认上限 100](https://steamcommunity.com/sharedfiles/filedetails/?id=3548015440) | 默认同屏普通感染者上限提升至 100，地图或事件自带上限优先。 |
+| [普通感染者默认上限 150](https://steamcommunity.com/sharedfiles/filedetails/?id=3548015440) | 默认同屏普通感染者上限从 100 提至 150；地图或事件的独立设定优先，不改变特感和尸潮刷新。 |
 | [Gunshots Attract Hordes](https://steamcommunity.com/sharedfiles/filedetails/?id=3347919027) | 开火按武器累积噪音，达到阈值会引来尸潮。 |
 | [Better Reserve Ammo](https://steamcommunity.com/sharedfiles/filedetails/?id=3313363046) | 提高步枪、冲锋枪、单喷、连喷、猎枪与狙击枪的备弹上限。 |
 | [主弹匣1.5倍子弹（Weapon magazine 1.5x）](https://steamcommunity.com/sharedfiles/filedetails/?id=2848399287) | 多数枪械弹匣容量扩至 1.5 倍（例如 AK 60 发、军狙 45 发）。 |
@@ -132,6 +153,6 @@
 
 ## 来源与署名
 
-工坊模组与素材归各自作者所有。全部 73 项锁定版本模组均由 GitHub 正式版 `L4D2-Mods-Bundle.zip` 统一封存分发，并在玩家电脑上结合本机官方游戏文件生成队伍面板、袖口与命中反馈资源（不二次分发官方游戏素材）。
+工坊模组与素材归各自作者所有。GitHub 正式版 `L4D2-Mods-Bundle.zip` 封存新版可分发设置。第三方 VPK 使用 GitHub v2026.12.09.1 已有底包，固定 tag、commit 和 SHA-256；64 项成品与旧版逐字节一致（包括命中音效与 Lib Collections），另 7 项在本机应用新版最小覆盖。原版模型、袖口回退、图标从本机正版 Steam 游戏文件生成，不在新版重新上传第三方 VPK、官方游戏素材或私人皮肤。
 
 房主框架与依赖来自 AlliedModders 的[Metamod:Source](https://github.com/alliedmodders/metamod-source/releases/tag/1.12.0.1225) 与 [SourceMod](https://github.com/alliedmodders/sourcemod/releases/tag/1.12.0.7246)、[lakwsh 的 L4DToolZ](https://github.com/lakwsh/l4dtoolz/releases/tag/2.5.1)、[SilvDev 的 Left4DHooks](https://github.com/SilvDev/Left4DHooks/tree/f90ae5e62228e0b7baf12cda922e3fd40db844f4)、[HarryPotter 等作者的 MultiSlots / CreateSurvivorBot](https://github.com/fbef0102/L4D1_2-Plugins/tree/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2)；SCAR 连发时序参考 [Weapon Handling API](https://github.com/LuxLuma/Weapon_Handling_API)。本仓库附带全部自研适配源码与对应开源许可。

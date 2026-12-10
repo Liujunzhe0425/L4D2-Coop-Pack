@@ -365,6 +365,7 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--pack", type=Path, required=False)
     cli.add_argument("--game", type=Path)
+    cli.add_argument("--isolated-game", type=Path, help="Explicit marked test fixture outside Steam libraries")
     cli.add_argument("--snapshot", help="随 --restore 还原该账号的一次操作前快照")
     cli.add_argument("--plugins-only", action="store_true")
     cli.add_argument("--guest", action="store_true")
@@ -377,6 +378,12 @@ def main():
     if args.snapshot and (not args.restore or not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}", args.snapshot)):
         cli.error("--snapshot 仅能与 --restore 配合，并须使用已保存的快照编号。")
     pack = (args.pack or Path(__file__).resolve().parent.parent).resolve(strict=True)
+    if (pack / "tools/release-install.json").is_file() and not (args.restore or args.vanilla):
+        from release_install import run
+        run(pack,args)
+        return
+    if args.isolated_game:
+        raise ValueError("Explicit isolated installation is unavailable with this configuration package.")
     root = steam_root()
     game = find_game(root, args.game)
     t.require_idle()

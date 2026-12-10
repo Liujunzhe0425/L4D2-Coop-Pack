@@ -45,15 +45,19 @@ def main():
         overlay = private/"include"
         (overlay/"vgui").mkdir(parents=True)
         (overlay/"vgui/IPanel.h").write_bytes(panel)
-        for name in ("coop_autojoin", "coop_survivor_identity", "coop_team_status"):
+        vnext = ("coop_chainsaw", "coop_gl", "coop_multi_items", "coop_frenzy_lock_r", "coop_air_slide")
+        for name in ("coop_autojoin", "coop_survivor_identity", "coop_team_status", "coop_frenzy",
+                     *(module for module in vnext if (ROOT / (module + ".sp")).is_file())):
             raw = private/(name+".smx")
+            feature = ["VNEXT_HUD_TOGGLE=1"] if name == "coop_team_status" else []
             subprocess.run([str(compiler/"spcomp.exe"), str(ROOT/(name+".sp")),
-                            "-i"+str(compiler/"include"), "-i"+str(hooks), "-o"+str(raw)], check=True)
+                            "-E", "-i"+str(compiler/"include"), "-i"+str(hooks), *feature, "-o"+str(raw)], check=True)
             (out/raw.name).write_bytes(redact_debug_paths(raw.read_bytes()))
         headers = sdk/"public"
         subprocess.run([
             "cl", "/nologo", "/utf-8", "/std:c++17", "/O2", "/MT", "/EHsc", "/LD",
             "/DWIN32", "/D_WINDOWS", "/DCOMPILER_MSVC", "/D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH",
+            "/DVNEXT_MULTI_ITEMS", "/DVNEXT_HUD_TOGGLE", "/DVNEXT_FRENZY_LOCK_R",
             "/D_CRT_SECURE_NO_WARNINGS", "/I"+str(overlay), "/I"+str(headers), "/I"+str(sdk/"common"), "/I"+str(headers/"tier0"),
             "/I"+str(headers/"tier1"), str(ROOT/"coop_team_hud.cpp"), "/link", "/MACHINE:X86",
             "/OUT:"+str(out/"coop_team_hud.dll"), "/IMPLIB:"+str(private/"coop_team_hud.lib"),

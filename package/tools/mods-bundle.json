@@ -1,557 +1,630 @@
 {
-  "version": "v2026.12.09.1",
-  "asset": "L4D2-Mods-Bundle.zip",
-  "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.09.1/L4D2-Mods-Bundle.zip",
-  "sha256": "763d63828252bb90b446249dc35f1763bb164fc14a5381c66c08c1363180b80d",
-  "size": 88754105,
-  "count": 73,
-  "files": {
-    "local_1424724370.vpk": {
-      "id": "1424724370",
-      "group": "plugin",
-      "member": "mods/local_1424724370.vpk",
-      "sha256": "9c39151dd2bb5bae2088c85f88c7a09c42c0a5d6598d51f7cfafde3f46b0984c",
-      "size": 500
-    },
-    "local_1424839258.vpk": {
-      "id": "1424839258",
-      "group": "plugin",
-      "member": "mods/local_1424839258.vpk",
-      "sha256": "9af6732730e5e033d41e197da491bd4be4ab58710795704703bca71b0c954f09",
-      "size": 487
-    },
-    "local_1827847412.vpk": {
-      "id": "1827847412",
-      "group": "plugin",
-      "member": "mods/local_1827847412.vpk",
-      "sha256": "aefb945b359e8d27793ec0c15d224e7f134fcd28b4d8c569f84dae17f15fe50d",
-      "size": 4853
-    },
-    "local_1961515847.vpk": {
-      "id": "1961515847",
-      "group": "plugin",
-      "member": "mods/local_1961515847.vpk",
-      "sha256": "1ac4f13cabd02e2d641ba6515f8d30c7320eb4b104fb97d426a21e6056755305",
-      "size": 1008789
-    },
-    "local_1965453299.vpk": {
-      "id": "1965453299",
-      "group": "plugin",
-      "member": "mods/local_1965453299.vpk",
-      "sha256": "d87147a7be1e235f9047e628da293e3a11d0555138193b5b18a5fbd912b24dde",
-      "size": 1384
-    },
-    "local_1968764163.vpk": {
-      "id": "1968764163",
-      "group": "plugin",
-      "member": "mods/local_1968764163.vpk",
-      "sha256": "2fd22bd579531c786fef7aefd75b0380ebd4dc90133bd877249473796bfea4cf",
-      "size": 1083732
-    },
-    "local_213445426.vpk": {
-      "id": "213445426",
-      "group": "plugin",
-      "member": "mods/local_213445426.vpk",
-      "sha256": "8fb7b52d165bfa17d63dfb14ee033dc8ae3600ec6e68c63c5d9c1f05a30e5ae6",
-      "size": 204040
-    },
-    "local_214630948.vpk": {
-      "id": "214630948",
-      "group": "plugin",
-      "member": "mods/local_214630948.vpk",
-      "sha256": "0e683dc1d70d07214f23c232245924e73c295505a7c0a6aece02ae9023f9fe38",
-      "size": 873842
-    },
-    "local_2294680496.vpk": {
-      "id": "2294680496",
-      "group": "plugin",
-      "member": "mods/local_2294680496.vpk",
-      "sha256": "218b8c60b04b454fa3e54f4041cb4c7d1ed0cf5a01cec84691f72ccf01088234",
-      "size": 10770
-    },
-    "local_2314785668.vpk": {
-      "id": "2314785668",
-      "group": "plugin",
-      "member": "bases/local_2314785668.vpk",
-      "sha256": "cdbf5614b567be89f0c08fa2455d93d1cc0b39f86a1fb2ce2d271daab089f82e",
-      "size": 30250,
-      "build": "native"
-    },
-    "local_2410233860.vpk": {
-      "id": "2410233860",
-      "group": "plugin",
-      "member": "mods/local_2410233860.vpk",
-      "sha256": "c64ae1dee0bb6efcb1a837e0b6fe422e4b030aaf3c40eacf0efd7d1a808e852b",
-      "size": 37255
-    },
-    "local_2471880321.vpk": {
-      "id": "2471880321",
-      "group": "plugin",
-      "member": "mods/local_2471880321.vpk",
-      "sha256": "3f41851e8a7f8aca6111b6818849d4adc6157a21593e9ff1accafc23f6a4119b",
-      "size": 82795
-    },
-    "local_2478222952.vpk": {
-      "id": "2478222952",
-      "group": "immersion",
-      "member": "mods/local_2478222952.vpk",
-      "sha256": "6b087cbfc2ac03410616ae1ad92f580cc76131794cc4e51cf4c25e1d3f24ba1a",
-      "size": 848
-    },
-    "local_2582265366.vpk": {
-      "id": "2582265366",
-      "group": "immersion",
-      "member": "mods/local_2582265366.vpk",
-      "sha256": "ec972fb61f828a80eefabd8bde1e927ccbcc89ec08c14e1fa587133a9d2df803",
-      "size": 29030
-    },
-    "local_2638628508.vpk": {
-      "id": "2638628508",
-      "group": "plugin",
-      "member": "mods/local_2638628508.vpk",
-      "sha256": "a6469054a4445e009d7e3a7445803c2fb5dbba1332ad06a43064abc00d37647e",
-      "size": 1224539
-    },
-    "local_2848125719.vpk": {
-      "id": "2848125719",
-      "group": "immersion",
-      "member": "mods/local_2848125719.vpk",
-      "sha256": "c0192cb2f50ff13dd95c9a0a60d7e34f3ef136f61adcf30509fe4276fa202ef8",
-      "size": 2726
-    },
-    "local_2848399287.vpk": {
-      "id": "2848399287",
-      "group": "challenge",
-      "member": "mods/local_2848399287.vpk",
-      "sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72",
-      "size": 80998
-    },
-    "local_2863006488.vpk": {
-      "id": "2863006488",
-      "group": "plugin",
-      "member": "mods/local_2863006488.vpk",
-      "sha256": "2ab69c012e1ccb65219749202a33ecca482d7e6143b89f2ce73c2c7b42975fcd",
-      "size": 1010
-    },
-    "local_2871020083.vpk": {
-      "id": "2871020083",
-      "group": "plugin",
-      "member": "mods/local_2871020083.vpk",
-      "sha256": "72b6f6c302229adfbb902446f936bb977d377605a05754dfaa1d49df0ec79633",
-      "size": 1828
-    },
-    "local_2907351748.vpk": {
-      "id": "2907351748",
-      "group": "immersion",
-      "member": "mods/local_2907351748.vpk",
-      "sha256": "70a6d27d64047e91919d2cc5727cf9be6e59e3e86b41a636ebf9a492a2dc65e5",
-      "size": 22400
-    },
-    "local_3003460579.vpk": {
-      "id": "3003460579",
-      "group": "plugin",
-      "member": "mods/local_3003460579.vpk",
-      "sha256": "9c112120c7b1e053c5e3a1f8bda0cc69cd2d9a737f8ba474899f5d4a97b1fd1f",
-      "size": 87253
-    },
-    "local_3123223144.vpk": {
-      "id": "3123223144",
-      "group": "plugin",
-      "member": "mods/local_3123223144.vpk",
-      "sha256": "355309da5bac0f4dcbb6628ebfd2b456cccfbe63d5abf8fc68e3a292c26e824c",
-      "size": 7655
-    },
-    "local_3138124345.vpk": {
-      "id": "3138124345",
-      "group": "plugin",
-      "member": "mods/local_3138124345.vpk",
-      "sha256": "7643e06412a3e277668f564168f6b875f0b6bc79aedffac1ae8a29e638759998",
-      "size": 11711
-    },
-    "local_3229160997.vpk": {
-      "id": "3229160997",
-      "group": "immersion",
-      "member": "bases/local_3229160997.vpk",
-      "sha256": "be34697f60610ab49691e08fd2910221ddad4842573484352056cf117f829f9f",
-      "size": 31115952,
-      "build": "b4b"
-    },
-    "local_3233665119.vpk": {
-      "id": "3233665119",
-      "group": "immersion",
-      "member": "mods/local_3233665119.vpk",
-      "sha256": "fd5eea4d5dfce79da6e3fdc3908bc7799349286f0af98bbaf8c33446f3f23e4f",
-      "size": 264711
-    },
-    "local_3246980935.vpk": {
-      "id": "3246980935",
-      "group": "plugin",
-      "member": "mods/local_3246980935.vpk",
-      "sha256": "5fb0269852e6062d5ac4832fc98d979a6b0ff47d1a623fdbe656e0d4969d0ae7",
-      "size": 53530
-    },
-    "local_3253831949.vpk": {
-      "id": "3253831949",
-      "group": "plugin",
-      "member": "mods/local_3253831949.vpk",
-      "sha256": "5085ffe5abb149d01a9a24aa7f187b92483f0c51a66bcf2225ddeb93d11cb635",
-      "size": 2318
-    },
-    "local_3260360794.vpk": {
-      "id": "3260360794",
-      "group": "plugin",
-      "member": "mods/local_3260360794.vpk",
-      "sha256": "d4266ba9272825c64eb962ea235c26b5159fe28f77c7bc419d03dd9bfcb7afd5",
-      "size": 2379
-    },
-    "local_3313363046.vpk": {
-      "id": "3313363046",
-      "group": "challenge",
-      "member": "mods/local_3313363046.vpk",
-      "sha256": "9546c80c63d87790ac8b7ceee6b1ea49c338e5e71cdc0d9b0510636bf100d554",
-      "size": 181699
-    },
-    "local_3319861107.vpk": {
-      "id": "3319861107",
-      "group": "plugin",
-      "member": "mods/local_3319861107.vpk",
-      "sha256": "a6f1ea497479e4f041863aca80edfa5191e390a7d7e3756882559f6c751f8240",
-      "size": 2242
-    },
-    "local_3322300698.vpk": {
-      "id": "3322300698",
-      "group": "plugin",
-      "member": "mods/local_3322300698.vpk",
-      "sha256": "7aca9ee9a13903894ec17e542422d10df023a5d83c7aa3f2393198a44b4241c7",
-      "size": 16060
-    },
-    "local_3335801601.vpk": {
-      "id": "3335801601",
-      "group": "plugin",
-      "member": "mods/local_3335801601.vpk",
-      "sha256": "023142c35d53a1cd75a9b7d90ad0c6ad8a59bb69148c0368735c81e399e9150f",
-      "size": 1592
-    },
-    "local_3347919027.vpk": {
-      "id": "3347919027",
-      "group": "challenge",
-      "member": "mods/local_3347919027.vpk",
-      "sha256": "0eef81109ce7e4abb440f80d2e037263eb166744f80f32f08b1422a16a2ee566",
-      "size": 22941
-    },
-    "local_3423884475.vpk": {
-      "id": "3423884475",
-      "group": "plugin",
-      "member": "mods/local_3423884475.vpk",
-      "sha256": "c22ededeb79e00db1478d65081f41a45bf5be5abf2fc6f9e011b2f49822b8048",
-      "size": 14601
-    },
-    "local_3426183287.vpk": {
-      "id": "3426183287",
-      "group": "plugin",
-      "member": "mods/local_3426183287.vpk",
-      "sha256": "91ddfceb5209dcfc7fe620d541ecfef98fa69d2f99aa751da77af5fab6426239",
-      "size": 924680
-    },
-    "local_3426183582.vpk": {
-      "id": "3426183582",
-      "group": "plugin",
-      "member": "mods/local_3426183582.vpk",
-      "sha256": "b0790485f37b82236504d930da1d14381ae62558ebf76518a9fe45a3cae96eb1",
-      "size": 43961
-    },
-    "local_3438924859.vpk": {
-      "id": "3438924859",
-      "group": "challenge",
-      "member": "mods/local_3438924859.vpk",
-      "sha256": "1545d0aa913a3ac8c963b0567f5bae39ab1a1b8162c9f9f880817b7347b21cb9",
-      "size": 6791
-    },
-    "local_3447827348.vpk": {
-      "id": "3447827348",
-      "group": "challenge",
-      "member": "mods/local_3447827348.vpk",
-      "sha256": "3d2038d86bff360ca9d3c735714439127b2592a0e9888fffda40b8be12c80a25",
-      "size": 10705
-    },
-    "local_3466220150.vpk": {
-      "id": "3466220150",
-      "group": "plugin",
-      "member": "mods/local_3466220150.vpk",
-      "sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
-      "size": 29670
-    },
-    "local_3467703130.vpk": {
-      "id": "3467703130",
-      "group": "plugin",
-      "member": "mods/local_3467703130.vpk",
-      "sha256": "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10",
-      "size": 1081
-    },
-    "local_3480207636.vpk": {
-      "id": "3480207636",
-      "group": "plugin",
-      "member": "mods/local_3480207636.vpk",
-      "sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288",
-      "size": 3764
-    },
-    "local_3506353460.vpk": {
-      "id": "3506353460",
-      "group": "plugin",
-      "member": "mods/local_3506353460.vpk",
-      "sha256": "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a",
-      "size": 21274
-    },
-    "local_3548015440.vpk": {
-      "id": "3548015440",
-      "group": "challenge",
-      "member": "mods/local_3548015440.vpk",
-      "sha256": "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705",
-      "size": 470
-    },
-    "local_3560760655.vpk": {
-      "id": "3560760655",
-      "group": "plugin",
-      "member": "mods/local_3560760655.vpk",
-      "sha256": "d252e396db65a73e8ef1afaf0c5bcb63dc0bb5aba4134eef2eb36e5f204bf45f",
-      "size": 3309
-    },
-    "local_3566800973.vpk": {
-      "id": "3566800973",
-      "group": "plugin",
-      "member": "mods/local_3566800973.vpk",
-      "sha256": "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff",
-      "size": 242687
-    },
-    "local_3576304760.vpk": {
-      "id": "3576304760",
-      "group": "plugin",
-      "member": "mods/local_3576304760.vpk",
-      "sha256": "abbc461e9027cbb6859f45749c0849d712d528b503b2b81c23b26d725bf9590a",
-      "size": 707
-    },
-    "local_3577533909.vpk": {
-      "id": "3577533909",
-      "group": "plugin",
-      "member": "mods/local_3577533909.vpk",
-      "sha256": "a8cb7bd2b02e2f70e58fa34640cea71efb3ce760380244411da01b93f629a3e2",
-      "size": 2946221
-    },
-    "local_3612420662.vpk": {
-      "id": "3612420662",
-      "group": "plugin",
-      "member": "bases/local_3612420662.vpk",
-      "sha256": "6ee490d052adea451a7e60e0f30cc91fb795bba891c892a017d896974e539f95",
-      "size": 270890,
-      "build": "hitmarker"
-    },
-    "local_3625063668.vpk": {
-      "id": "3625063668",
-      "group": "plugin",
-      "member": "mods/local_3625063668.vpk",
-      "sha256": "abf4badef3fcaedf67e092a427bb576507e5d8a2d24b8823e2bc32df5a8d9026",
-      "size": 28923207
-    },
-    "local_3628580986.vpk": {
-      "id": "3628580986",
-      "group": "plugin",
-      "member": "mods/local_3628580986.vpk",
-      "sha256": "cd4ddb0bbcf706cabf545b0a739a5683b5d86fbf836a23452407c3e004eb1da3",
-      "size": 15073
-    },
-    "local_3629419023.vpk": {
-      "id": "3629419023",
-      "group": "plugin",
-      "member": "mods/local_3629419023.vpk",
-      "sha256": "85aa935c59b5ced3fb1d8ac84e97afcab2b570e67284039ba2b9c19050ef60f3",
-      "size": 7539
-    },
-    "local_3636175261.vpk": {
-      "id": "3636175261",
-      "group": "plugin",
-      "member": "mods/local_3636175261.vpk",
-      "sha256": "9f8f311028fe77d4515e59d5713fea645bbbfdcd13c342df1052b64033a5ef09",
-      "size": 12073
-    },
-    "local_3644260696.vpk": {
-      "id": "3644260696",
-      "group": "plugin",
-      "member": "mods/local_3644260696.vpk",
-      "sha256": "4032cee3c24a2ece2953af6c27367b77e2060c9b3252494516ef5e3ae823c90b",
-      "size": 826
-    },
-    "local_3647734754.vpk": {
-      "id": "3647734754",
-      "group": "plugin",
-      "member": "mods/local_3647734754.vpk",
-      "sha256": "55b0f16c58dd887d4f8bac498cd26eb0f67b27e3232f7e399d2004a8f19dc461",
-      "size": 7413
-    },
-    "local_3654144966.vpk": {
-      "id": "3654144966",
-      "group": "plugin",
-      "member": "mods/local_3654144966.vpk",
-      "sha256": "caff443e9a19d85bc42d3e264c5a5d716b0f4e10bc2694d8b41b00f050fe0c34",
-      "size": 135645
-    },
-    "local_3663949926.vpk": {
-      "id": "3663949926",
-      "group": "plugin",
-      "member": "mods/local_3663949926.vpk",
-      "sha256": "2a353764e0ac7fa70b347cc62e1eabdd00ef699bc433a58bc5d7f4137fac5b78",
-      "size": 315833
-    },
-    "local_3704275281.vpk": {
-      "id": "3704275281",
-      "group": "plugin",
-      "member": "mods/local_3704275281.vpk",
-      "sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
-      "size": 162629
-    },
-    "local_3712601191.vpk": {
-      "id": "3712601191",
-      "group": "plugin",
-      "member": "mods/local_3712601191.vpk",
-      "sha256": "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d",
-      "size": 14763
-    },
-    "local_3731722570.vpk": {
-      "id": "3731722570",
-      "group": "plugin",
-      "member": "mods/local_3731722570.vpk",
-      "sha256": "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703",
-      "size": 38880
-    },
-    "local_3777098698.vpk": {
-      "id": "3777098698",
-      "group": "plugin",
-      "member": "mods/local_3777098698.vpk",
-      "sha256": "c9bbda05fe0a50bc5d8686e4bb7038c88eb67ea40f32555471450aa9f4cb45a7",
-      "size": 103319
-    },
-    "local_3781111297.vpk": {
-      "id": "3781111297",
-      "group": "plugin",
-      "member": "mods/local_3781111297.vpk",
-      "sha256": "b955adcfb13666f1467beba4907bcd0013afb17614ad787d9a18d47cf47bd8e6",
-      "size": 17209
-    },
-    "local_3789560943.vpk": {
-      "id": "3789560943",
-      "group": "plugin",
-      "member": "mods/local_3789560943.vpk",
-      "sha256": "f62c20eb9e5f1f50d3ac94ef8efc77facc4f8564bca0d58c2937e5cdf440adf3",
-      "size": 25100
-    },
-    "local_3800907431.vpk": {
-      "id": "3800907431",
-      "group": "plugin",
-      "member": "mods/local_3800907431.vpk",
-      "sha256": "4fb1d19bc48dcf900f739dac5e15b7f5d0e72d35cd05d120ec31427920d5db66",
-      "size": 9582
-    },
-    "local_3806184599.vpk": {
-      "id": "3806184599",
-      "group": "plugin",
-      "member": "mods/local_3806184599.vpk",
-      "sha256": "72767c9f1858034b79028f7e21d13ad5a1ccf8bfe930cb27d9aa87a2a8abfab3",
-      "size": 2354
-    },
-    "local_3806318059.vpk": {
-      "id": "3806318059",
-      "group": "immersion",
-      "member": "mods/local_3806318059.vpk",
-      "sha256": "bc04aa1264164ea97bdb57c5100b9c758fe490eb429e2ead604342595844d67c",
-      "size": 289961
-    },
-    "local_3809533666.vpk": {
-      "id": "3809533666",
-      "group": "immersion",
-      "member": "mods/local_3809533666.vpk",
-      "sha256": "ee3b58bd24fced8c6f349af9e843fb7f023ec17dc6e93da36cb0a2e2548526ac",
-      "size": 2002179
-    },
-    "local_3828748697.vpk": {
-      "id": "3828748697",
-      "group": "plugin",
-      "member": "mods/local_3828748697.vpk",
-      "sha256": "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96",
-      "size": 58181550
-    },
-    "local_3829022697.vpk": {
-      "id": "3829022697",
-      "group": "plugin",
-      "member": "mods/local_3829022697.vpk",
-      "sha256": "d01490e8db257441eeb887230c0919b6a77ece91e198656b72fbe87e0f4c3f86",
-      "size": 138733502
-    },
-    "local_3841737618.vpk": {
-      "id": "3841737618",
-      "group": "plugin",
-      "member": "mods/local_3841737618.vpk",
-      "sha256": "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a",
-      "size": 1042174
-    },
-    "local_3842345920.vpk": {
-      "id": "3842345920",
-      "group": "plugin",
-      "member": "mods/local_3842345920.vpk",
-      "sha256": "826b156795abc8b6e4f8cc62f5c68d76d66cab69a34d49d4fc3f92cfd2beb605",
-      "size": 8722,
-      "build": "frenzy"
-    },
-    "local_3842832775.vpk": {
-      "id": "3842832775",
-      "group": "plugin",
-      "member": "mods/local_3842832775.vpk",
-      "sha256": "85ee7820131a146b0aa98ff8c8bf573ba6bb9916f65698e1cf7fb0a2e99e654e",
-      "size": 2059
-    },
-    "local_3845148587.vpk": {
-      "id": "3845148587",
-      "group": "plugin",
-      "member": "mods/local_3845148587.vpk",
-      "sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
-      "size": 74719
-    },
-    "local_769926798.vpk": {
-      "id": "769926798",
-      "group": "plugin",
-      "member": "mods/local_769926798.vpk",
-      "sha256": "9d134026fa820629f8e798ba5041a886b7bdf960bdfd2f642b0a5a9d0bdcc625",
-      "size": 229872
-    }
+  "version": "v2026.12.10",
+  "source": "github-pinned-foundation-v1",
+  "count": 71,
+  "foundation": {
+    "version": "v2026.12.09.1",
+    "asset": "L4D2-Mods-Bundle.zip",
+    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.09.1/L4D2-Mods-Bundle.zip",
+    "sha256": "763d63828252bb90b446249dc35f1763bb164fc14a5381c66c08c1363180b80d",
+    "size": 88754105,
+    "count": 71,
+    "files": {
+      "local_1424724370.vpk": {
+        "id": "1424724370",
+        "group": "plugin",
+        "member": "mods/local_1424724370.vpk",
+        "sha256": "9c39151dd2bb5bae2088c85f88c7a09c42c0a5d6598d51f7cfafde3f46b0984c",
+        "size": 500,
+        "previous_installed_sha256": "9c39151dd2bb5bae2088c85f88c7a09c42c0a5d6598d51f7cfafde3f46b0984c"
+      },
+      "local_1424839258.vpk": {
+        "id": "1424839258",
+        "group": "plugin",
+        "member": "mods/local_1424839258.vpk",
+        "sha256": "9af6732730e5e033d41e197da491bd4be4ab58710795704703bca71b0c954f09",
+        "size": 487,
+        "previous_installed_sha256": "9af6732730e5e033d41e197da491bd4be4ab58710795704703bca71b0c954f09"
+      },
+      "local_1827847412.vpk": {
+        "id": "1827847412",
+        "group": "plugin",
+        "member": "mods/local_1827847412.vpk",
+        "sha256": "aefb945b359e8d27793ec0c15d224e7f134fcd28b4d8c569f84dae17f15fe50d",
+        "size": 4853,
+        "previous_installed_sha256": "aefb945b359e8d27793ec0c15d224e7f134fcd28b4d8c569f84dae17f15fe50d"
+      },
+      "local_1961515847.vpk": {
+        "id": "1961515847",
+        "group": "plugin",
+        "member": "mods/local_1961515847.vpk",
+        "sha256": "1ac4f13cabd02e2d641ba6515f8d30c7320eb4b104fb97d426a21e6056755305",
+        "size": 1008789,
+        "previous_installed_sha256": "1ac4f13cabd02e2d641ba6515f8d30c7320eb4b104fb97d426a21e6056755305"
+      },
+      "local_1965453299.vpk": {
+        "id": "1965453299",
+        "group": "plugin",
+        "member": "mods/local_1965453299.vpk",
+        "sha256": "d87147a7be1e235f9047e628da293e3a11d0555138193b5b18a5fbd912b24dde",
+        "size": 1384,
+        "previous_installed_sha256": "d87147a7be1e235f9047e628da293e3a11d0555138193b5b18a5fbd912b24dde"
+      },
+      "local_1968764163.vpk": {
+        "id": "1968764163",
+        "group": "plugin",
+        "member": "mods/local_1968764163.vpk",
+        "sha256": "2fd22bd579531c786fef7aefd75b0380ebd4dc90133bd877249473796bfea4cf",
+        "size": 1083732,
+        "previous_installed_sha256": "2fd22bd579531c786fef7aefd75b0380ebd4dc90133bd877249473796bfea4cf"
+      },
+      "local_213445426.vpk": {
+        "id": "213445426",
+        "group": "plugin",
+        "member": "mods/local_213445426.vpk",
+        "sha256": "8fb7b52d165bfa17d63dfb14ee033dc8ae3600ec6e68c63c5d9c1f05a30e5ae6",
+        "size": 204040,
+        "previous_installed_sha256": "8fb7b52d165bfa17d63dfb14ee033dc8ae3600ec6e68c63c5d9c1f05a30e5ae6"
+      },
+      "local_214630948.vpk": {
+        "id": "214630948",
+        "group": "plugin",
+        "member": "mods/local_214630948.vpk",
+        "sha256": "0e683dc1d70d07214f23c232245924e73c295505a7c0a6aece02ae9023f9fe38",
+        "size": 873842,
+        "previous_installed_sha256": "0e683dc1d70d07214f23c232245924e73c295505a7c0a6aece02ae9023f9fe38"
+      },
+      "local_2294680496.vpk": {
+        "id": "2294680496",
+        "group": "plugin",
+        "member": "mods/local_2294680496.vpk",
+        "sha256": "218b8c60b04b454fa3e54f4041cb4c7d1ed0cf5a01cec84691f72ccf01088234",
+        "size": 10770,
+        "previous_installed_sha256": "218b8c60b04b454fa3e54f4041cb4c7d1ed0cf5a01cec84691f72ccf01088234"
+      },
+      "local_2314785668.vpk": {
+        "id": "2314785668",
+        "group": "plugin",
+        "member": "bases/local_2314785668.vpk",
+        "sha256": "cdbf5614b567be89f0c08fa2455d93d1cc0b39f86a1fb2ce2d271daab089f82e",
+        "size": 30250,
+        "build": "native",
+        "previous_installed_sha256": "2d1f74ff181357a58b9cc11d2d5689f07a710c3439822bcb302cea706ebc3a3c"
+      },
+      "local_2410233860.vpk": {
+        "id": "2410233860",
+        "group": "plugin",
+        "member": "mods/local_2410233860.vpk",
+        "sha256": "c64ae1dee0bb6efcb1a837e0b6fe422e4b030aaf3c40eacf0efd7d1a808e852b",
+        "size": 37255,
+        "previous_installed_sha256": "c64ae1dee0bb6efcb1a837e0b6fe422e4b030aaf3c40eacf0efd7d1a808e852b"
+      },
+      "local_2471880321.vpk": {
+        "id": "2471880321",
+        "group": "plugin",
+        "member": "mods/local_2471880321.vpk",
+        "sha256": "3f41851e8a7f8aca6111b6818849d4adc6157a21593e9ff1accafc23f6a4119b",
+        "size": 82795,
+        "previous_installed_sha256": "3f41851e8a7f8aca6111b6818849d4adc6157a21593e9ff1accafc23f6a4119b"
+      },
+      "local_2478222952.vpk": {
+        "id": "2478222952",
+        "group": "immersion",
+        "member": "mods/local_2478222952.vpk",
+        "sha256": "6b087cbfc2ac03410616ae1ad92f580cc76131794cc4e51cf4c25e1d3f24ba1a",
+        "size": 848,
+        "previous_installed_sha256": "6b087cbfc2ac03410616ae1ad92f580cc76131794cc4e51cf4c25e1d3f24ba1a"
+      },
+      "local_2582265366.vpk": {
+        "id": "2582265366",
+        "group": "immersion",
+        "member": "mods/local_2582265366.vpk",
+        "sha256": "ec972fb61f828a80eefabd8bde1e927ccbcc89ec08c14e1fa587133a9d2df803",
+        "size": 29030,
+        "previous_installed_sha256": "ec972fb61f828a80eefabd8bde1e927ccbcc89ec08c14e1fa587133a9d2df803"
+      },
+      "local_2638628508.vpk": {
+        "id": "2638628508",
+        "group": "plugin",
+        "member": "mods/local_2638628508.vpk",
+        "sha256": "a6469054a4445e009d7e3a7445803c2fb5dbba1332ad06a43064abc00d37647e",
+        "size": 1224539,
+        "previous_installed_sha256": "a6469054a4445e009d7e3a7445803c2fb5dbba1332ad06a43064abc00d37647e"
+      },
+      "local_2848125719.vpk": {
+        "id": "2848125719",
+        "group": "immersion",
+        "member": "mods/local_2848125719.vpk",
+        "sha256": "c0192cb2f50ff13dd95c9a0a60d7e34f3ef136f61adcf30509fe4276fa202ef8",
+        "size": 2726,
+        "previous_installed_sha256": "c0192cb2f50ff13dd95c9a0a60d7e34f3ef136f61adcf30509fe4276fa202ef8"
+      },
+      "local_2848399287.vpk": {
+        "id": "2848399287",
+        "group": "challenge",
+        "member": "mods/local_2848399287.vpk",
+        "sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72",
+        "size": 80998,
+        "previous_installed_sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72"
+      },
+      "local_2863006488.vpk": {
+        "id": "2863006488",
+        "group": "plugin",
+        "member": "mods/local_2863006488.vpk",
+        "sha256": "2ab69c012e1ccb65219749202a33ecca482d7e6143b89f2ce73c2c7b42975fcd",
+        "size": 1010,
+        "previous_installed_sha256": "2ab69c012e1ccb65219749202a33ecca482d7e6143b89f2ce73c2c7b42975fcd"
+      },
+      "local_2871020083.vpk": {
+        "id": "2871020083",
+        "group": "plugin",
+        "member": "mods/local_2871020083.vpk",
+        "sha256": "72b6f6c302229adfbb902446f936bb977d377605a05754dfaa1d49df0ec79633",
+        "size": 1828,
+        "previous_installed_sha256": "72b6f6c302229adfbb902446f936bb977d377605a05754dfaa1d49df0ec79633"
+      },
+      "local_2907351748.vpk": {
+        "id": "2907351748",
+        "group": "immersion",
+        "member": "mods/local_2907351748.vpk",
+        "sha256": "70a6d27d64047e91919d2cc5727cf9be6e59e3e86b41a636ebf9a492a2dc65e5",
+        "size": 22400,
+        "previous_installed_sha256": "70a6d27d64047e91919d2cc5727cf9be6e59e3e86b41a636ebf9a492a2dc65e5"
+      },
+      "local_3003460579.vpk": {
+        "id": "3003460579",
+        "group": "plugin",
+        "member": "mods/local_3003460579.vpk",
+        "sha256": "9c112120c7b1e053c5e3a1f8bda0cc69cd2d9a737f8ba474899f5d4a97b1fd1f",
+        "size": 87253,
+        "previous_installed_sha256": "9c112120c7b1e053c5e3a1f8bda0cc69cd2d9a737f8ba474899f5d4a97b1fd1f"
+      },
+      "local_3123223144.vpk": {
+        "id": "3123223144",
+        "group": "plugin",
+        "member": "mods/local_3123223144.vpk",
+        "sha256": "355309da5bac0f4dcbb6628ebfd2b456cccfbe63d5abf8fc68e3a292c26e824c",
+        "size": 7655,
+        "previous_installed_sha256": "355309da5bac0f4dcbb6628ebfd2b456cccfbe63d5abf8fc68e3a292c26e824c"
+      },
+      "local_3138124345.vpk": {
+        "id": "3138124345",
+        "group": "plugin",
+        "member": "mods/local_3138124345.vpk",
+        "sha256": "7643e06412a3e277668f564168f6b875f0b6bc79aedffac1ae8a29e638759998",
+        "size": 11711,
+        "previous_installed_sha256": "7643e06412a3e277668f564168f6b875f0b6bc79aedffac1ae8a29e638759998"
+      },
+      "local_3229160997.vpk": {
+        "id": "3229160997",
+        "group": "immersion",
+        "member": "bases/local_3229160997.vpk",
+        "sha256": "be34697f60610ab49691e08fd2910221ddad4842573484352056cf117f829f9f",
+        "size": 31115952,
+        "build": "b4b",
+        "previous_installed_sha256": "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2"
+      },
+      "local_3233665119.vpk": {
+        "id": "3233665119",
+        "group": "immersion",
+        "member": "mods/local_3233665119.vpk",
+        "sha256": "fd5eea4d5dfce79da6e3fdc3908bc7799349286f0af98bbaf8c33446f3f23e4f",
+        "size": 264711,
+        "previous_installed_sha256": "fd5eea4d5dfce79da6e3fdc3908bc7799349286f0af98bbaf8c33446f3f23e4f"
+      },
+      "local_3246980935.vpk": {
+        "id": "3246980935",
+        "group": "plugin",
+        "member": "mods/local_3246980935.vpk",
+        "sha256": "5fb0269852e6062d5ac4832fc98d979a6b0ff47d1a623fdbe656e0d4969d0ae7",
+        "size": 53530,
+        "previous_installed_sha256": "5fb0269852e6062d5ac4832fc98d979a6b0ff47d1a623fdbe656e0d4969d0ae7"
+      },
+      "local_3253831949.vpk": {
+        "id": "3253831949",
+        "group": "plugin",
+        "member": "mods/local_3253831949.vpk",
+        "sha256": "5085ffe5abb149d01a9a24aa7f187b92483f0c51a66bcf2225ddeb93d11cb635",
+        "size": 2318,
+        "previous_installed_sha256": "5085ffe5abb149d01a9a24aa7f187b92483f0c51a66bcf2225ddeb93d11cb635"
+      },
+      "local_3260360794.vpk": {
+        "id": "3260360794",
+        "group": "plugin",
+        "member": "mods/local_3260360794.vpk",
+        "sha256": "d4266ba9272825c64eb962ea235c26b5159fe28f77c7bc419d03dd9bfcb7afd5",
+        "size": 2379,
+        "previous_installed_sha256": "d4266ba9272825c64eb962ea235c26b5159fe28f77c7bc419d03dd9bfcb7afd5"
+      },
+      "local_3313363046.vpk": {
+        "id": "3313363046",
+        "group": "challenge",
+        "member": "mods/local_3313363046.vpk",
+        "sha256": "9546c80c63d87790ac8b7ceee6b1ea49c338e5e71cdc0d9b0510636bf100d554",
+        "size": 181699,
+        "previous_installed_sha256": "9546c80c63d87790ac8b7ceee6b1ea49c338e5e71cdc0d9b0510636bf100d554"
+      },
+      "local_3319861107.vpk": {
+        "id": "3319861107",
+        "group": "plugin",
+        "member": "mods/local_3319861107.vpk",
+        "sha256": "a6f1ea497479e4f041863aca80edfa5191e390a7d7e3756882559f6c751f8240",
+        "size": 2242,
+        "previous_installed_sha256": "a6f1ea497479e4f041863aca80edfa5191e390a7d7e3756882559f6c751f8240"
+      },
+      "local_3322300698.vpk": {
+        "id": "3322300698",
+        "group": "plugin",
+        "member": "mods/local_3322300698.vpk",
+        "sha256": "7aca9ee9a13903894ec17e542422d10df023a5d83c7aa3f2393198a44b4241c7",
+        "size": 16060,
+        "previous_installed_sha256": "7aca9ee9a13903894ec17e542422d10df023a5d83c7aa3f2393198a44b4241c7"
+      },
+      "local_3335801601.vpk": {
+        "id": "3335801601",
+        "group": "plugin",
+        "member": "mods/local_3335801601.vpk",
+        "sha256": "023142c35d53a1cd75a9b7d90ad0c6ad8a59bb69148c0368735c81e399e9150f",
+        "size": 1592,
+        "previous_installed_sha256": "023142c35d53a1cd75a9b7d90ad0c6ad8a59bb69148c0368735c81e399e9150f"
+      },
+      "local_3347919027.vpk": {
+        "id": "3347919027",
+        "group": "challenge",
+        "member": "mods/local_3347919027.vpk",
+        "sha256": "0eef81109ce7e4abb440f80d2e037263eb166744f80f32f08b1422a16a2ee566",
+        "size": 22941,
+        "previous_installed_sha256": "0eef81109ce7e4abb440f80d2e037263eb166744f80f32f08b1422a16a2ee566"
+      },
+      "local_3423884475.vpk": {
+        "id": "3423884475",
+        "group": "plugin",
+        "member": "mods/local_3423884475.vpk",
+        "sha256": "c22ededeb79e00db1478d65081f41a45bf5be5abf2fc6f9e011b2f49822b8048",
+        "size": 14601,
+        "previous_installed_sha256": "c22ededeb79e00db1478d65081f41a45bf5be5abf2fc6f9e011b2f49822b8048"
+      },
+      "local_3426183287.vpk": {
+        "id": "3426183287",
+        "group": "plugin",
+        "member": "mods/local_3426183287.vpk",
+        "sha256": "91ddfceb5209dcfc7fe620d541ecfef98fa69d2f99aa751da77af5fab6426239",
+        "size": 924680,
+        "previous_installed_sha256": "91ddfceb5209dcfc7fe620d541ecfef98fa69d2f99aa751da77af5fab6426239"
+      },
+      "local_3426183582.vpk": {
+        "id": "3426183582",
+        "group": "plugin",
+        "member": "mods/local_3426183582.vpk",
+        "sha256": "b0790485f37b82236504d930da1d14381ae62558ebf76518a9fe45a3cae96eb1",
+        "size": 43961,
+        "previous_installed_sha256": "b0790485f37b82236504d930da1d14381ae62558ebf76518a9fe45a3cae96eb1"
+      },
+      "local_3438924859.vpk": {
+        "id": "3438924859",
+        "group": "challenge",
+        "member": "mods/local_3438924859.vpk",
+        "sha256": "1545d0aa913a3ac8c963b0567f5bae39ab1a1b8162c9f9f880817b7347b21cb9",
+        "size": 6791,
+        "previous_installed_sha256": "1545d0aa913a3ac8c963b0567f5bae39ab1a1b8162c9f9f880817b7347b21cb9"
+      },
+      "local_3447827348.vpk": {
+        "id": "3447827348",
+        "group": "challenge",
+        "member": "mods/local_3447827348.vpk",
+        "sha256": "3d2038d86bff360ca9d3c735714439127b2592a0e9888fffda40b8be12c80a25",
+        "size": 10705,
+        "previous_installed_sha256": "3d2038d86bff360ca9d3c735714439127b2592a0e9888fffda40b8be12c80a25"
+      },
+      "local_3466220150.vpk": {
+        "id": "3466220150",
+        "group": "plugin",
+        "member": "mods/local_3466220150.vpk",
+        "sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
+        "size": 29670,
+        "previous_installed_sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce"
+      },
+      "local_3467703130.vpk": {
+        "id": "3467703130",
+        "group": "plugin",
+        "member": "mods/local_3467703130.vpk",
+        "sha256": "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10",
+        "size": 1081,
+        "previous_installed_sha256": "b19dbd529b2da78a8d4e9211f79483a8189c1ef730e329127d02315d32e31f10"
+      },
+      "local_3480207636.vpk": {
+        "id": "3480207636",
+        "group": "plugin",
+        "member": "mods/local_3480207636.vpk",
+        "sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288",
+        "size": 3764,
+        "previous_installed_sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288"
+      },
+      "local_3506353460.vpk": {
+        "id": "3506353460",
+        "group": "plugin",
+        "member": "mods/local_3506353460.vpk",
+        "sha256": "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a",
+        "size": 21274,
+        "previous_installed_sha256": "b800d51c9a73771dde4f25f20241c19f75f08fe7d76e7e3e4fefcd149de02b9a"
+      },
+      "local_3548015440.vpk": {
+        "id": "3548015440",
+        "group": "challenge",
+        "member": "mods/local_3548015440.vpk",
+        "sha256": "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705",
+        "size": 470,
+        "previous_installed_sha256": "798b27fc461517cf798a5fd2aa2934aece61e49e3952922bbe54379dc3d46705"
+      },
+      "local_3566800973.vpk": {
+        "id": "3566800973",
+        "group": "plugin",
+        "member": "mods/local_3566800973.vpk",
+        "sha256": "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff",
+        "size": 242687,
+        "previous_installed_sha256": "11c25c817f14b6f9c6116d16c74c5eec9726c8072ad965158daa12d0435554ff"
+      },
+      "local_3576304760.vpk": {
+        "id": "3576304760",
+        "group": "plugin",
+        "member": "mods/local_3576304760.vpk",
+        "sha256": "abbc461e9027cbb6859f45749c0849d712d528b503b2b81c23b26d725bf9590a",
+        "size": 707,
+        "previous_installed_sha256": "abbc461e9027cbb6859f45749c0849d712d528b503b2b81c23b26d725bf9590a"
+      },
+      "local_3577533909.vpk": {
+        "id": "3577533909",
+        "group": "plugin",
+        "member": "mods/local_3577533909.vpk",
+        "sha256": "a8cb7bd2b02e2f70e58fa34640cea71efb3ce760380244411da01b93f629a3e2",
+        "size": 2946221,
+        "previous_installed_sha256": "a8cb7bd2b02e2f70e58fa34640cea71efb3ce760380244411da01b93f629a3e2"
+      },
+      "local_3612420662.vpk": {
+        "id": "3612420662",
+        "group": "plugin",
+        "member": "bases/local_3612420662.vpk",
+        "sha256": "6ee490d052adea451a7e60e0f30cc91fb795bba891c892a017d896974e539f95",
+        "size": 270890,
+        "build": "hitmarker",
+        "previous_installed_sha256": "b08d2f6c7408eadaba7fada71464184102ff1b4985495f6e2124f34b80b6eee7"
+      },
+      "local_3625063668.vpk": {
+        "id": "3625063668",
+        "group": "plugin",
+        "member": "mods/local_3625063668.vpk",
+        "sha256": "abf4badef3fcaedf67e092a427bb576507e5d8a2d24b8823e2bc32df5a8d9026",
+        "size": 28923207,
+        "previous_installed_sha256": "abf4badef3fcaedf67e092a427bb576507e5d8a2d24b8823e2bc32df5a8d9026"
+      },
+      "local_3628580986.vpk": {
+        "id": "3628580986",
+        "group": "plugin",
+        "member": "mods/local_3628580986.vpk",
+        "sha256": "cd4ddb0bbcf706cabf545b0a739a5683b5d86fbf836a23452407c3e004eb1da3",
+        "size": 15073,
+        "previous_installed_sha256": "cd4ddb0bbcf706cabf545b0a739a5683b5d86fbf836a23452407c3e004eb1da3"
+      },
+      "local_3629419023.vpk": {
+        "id": "3629419023",
+        "group": "plugin",
+        "member": "mods/local_3629419023.vpk",
+        "sha256": "85aa935c59b5ced3fb1d8ac84e97afcab2b570e67284039ba2b9c19050ef60f3",
+        "size": 7539,
+        "previous_installed_sha256": "85aa935c59b5ced3fb1d8ac84e97afcab2b570e67284039ba2b9c19050ef60f3"
+      },
+      "local_3636175261.vpk": {
+        "id": "3636175261",
+        "group": "plugin",
+        "member": "mods/local_3636175261.vpk",
+        "sha256": "9f8f311028fe77d4515e59d5713fea645bbbfdcd13c342df1052b64033a5ef09",
+        "size": 12073,
+        "previous_installed_sha256": "9f8f311028fe77d4515e59d5713fea645bbbfdcd13c342df1052b64033a5ef09"
+      },
+      "local_3644260696.vpk": {
+        "id": "3644260696",
+        "group": "plugin",
+        "member": "mods/local_3644260696.vpk",
+        "sha256": "4032cee3c24a2ece2953af6c27367b77e2060c9b3252494516ef5e3ae823c90b",
+        "size": 826,
+        "previous_installed_sha256": "4032cee3c24a2ece2953af6c27367b77e2060c9b3252494516ef5e3ae823c90b"
+      },
+      "local_3647734754.vpk": {
+        "id": "3647734754",
+        "group": "plugin",
+        "member": "mods/local_3647734754.vpk",
+        "sha256": "55b0f16c58dd887d4f8bac498cd26eb0f67b27e3232f7e399d2004a8f19dc461",
+        "size": 7413,
+        "previous_installed_sha256": "55b0f16c58dd887d4f8bac498cd26eb0f67b27e3232f7e399d2004a8f19dc461"
+      },
+      "local_3654144966.vpk": {
+        "id": "3654144966",
+        "group": "plugin",
+        "member": "mods/local_3654144966.vpk",
+        "sha256": "caff443e9a19d85bc42d3e264c5a5d716b0f4e10bc2694d8b41b00f050fe0c34",
+        "size": 135645,
+        "previous_installed_sha256": "caff443e9a19d85bc42d3e264c5a5d716b0f4e10bc2694d8b41b00f050fe0c34"
+      },
+      "local_3663949926.vpk": {
+        "id": "3663949926",
+        "group": "plugin",
+        "member": "mods/local_3663949926.vpk",
+        "sha256": "2a353764e0ac7fa70b347cc62e1eabdd00ef699bc433a58bc5d7f4137fac5b78",
+        "size": 315833,
+        "previous_installed_sha256": "2a353764e0ac7fa70b347cc62e1eabdd00ef699bc433a58bc5d7f4137fac5b78"
+      },
+      "local_3704275281.vpk": {
+        "id": "3704275281",
+        "group": "plugin",
+        "member": "mods/local_3704275281.vpk",
+        "sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
+        "size": 162629,
+        "previous_installed_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d"
+      },
+      "local_3712601191.vpk": {
+        "id": "3712601191",
+        "group": "plugin",
+        "member": "mods/local_3712601191.vpk",
+        "sha256": "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d",
+        "size": 14763,
+        "previous_installed_sha256": "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
+      },
+      "local_3731722570.vpk": {
+        "id": "3731722570",
+        "group": "plugin",
+        "member": "mods/local_3731722570.vpk",
+        "sha256": "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703",
+        "size": 38880,
+        "previous_installed_sha256": "abad99e2a92302e4f6457337a0db0395968d2e1902a48d34a5218e1558d76703"
+      },
+      "local_3777098698.vpk": {
+        "id": "3777098698",
+        "group": "plugin",
+        "member": "mods/local_3777098698.vpk",
+        "sha256": "c9bbda05fe0a50bc5d8686e4bb7038c88eb67ea40f32555471450aa9f4cb45a7",
+        "size": 103319,
+        "previous_installed_sha256": "c9bbda05fe0a50bc5d8686e4bb7038c88eb67ea40f32555471450aa9f4cb45a7"
+      },
+      "local_3781111297.vpk": {
+        "id": "3781111297",
+        "group": "plugin",
+        "member": "mods/local_3781111297.vpk",
+        "sha256": "b955adcfb13666f1467beba4907bcd0013afb17614ad787d9a18d47cf47bd8e6",
+        "size": 17209,
+        "previous_installed_sha256": "b955adcfb13666f1467beba4907bcd0013afb17614ad787d9a18d47cf47bd8e6"
+      },
+      "local_3789560943.vpk": {
+        "id": "3789560943",
+        "group": "plugin",
+        "member": "mods/local_3789560943.vpk",
+        "sha256": "f62c20eb9e5f1f50d3ac94ef8efc77facc4f8564bca0d58c2937e5cdf440adf3",
+        "size": 25100,
+        "previous_installed_sha256": "f62c20eb9e5f1f50d3ac94ef8efc77facc4f8564bca0d58c2937e5cdf440adf3"
+      },
+      "local_3800907431.vpk": {
+        "id": "3800907431",
+        "group": "plugin",
+        "member": "mods/local_3800907431.vpk",
+        "sha256": "4fb1d19bc48dcf900f739dac5e15b7f5d0e72d35cd05d120ec31427920d5db66",
+        "size": 9582,
+        "previous_installed_sha256": "4fb1d19bc48dcf900f739dac5e15b7f5d0e72d35cd05d120ec31427920d5db66"
+      },
+      "local_3806184599.vpk": {
+        "id": "3806184599",
+        "group": "plugin",
+        "member": "mods/local_3806184599.vpk",
+        "sha256": "72767c9f1858034b79028f7e21d13ad5a1ccf8bfe930cb27d9aa87a2a8abfab3",
+        "size": 2354,
+        "previous_installed_sha256": "72767c9f1858034b79028f7e21d13ad5a1ccf8bfe930cb27d9aa87a2a8abfab3"
+      },
+      "local_3806318059.vpk": {
+        "id": "3806318059",
+        "group": "immersion",
+        "member": "mods/local_3806318059.vpk",
+        "sha256": "bc04aa1264164ea97bdb57c5100b9c758fe490eb429e2ead604342595844d67c",
+        "size": 289961,
+        "previous_installed_sha256": "bc04aa1264164ea97bdb57c5100b9c758fe490eb429e2ead604342595844d67c"
+      },
+      "local_3809533666.vpk": {
+        "id": "3809533666",
+        "group": "immersion",
+        "member": "mods/local_3809533666.vpk",
+        "sha256": "ee3b58bd24fced8c6f349af9e843fb7f023ec17dc6e93da36cb0a2e2548526ac",
+        "size": 2002179,
+        "previous_installed_sha256": "ee3b58bd24fced8c6f349af9e843fb7f023ec17dc6e93da36cb0a2e2548526ac"
+      },
+      "local_3828748697.vpk": {
+        "id": "3828748697",
+        "group": "plugin",
+        "member": "mods/local_3828748697.vpk",
+        "sha256": "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96",
+        "size": 58181550,
+        "previous_installed_sha256": "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
+      },
+      "local_3841737618.vpk": {
+        "id": "3841737618",
+        "group": "plugin",
+        "member": "mods/local_3841737618.vpk",
+        "sha256": "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a",
+        "size": 1042174,
+        "previous_installed_sha256": "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a"
+      },
+      "local_3842345920.vpk": {
+        "id": "3842345920",
+        "group": "plugin",
+        "member": "mods/local_3842345920.vpk",
+        "sha256": "826b156795abc8b6e4f8cc62f5c68d76d66cab69a34d49d4fc3f92cfd2beb605",
+        "size": 8722,
+        "build": "frenzy",
+        "previous_installed_sha256": "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4"
+      },
+      "local_3842832775.vpk": {
+        "id": "3842832775",
+        "group": "plugin",
+        "member": "mods/local_3842832775.vpk",
+        "sha256": "85ee7820131a146b0aa98ff8c8bf573ba6bb9916f65698e1cf7fb0a2e99e654e",
+        "size": 2059,
+        "previous_installed_sha256": "85ee7820131a146b0aa98ff8c8bf573ba6bb9916f65698e1cf7fb0a2e99e654e"
+      },
+      "local_3845148587.vpk": {
+        "id": "3845148587",
+        "group": "plugin",
+        "member": "mods/local_3845148587.vpk",
+        "sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
+        "size": 74719,
+        "previous_installed_sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a"
+      },
+      "local_769926798.vpk": {
+        "id": "769926798",
+        "group": "plugin",
+        "member": "mods/local_769926798.vpk",
+        "sha256": "9d134026fa820629f8e798ba5041a886b7bdf960bdfd2f642b0a5a9d0bdcc625",
+        "size": 229872,
+        "previous_installed_sha256": "9d134026fa820629f8e798ba5041a886b7bdf960bdfd2f642b0a5a9d0bdcc625"
+      }
+    },
+    "settings": {},
+    "tag": "v2026.12.09.1",
+    "tagged_commit": "9e21c3ec7a7a437269df43285302aacd1ee04439",
+    "tag_object": "9455dc093d4a4e7ad4993bd116f71de26fd4fcdb",
+    "offline_name": "L4D2-Foundation-v2026.12.09.1.zip"
   },
-  "settings": {
-    "challenge/ems/gunshot_hordes/weapon_volume.txt": {
-      "group": "challenge",
-      "member": "settings/challenge/ems/gunshot_hordes/weapon_volume.txt",
-      "sha256": "b7ff65e168265acec733dd99e137f0e04fc41fe633211bd1a64d33c4e6f08be3"
-    },
-    "plugin/ems/carryincap/carryincapconfig.txt": {
-      "group": "plugin",
-      "member": "settings/plugin/ems/carryincap/carryincapconfig.txt",
-      "sha256": "af8fd827b740c2aa813676470fe189cd69df5597cbb30b50146d3d7a7c5b8462"
-    },
-    "plugin/ems/lxc/inspect_weapon/settings.txt": {
-      "group": "plugin",
-      "member": "settings/plugin/ems/lxc/inspect_weapon/settings.txt",
-      "sha256": "f5e0b5e1122b9086f97ce44beabc4a9693a12a9428533f475fac810b2533beaf"
-    },
-    "plugin/ems/mantle_system/config.cfg": {
-      "group": "plugin",
-      "member": "settings/plugin/ems/mantle_system/config.cfg",
-      "sha256": "a1d4689a931c3203721a3b9a55ec55cb5c8d8e60102f6088ec2d7af982df376e"
-    },
-    "plugin/ems/restore_checkpoint_system/rscp_settings.txt": {
-      "group": "plugin",
-      "member": "settings/plugin/ems/restore_checkpoint_system/rscp_settings.txt",
-      "sha256": "7c255bbad74c9e895900d2ad0cdc0330adc32d3e3369fb72a640b7e3ad0aeff3"
-    },
-    "plugin/ems/shoulder aim assist/setting(2.3).txt": {
-      "group": "plugin",
-      "member": "settings/plugin/ems/shoulder aim assist/setting(2.3).txt",
-      "sha256": "8cca7a55be7cb6d1ef3afb9cf6bb149d10a1f6f374f1d7e56bd0558165a42d6b"
+  "settings_overlay": {
+    "asset": "L4D2-Mods-Bundle.zip",
+    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.10/L4D2-Mods-Bundle.zip",
+    "sha256": "adf529d70d000bdbf1c2c719ce406087b11abe64b36fade5df4db83bdb7a434b",
+    "size": 3237,
+    "settings": {
+      "challenge/ems/gunshot_hordes/weapon_volume.txt": {
+        "group": "challenge",
+        "member": "settings/challenge/ems/gunshot_hordes/weapon_volume.txt",
+        "sha256": "7e04c94e64738a19bab1a2e179b34f12e02b1ac2b7c2a82421a6cb563bd179f9"
+      },
+      "plugin/ems/carryincap/carryincapconfig.txt": {
+        "group": "plugin",
+        "member": "settings/plugin/ems/carryincap/carryincapconfig.txt",
+        "sha256": "2d5181d2fc42832c7c0c9234a04b74837aa84f75dd29038515b003090610221e"
+      },
+      "plugin/ems/lxc/inspect_weapon/settings.txt": {
+        "group": "plugin",
+        "member": "settings/plugin/ems/lxc/inspect_weapon/settings.txt",
+        "sha256": "9167e4e30663df37c4fcd584ce338e82e72f9c2da94d203f2d37444b52f9c31c"
+      },
+      "plugin/ems/mantle_system/config.cfg": {
+        "group": "plugin",
+        "member": "settings/plugin/ems/mantle_system/config.cfg",
+        "sha256": "6325bbd204c487b77244b4d5c3f94c51dafc47c8f8ddf9033f1b312f1ef8d3cd"
+      },
+      "plugin/ems/restore_checkpoint_system/rscp_settings.txt": {
+        "group": "plugin",
+        "member": "settings/plugin/ems/restore_checkpoint_system/rscp_settings.txt",
+        "sha256": "83b77d29919be9d66e3c8d5123cd4c8e2ad27013ffbdb1199550755fd4d54c17"
+      },
+      "plugin/ems/shoulder aim assist/setting(2.3).txt": {
+        "group": "plugin",
+        "member": "settings/plugin/ems/shoulder aim assist/setting(2.3).txt",
+        "sha256": "8d1264784ac355cd6ef1bb5a8012aba282ee5616a6cc636a4c2ba05d5d6ffdd0"
+      }
     }
   }
 }

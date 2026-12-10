@@ -71,7 +71,7 @@ def clipped_background(source, name):
     return bytes(header) + padded
 
 
-def b4b_controls(source):
+def b4b_controls(source, multi=False):
     normal, incap = source.read(CARD), source.read(INCAP)
     def n(tag):
         return fields(normal, tag)
@@ -87,7 +87,7 @@ def b4b_controls(source):
     parts += [n("Dead"), bg("healthbar_incap_bg"), fields(incap, "DownSign"),
               {**n("HealthNumber"), "labelText": ""}, n("HTNbg"), n("HealthBorder"), fields(incap, "HealthBorder"),
               fields(incap, "IncapLabel"), fields(incap, "HealthBG")]
-    parts += [image("coop_eight/items/" + item) for item in ITEMS]
+    parts += [image("coop_eight/items/" + item) for item in (MULTI_ITEMS if multi else ITEMS)]
     parts += [image("hud/avhud2/avhud2_incap")]
     assert len(parts) == 36
     blocks = [control(B4B_MARKER, {"ControlName": "Panel", "wide": "0", "tall": "0"}, 0)]
@@ -126,3 +126,66 @@ def resources_for(archive, official):
         result["materials/" + material + ".vtf"] = clipped_background(source, name)
     return result
 
+
+
+# The stock three-slot message uses its original numeric IDs. Only nine-bit
+# rosters use this order, both for the right grid and for compact item rows.
+MULTI_ITEMS = (*ITEMS[:5], ITEMS[6], ITEMS[5], ITEMS[8], ITEMS[7])
+
+
+def multi_controls():
+    panel = {"ControlName": "Panel", "paintbackground": "1", "wide": "1", "tall": "1"}
+    icon = {"ControlName": "ImagePanel", "scaleImage": "1", "wide": "1", "tall": "1"}
+    blocks = []
+    for i, item in enumerate(MULTI_ITEMS):
+        for prefix, color in (("Bg", "10 10 10 115"), ("SelBg", "18 95 175 85")):
+            blocks.append(control(f"CoopMultiRight{prefix}{i}", {**panel, "bgcolor_override": color}, 24000))
+        for prefix, color in (("Grey", "95 95 95 184"), ("White", "255 255 255 255"), ("Blue", "26 152 255 255")):
+            blocks.append(control(f"CoopMultiRight{prefix}{i}", {**icon, "image": "coop_eight/right_items/" + item, "drawColor": color}, 24001))
+        blocks.append(control(f"CoopOwnItem{i}", {**icon, "image": "coop_eight/items/" + item}, 24001))
+    blocks.append(control("CoopOwnItemBg", {**panel, "bgcolor_override": "14 14 14 125"}, 24000))
+    for i in range(7):
+        blocks.append(control(f"CoopB4BItemBg{i}", {**panel, "bgcolor_override": "14 14 14 130"}, 22040))
+    return ("\n" + "\n".join(blocks) + "\n").encode("ascii")
+
+
+def multi_resources(archive, official):
+    """Overlay the locally installed compatibility pack, preserving its other resources."""
+    source = WorkshopResources(archive)
+    result = {}
+    vote = official.read(VOTE)
+    at = vote.index(b"{") + 1
+    result[VOTE] = vote[:at] + b4b_controls(source, multi=True) + multi_controls() + skill_notice_controls(control) + vote[at:]
+    for key in (CARD, "resource/ui/hud/localplayerpanel.res"):
+        data = source.read(key)
+        for tag in (b"IconForSlot_Grenade", b"IconForSlot_First_Aid", b"IconForSlot_Pills"):
+            pattern = rb'(?im)(^[ \t]*"?' + tag + rb'"?\s*\{[^{}]*?"visible"\s*")[01](")'
+            data, changed = re.subn(pattern, rb'\g<1>0\2', data, count=1)
+            if changed != 1:
+                raise ValueError(f"Missing {tag!r} in {key}")
+        result[key] = data
+    key = "scripts/hudlayout.res"
+    data, count = re.subn(rb'(?im)(^[ \t]*CHudLocalPlayerDisplay\s*\{[^{}]*?"ypos"\s*")r90(")', rb'\g<1>r103\2', source.read(key), count=1)
+    if count != 1:
+        raise ValueError("Missing B4B local player anchor")
+    result[key] = data
+    for item in MULTI_ITEMS:
+        tex = "vgui/coop_eight/right_items/" + item
+        result["materials/" + tex + ".vtf"] = cropped_icon(official, fields(official.read(f"scripts/weapon_{item}.txt"), "weapon"))
+        result["materials/" + tex + ".vmt"] = (f'"UnlitGeneric" {{ "$basetexture" "{tex}" "$translucent" "1" '
+                                               '"$vertexcolor" "1" "$vertexalpha" "1" "$ignorez" "1" }\n').encode("ascii")
+    return result
+
+
+def multi_stock_vote(archive):
+    # Keep native_resource.py's published defaults intact. Adapt only the local
+    # nine-bit build's original native fallback controls, for all seven cards.
+    vote = WorkshopResources(archive).read(VOTE)
+    for card in range(7):
+        for i, item in enumerate(MULTI_ITEMS):
+            tag = f'CoopNative{card}Part{26+i}'.encode()
+            pattern = rb'("' + tag + rb'" \{[^{}]*?"image" "coop_eight/items/)[^"]+'
+            vote, count = re.subn(pattern, lambda m: m[1] + item.encode(), vote, count=1)
+            if count != 1:
+                raise ValueError("Missing native item " + tag.decode())
+    return {VOTE: vote}

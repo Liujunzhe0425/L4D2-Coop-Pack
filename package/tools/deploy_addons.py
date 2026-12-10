@@ -192,8 +192,8 @@ def sync_startup(game, immersion, check):
     data = path.read_bytes() if path.exists() else b""
     bom = b"\xef\xbb\xbf" if data.startswith(b"\xef\xbb\xbf") else b""
     lines = data[len(bom):].splitlines(keepends=True)
-    managed = [b"coop_friend_keys", b"coop_unrecord_preset", b"l4d2_workshop_visuals"]
-    required = managed if immersion else managed[:1]
+    managed = [b"coop_friend_keys", b"coop_unrecord_preset", b"l4d2_workshop_visuals", b"coop_user_keys"]
+    required = managed if immersion else [managed[0], managed[-1]]
     commands = []
     kept = []
     for line in lines:
