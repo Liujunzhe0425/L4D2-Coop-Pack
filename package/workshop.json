@@ -259,7 +259,7 @@
           "id": "3845148587",
           "name": "[Vscript] Keep Primary on Empty Ammo",
           "workshop_sha1": "2d3f7a0ce7cac3b098efb7f2090739004b519847",
-          "installed_sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
+          "installed_sha256": "617987a1c34b924230961cc839cf6d6f881679745e1a0bca39f8eaba2c75db40",
           "default_enabled": true,
           "addonlist_order": 22,
           "menu_title": "Keep Primary on Empty Ammo Vscript"
