@@ -21,7 +21,7 @@ let src=old.data.toString('latin1').split(nl).join('\n');
 function rep(a,b) { if(src.indexOf(a)<0 || src.indexOf(a)!==src.lastIndexOf(a)) throw Error('missing or ambiguous integration anchor '+a);src=src.replace(a,()=>b); }
 const once = (a,b) => {if(!src.includes(a)) throw Error('missing integration anchor '+a); src=src.replace(a,()=>b);};
 rep('IncludeScript("restore_checkpoint/local_export");','IncludeScript("restore_checkpoint/local_export");\nIncludeScript("restore_checkpoint/coop_checkpoint_runtime");');
-rep('if(!::rs_cp.isInitiate){','::raya_timer.AddTimer(1.25, false, ::coop_cp_runtime.capture, {userid = params.userid});\n\t\tif(!::rs_cp.isInitiate){\n\t\t\t::coop_cp_runtime.begin();');
+rep('if(!::rs_cp.isInitiate){','if(!::rs_cp.isInitiate){\n\t\t\t::coop_cp_runtime.begin();');
 rep('function OnGameEvent_mission_lost(params){', 'function OnGameEvent_mission_lost(params){\n        SaveTable("rs_common", {});\n        SaveTable("rs_survivors", {});');
 rep('function tryRestoreCheckpoint()\n\t{','function tryRestoreCheckpoint()\n\t{\n        if (::coop_cp_runtime.committed || ::rs_cp.restoreUntilTime > Time()) return;');
 rep('\t\tsurv.SetOrigin(tp_pos);','\t\tif (!::coop_cp_runtime.safeMode) {\n\t\t    surv.SetOrigin(tp_pos);');

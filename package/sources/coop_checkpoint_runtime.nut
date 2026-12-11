@@ -10,7 +10,7 @@ IncludeScript("restore_checkpoint/coop_checkpoint_policy");
         RestoreTable(::coop_cp_runtime.key, state);
         local map = Director.GetMapName();
         if (!("map" in state) || state.map != map)
-            return {map = map, attempts = 0, opening = [], common = {}, sealed = false};
+            return {map = map, attempts = 0, opening = [], common = {}, sealed = false, invalid = false};
         return state;
     },
     write = function(state) { SaveTable(::coop_cp_runtime.key, state); },
@@ -66,41 +66,52 @@ IncludeScript("restore_checkpoint/coop_checkpoint_policy");
         // Do not give an ordinary client another account's saved goods, even on fallback.
         return null;
     },
-    capture = function(data) {
-        if (Director.GetMissionWipes() != 0 || ::rs_cp.leftSafeAreaSeen) return;
-        local p = GetPlayerFromUserID(data.userid);
-        if (p == null || !p.IsValid() || !p.IsSurvivor() || p.IsDead() || p.IsDying() || ::rs_cp.isTemporaryL4LSurvivorClient(p)) return;
+    // Called synchronously by SourceMod before the first automatic/player command
+    // that could mutate equipment, only after spawn/transition + roster/HP readiness.
+    openingInput = function(userid, ready, stockAcknowledged, mask, previouslyMutated) {
+        if (Director.GetMissionWipes() != 0 || ::rs_cp.leftSafeAreaSeen) return 1;
+        if (!::rs_cp.isInitiate) return 0;
+        local p = GetPlayerFromUserID(userid);
+        if (p == null || !p.IsValid() || !p.IsSurvivor() || p.IsDead() || p.IsDying() || ::rs_cp.isTemporaryL4LSurvivorClient(p)) return 0;
         local state = ::coop_cp_runtime.chapter();
-        if (state.sealed) return;
-        local uid = ::rs_cp.EnsureSurvivorUID(p);
-        if (uid == null) return;
-        foreach (row in state.opening) {
-            if (row.uid == uid) {
-                if (IsPlayerABot(p) || (row.networkid != null && row.networkid != "" && row.networkid != "BOT")) return;
-                row.networkid = ::rs_cp.getSurvivorNetworkID(p);
-                ::coop_cp_runtime.write(state);
-                return;
-            }
+        if (state.sealed || state.invalid) return 1;
+        if (previouslyMutated) {
+            state.invalid = true;
+            ::coop_cp_runtime.write(state);
+            return 1;
         }
-        state.opening.append(::coop_cp_runtime.row(p, uid));
+        if (!ready || (!Director.IsSessionStartMap() && !stockAcknowledged && ready != 2)) return 0;
+        local uid = ::rs_cp.EnsureSurvivorUID(p);
+        if (uid == null) return 0;
+        foreach (row in state.opening) if (row.uid == uid) return 1;
+        local row = ::coop_cp_runtime.row(p, uid);
+        row.coop_bag = mask;
+        state.opening.append(row);
         local pos = ::rs_cp.initialPos;
         state.common = {origin_x = pos.x, origin_y = pos.y, origin_z = pos.z, flow = 0, distance = 0.0};
         ::coop_cp_runtime.write(state);
+        return 1;
     },
     seal = function() {
         if (Director.GetMissionWipes() != 0) return;
         local state = ::coop_cp_runtime.chapter();
         if (state.sealed) return;
-        for (local p; p = Entities.FindByClassname(p, "player"); )
-            if (p.IsValid() && p.IsSurvivor()) ::coop_cp_runtime.capture({userid = p.GetPlayerUserId()});
-        state = ::coop_cp_runtime.chapter();
+        // Missing acknowledgements mean we cannot assert an exact first-entry rewind.
+        // Leave the current round untouched and use native chapter restarts.
+        for (local p; p = Entities.FindByClassname(p, "player"); ) {
+            if (!p.IsValid() || !p.IsSurvivor() || ::rs_cp.isTemporaryL4LSurvivorClient(p)) continue;
+            local uid = ::rs_cp.EnsureSurvivorUID(p);
+            local found = false;
+            foreach (row in state.opening) if (row.uid == uid) { found = true; break; }
+            if (!found) state.invalid = true;
+        }
         state.sealed = true;
         ::coop_cp_runtime.write(state);
     },
     choose = function(common, survivors) {
         local state = ::coop_cp_runtime.chapter();
         local available = common.len() > 0 && "list" in survivors && survivors.list.len() > 0;
-        local kind = ::coop_cp_policy.target(state.attempts, available, state.opening.len() > 0);
+        local kind = state.sealed && !state.invalid && state.opening.len() > 0 ? ::coop_cp_policy.target(state.attempts, available, true) : "native";
         ::coop_cp_runtime.restoreKind = kind;
         ::coop_cp_runtime.safeMode = (kind == "opening");
         ::coop_cp_runtime.committed = false;

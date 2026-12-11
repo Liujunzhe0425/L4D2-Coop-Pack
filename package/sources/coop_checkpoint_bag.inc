@@ -51,3 +51,40 @@ public Action CheckpointBagRestore(int argc){
     Sync(c);
     return Plugin_Handled;
 }
+
+native int CoopCheckpointIdentityReady(int client);
+int checkpointStockUid[MAXPLAYERS+1], checkpointSpawnUid[MAXPLAYERS+1], checkpointOpeningDoneUid[MAXPLAYERS+1], checkpointDirtyUid[MAXPLAYERS+1];
+public void CheckpointBagTransitioned(Event e,const char[] n,bool quiet){
+    int uid=e.GetInt("userid"),c=GetClientOfUserId(uid);
+    if(Survivor(c)) checkpointStockUid[c]=uid;
+}
+void CheckpointBagMapReset(){
+    for(int c=1;c<=MaxClients;c++){
+        checkpointStockUid[c]=0;checkpointSpawnUid[c]=0;checkpointOpeningDoneUid[c]=0;checkpointDirtyUid[c]=0;
+    }
+}
+void CheckpointBeforeCmd(int c,int buttons){
+    if(!Survivor(c) || !IsPlayerAlive(c) || transition) return;
+    int uid=GetClientUserId(c);
+    if(checkpointOpeningDoneUid[c]==uid) return;
+    if(GetFeatureStatus(FeatureType_Native,"CoopCheckpointIdentityReady")!=FeatureStatus_Available
+        || GetFeatureStatus(FeatureType_Native,"L4D2_GetVScriptOutput")!=FeatureStatus_Available) return;
+    int ready=CoopCheckpointIdentityReady(c);
+    char expr[260],out[8];
+    int mask=g_BagMask[c],extra;
+    if(!IsFakeClient(c)){
+        char session[40],account[48];BagKeys(c,session,sizeof(session),account,sizeof(account));
+        if((account[0] && incoming.GetValue(account,extra)) || incoming.GetValue(session,extra)) mask |= extra;
+    }
+    for(int k=0;k<3;k++){
+        int bit=ItemBit(GetPlayerWeaponSlot(c,k+2));
+        if(bit>=0) mask |= 1<<bit;
+    }
+    FormatEx(expr,sizeof(expr),"(\"coop_cp_runtime\" in getroottable()) ? ::coop_cp_runtime.openingInput(%d,%d,%d,%d,%d) : 0",
+        uid, checkpointSpawnUid[c]==uid ? ready : 0, checkpointStockUid[c]==uid ? 1 : 0, mask, checkpointDirtyUid[c]==uid ? 1 : 0);
+    if(L4D2_GetVScriptOutput(expr,out,sizeof(out)) && StringToInt(out)>0){
+        checkpointOpeningDoneUid[c]=uid;
+    } else if(buttons & (IN_ATTACK|IN_ATTACK2|IN_USE)){
+        checkpointDirtyUid[c]=uid;
+    }
+}

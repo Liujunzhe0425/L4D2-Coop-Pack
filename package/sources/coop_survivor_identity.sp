@@ -37,6 +37,7 @@ bool leftSafeArea;
 public APLRes AskPluginLoad2(Handle self,bool late,char[] error,int size) {
     if(GetEngineVersion()!=Engine_Left4Dead2) return APLRes_SilentFailure;
     CreateNative("CoopPrepareSurvivorIdentity",Native_Prepare);
+    CreateNative("CoopCheckpointIdentityReady",Native_CheckpointReady);
     RegPluginLibrary("coop_survivor_identity");
     return APLRes_Success;
 }
@@ -234,6 +235,14 @@ public void RestoreHealth(any epoch) {
         }
         incomingActors&=~(1<<actor);
     }
+}
+/* 0=still reconciling, 1=ordinary stock actor, 2=pack-assigned actor finished. */
+public any Native_CheckpointReady(Handle caller,int params){
+    int c=GetNativeCell(1);
+    if(!originalSet || scheduled || healthQueued || !Survivor(c)) return 0;
+    int actor=Actor(c);
+    if(actor<0 || (incomingActors&(1<<actor))) return 0;
+    return assigned[c] ? 2 : 1;
 }
 public any Native_Prepare(Handle caller,int params) {
     int c=GetNativeCell(1);

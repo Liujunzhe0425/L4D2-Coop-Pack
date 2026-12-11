@@ -70,7 +70,7 @@ void Push(int c){
     lastMask[c]=g_BagMask[c]; lastActive[c]=g_ActiveItemBit[c];
 }
 public APLRes AskPluginLoad2(Handle me,bool late,char[] error,int length){
-    RegPluginLibrary("coop_multi_items");CreateNative("CoopMultiItems_GetMask",GetMask);return APLRes_Success;
+    MarkNativeAsOptional("CoopCheckpointIdentityReady");RegPluginLibrary("coop_multi_items");CreateNative("CoopMultiItems_GetMask",GetMask);return APLRes_Success;
 }
 public any GetMask(Handle plugin,int params){
     int c=GetNativeCell(1);return c>0 && c<=MaxClients?g_BagMask[c]:0;
@@ -90,6 +90,7 @@ public void OnPluginStart(){
     RegServerCmd("coop_checkpoint_apply_bag",CheckpointBagRestore);
     RegServerCmd("coop_checkpoint_freeze_bag",CheckpointBagFreeze);
     HookEvent("player_spawn",Spawned);
+    HookEvent("player_transitioned",CheckpointBagTransitioned);
     HookEvent("pills_used",SupplyUsed,EventHookMode_Pre);
     HookEvent("adrenaline_used",SupplyUsed,EventHookMode_Pre);
     HookEvent("player_death",Died,EventHookMode_Pre);
@@ -99,6 +100,7 @@ public void OnPluginStart(){
     for(int c=1;c<=MaxClients;c++) if(IsClientInGame(c)) OnClientPutInServer(c);
 }
 public void OnMapStart(){
+    CheckpointBagMapReset();
     char map[PLATFORM_MAX_PATH];GetCurrentMap(map,sizeof(map));
     StringMap spare=incoming;incoming=travelers;travelers=spare;travelers.Clear();
     if(!transition && (!expectedMap[0] || !StrEqual(expectedMap,map,false)))incoming.Clear();
@@ -117,6 +119,7 @@ public void Transition(Event e,const char[] n,bool quiet){
 public void Spawned(Event e,const char[] n,bool quiet){RequestFrame(SpawnFrame,e.GetInt("userid"));}
 public void SpawnFrame(int uid){
     int c=GetClientOfUserId(uid);
+    if(Survivor(c)) checkpointSpawnUid[c]=uid;
     if(!Survivor(c) || IsFakeClient(c)) return;
     readyAfter[c]=GetGameTime()+1.0;
     lastMask[c]=-1;Sync(c);
@@ -264,6 +267,7 @@ public Action CanUse(int c,int w){
     return Plugin_Continue;
 }
 public Action OnPlayerRunCmd(int c,int &buttons){
+    CheckpointBeforeCmd(c,buttons);
     if(!Survivor(c) || IsFakeClient(c) || !IsPlayerAlive(c)) return Plugin_Continue;
     if(buttons&IN_ATTACK){
         int w=GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon"),bit=ItemBit(w);
