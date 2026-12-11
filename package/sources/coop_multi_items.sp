@@ -60,8 +60,10 @@ void Reset(int c){
     for(int b=0;b<9;b++){spent[c][b]=lastCommitTick[c][b]=0;useUntil[c][b]=0.0;}
     for(int i=0;i<3;i++){physical[c][i]=-1;physicalRef[c][i]=INVALID_ENT_REFERENCE;preparing[c][i]=false;}
 }
+#include "coop_checkpoint_bag.inc"
 void Push(int c){
     g_ActiveItemBit[c]=ItemBit(GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon"));
+    if(lastMask[c]!=g_BagMask[c] || EntRefToEntIndex(checkpointBagMirror[c])<=MaxClients) CheckpointBagPublish(c);
     if(lastMask[c]==g_BagMask[c] && lastActive[c]==g_ActiveItemBit[c]) return;
     if(!transition)CacheBag(c,g_BagMask[c]);
     ClientCommand(c,"coop_multi_hud %d %d %d",c,g_BagMask[c],g_ActiveItemBit[c]);
@@ -85,6 +87,8 @@ public void OnPluginStart(){
     if(switchWeapon==null) SetFailState("Missing SDKHooks Weapon_Switch");
     travelers=new StringMap();incoming=new StringMap();
     RegConsoleCmd("coop_inv_cmd",Cycle);
+    RegServerCmd("coop_checkpoint_apply_bag",CheckpointBagRestore);
+    RegServerCmd("coop_checkpoint_freeze_bag",CheckpointBagFreeze);
     HookEvent("player_spawn",Spawned);
     HookEvent("pills_used",SupplyUsed,EventHookMode_Pre);
     HookEvent("adrenaline_used",SupplyUsed,EventHookMode_Pre);
@@ -106,7 +110,7 @@ public void OnMapStart(){
 public void OnClientPutInServer(int c){
     Reset(c);readyAfter[c]=GetGameTime()+1.0;SDKHook(c,SDKHook_WeaponCanUse,CanUse);SDKHook(c,SDKHook_WeaponDropPost,ClearPrivatePickupAfterDrop);
 }
-public void OnClientDisconnect(int c){Reset(c);}
+public void OnClientDisconnect(int c){CheckpointBagDispose(c);Reset(c);}
 public void Transition(Event e,const char[] n,bool quiet){
     transition=true; // Retain the last live snapshot; native entities may already be detached.
 }
@@ -227,7 +231,7 @@ int Materialize(int c,int bit,bool select){
     return w;
 }
 void Sync(int c){
-    if(!Survivor(c) || IsFakeClient(c) || !IsPlayerAlive(c) || changing[c] || transition) return;
+    if(!Survivor(c) || IsFakeClient(c) || !IsPlayerAlive(c) || changing[c] || transition || CheckpointBagFrozen(c)) return;
     for(int k=0;k<3;k++){
         int w=GetPlayerWeaponSlot(c,k+2),cur=ItemBit(w),old=physical[c][k];
         if(Spent(c,w,cur))continue;
