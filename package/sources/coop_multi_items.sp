@@ -307,6 +307,7 @@ public Action Cycle(int c,int args){
         if(StrEqual(cmd,"next") || StrEqual(cmd,"prev")){lo=1;hi=4;}
         else if(!StrEqual(cmd,"slot3"))return Plugin_Handled;
     }
+    CheckpointBeforeCmd(c,IN_USE);
     int active=GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon");
     int bit=ItemBit(active),at=(bit>=0)?bit+2:(active==GetPlayerWeaponSlot(c,0)?0:1);
     int span=hi-lo+1, start=at>=lo && at<=hi?at:(step>0?hi:lo);
