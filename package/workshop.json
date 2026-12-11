@@ -662,12 +662,12 @@
         },
         {
           "id": "3548015440",
-          "name": "普通感染者默认上限 150",
+          "name": "普通感染者默认上限 120",
           "workshop_sha1": "3dd39dd2deee451b41300218f023567bf5a9e55e",
-          "installed_sha256": "ac3f7ddcc44f117e7c22aeab3f08db335d7ab0f2a92141b858058829c3b7eb69",
+          "installed_sha256": "d8b0729ca722f727ce2f08c12442323a2f96ba38da545cd23580dea58d08c484",
           "default_enabled": true,
           "addonlist_order": 60,
-          "menu_title": "普感上限 150"
+          "menu_title": "普感上限 120"
         },
         {
           "id": "3347919027",

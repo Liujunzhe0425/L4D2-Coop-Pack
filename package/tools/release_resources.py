@@ -135,10 +135,10 @@ def gameplay(ident, source, target, game):
         changes = b4b_resource.multi_stock_vote(archive)
     elif ident == "3548015440":
         key="scripts/vscripts/director_base_addon.nut"
-        changes[key]=one(archive[key].read(),rb'(Convars\.SetValue\("z_common_limit", )100(\);)',rb'\g<1>150\2')
+        changes[key]=one(archive[key].read(),rb'(Convars\.SetValue\("z_common_limit", )100(\);)',rb'\g<1>120\2')
         key="addoninfo.txt"
-        menu=menu_info(archive[key].read(),"普感上限 150")
-        text="普通感染者默认同屏上限 150。战役或事件独立的 Director 选项优先；不改特感或尸潮刷新。"
+        menu=menu_info(archive[key].read(),"普感上限 120")
+        text="普通感染者默认同屏上限 120。战役或事件独立的 Director 选项优先；不改特感或尸潮刷新。"
         changes[key]=one(menu,rb'(?im)(\b"?addondescription"?\s+")[^"]*(")',
                          lambda m:m[1]+text.encode("utf8")+m[2])
     elif ident == "3712601191":

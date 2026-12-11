@@ -7,7 +7,7 @@
 
 public Plugin myinfo = {
     name="Co-operative weapon frenzy", author="Local",
-    description="Independent survivor and weapon-entity skill for a listen host", version="1.6"
+    description="Independent survivor and weapon-entity skill for a listen host", version="1.7"
 };
 
 #define SKILL_BUTTON (1 << 24)
@@ -41,7 +41,14 @@ int countdownRef[MAXPLAYERS+1];
 int countdownSeconds[MAXPLAYERS+1];
 float countdownClock[MAXPLAYERS+1];
 int reloadRefs[2049];
-int shotgunHeldRef[MAXPLAYERS+1];
+int triggerRef[MAXPLAYERS+1];
+int triggerBegin[MAXPLAYERS+1];
+bool triggerDown[MAXPLAYERS+1], triggerShot[MAXPLAYERS+1], triggerFreshWeapon[MAXPLAYERS+1];
+bool triggerRepeat[MAXPLAYERS+1], triggerShotgun[MAXPLAYERS+1], triggerRapid[MAXPLAYERS+1];
+
+// A light click stays native. Do not re-arm a semi-auto until an actual shot
+// has occurred and the same physical press has lasted at least 160 ms.
+#define TRIGGER_HOLD 0.160
 int meleeAnimationRef[MAXPLAYERS+1];
 float meleeBaseRate[MAXPLAYERS+1];
 float meleeBoostedRate[MAXPLAYERS+1];
@@ -52,8 +59,6 @@ int meleeSwingTimer;
 int meleeViewRef[MAXPLAYERS+1];
 int meleeLayerSequence[MAXPLAYERS+1];
 float meleeLayerStart[MAXPLAYERS+1];
-float shotgunTapDeadline[MAXPLAYERS+1];
-float shotgunHoldDeadline[MAXPLAYERS+1];
 static const char classes[][] = {
     "weapon_smg","weapon_smg_silenced","weapon_smg_mp5",
     "weapon_pumpshotgun","weapon_shotgun_chrome","weapon_autoshotgun","weapon_shotgun_spas",
@@ -62,8 +67,6 @@ static const char classes[][] = {
     "weapon_rifle_m60","weapon_pistol","weapon_pistol_magnum"
 };
 
-// Preserve stock trigger presses and releases, including during Frenzy.
-// Frenzy scales timing after actual shots instead of synthesizing presses.
 
 void ClearClient(int c) {
     HideCountdown(c);
@@ -73,7 +76,13 @@ void ClearClient(int c) {
     pendingRef[c]=INVALID_ENT_REFERENCE;
     equippedRef[c]=INVALID_ENT_REFERENCE;
     equippedRecord[c]=-1;
-    shotgunHeldRef[c]=INVALID_ENT_REFERENCE;
+    triggerRef[c]=INVALID_ENT_REFERENCE;
+    triggerDown[c]=false;
+    triggerShot[c]=false;
+    triggerFreshWeapon[c]=false;
+    triggerRepeat[c]=false;
+    triggerShotgun[c]=false;
+    triggerRapid[c]=false;
 }
 
 void NewRound() {
@@ -312,12 +321,70 @@ void UpdateMeleeAnimation(int c) {
     else if(rate!=meleeBoostedRate[c])
         EndMeleeAnimation(c);
 }
-void EndShotgunHold(int c) {
-    int w=EntRefToEntIndex(shotgunHeldRef[c]);
-    shotgunHeldRef[c]=INVALID_ENT_REFERENCE;
-    if(!Owned(c,w) || shotgunTapDeadline[c]<=GetGameTime()) return;
-    if(GetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack")==shotgunHoldDeadline[c])
-        SetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack",shotgunTapDeadline[c]);
+// Runs once per real server user command. This never adds IN_ATTACK, queues
+// another command, writes ammunition, or shortens a native fire deadline.
+public Action OnPlayerRunCmd(int c,int &buttons) {
+    if(!enabled || IsFakeClient(c)) return Plugin_Continue;
+    bool down=(buttons&IN_ATTACK)!=0, edge=down&&!triggerDown[c];
+    triggerDown[c]=down;
+    if(!LiveSurvivor(c)) {
+        triggerRef[c]=INVALID_ENT_REFERENCE;
+        triggerFreshWeapon[c]=false;
+        return Plugin_Continue;
+    }
+    int w=GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon");
+    if(!Owned(c,w)) {
+        triggerRef[c]=INVALID_ENT_REFERENCE;
+        triggerFreshWeapon[c]=false;
+        return Plugin_Continue;
+    }
+    int ref=EntIndexToEntRef(w);
+    if(ref!=triggerRef[c]) {
+        triggerRef[c]=ref;
+        triggerFreshWeapon[c]=false;
+        triggerShot[c]=false;
+        int kind=GunType(w);
+        triggerShotgun[c]=kind>=3 && kind<=6;
+        // Keep a native burst as one burst; only gate entry into the next burst.
+        triggerRapid[c]=(kind>=0 && kind<=2) || (kind>=7 && kind<=10) || kind==15;
+        triggerRepeat[c]=(kind>=11 && kind<=14) || kind==16 || kind==17;
+        if(kind<0) {
+            char cls[48];GetEntityClassname(w,cls,sizeof(cls));
+            triggerRepeat[c]=StrEqual(cls,"weapon_grenade_launcher");
+        }
+    }
+    if(!down) {
+        triggerShot[c]=false;
+        triggerFreshWeapon[c]=false;
+        return Plugin_Continue;
+    }
+    int tick=GetEntProp(c,Prop_Send,"m_nTickBase");
+    if(edge) {
+        triggerBegin[c]=tick;
+        triggerShot[c]=false;
+        triggerFreshWeapon[c]=true;
+        return Plugin_Continue;
+    }
+    if(triggerShotgun[c] && (triggerShot[c] || !triggerFreshWeapon[c])) {
+        buttons&=~IN_ATTACK;
+        return Plugin_Changed;
+    }
+    bool shortPress=(tick-triggerBegin[c])*GetTickInterval()<TRIGGER_HOLD;
+    if(triggerRapid[c] && triggerFreshWeapon[c] && triggerShot[c] && shortPress) {
+        buttons&=~IN_ATTACK;
+        return Plugin_Changed;
+    }
+    if(!triggerRepeat[c] || !triggerFreshWeapon[c] || !triggerShot[c] || (buttons&(IN_RELOAD|IN_ATTACK2))
+        || shortPress || Reloading(w)
+        || GetEntProp(w,Prop_Send,"m_iClip1")<=0) return Plugin_Continue;
+    float commandTime=(tick+1)*GetTickInterval();
+    if(GetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack")>commandTime+0.0001 ||
+        GetEntPropFloat(c,Prop_Send,"m_flNextAttack")>commandTime+0.0001) return Plugin_Continue;
+    if(HasEntProp(w,Prop_Send,"m_isHoldingFireButton") && HasEntProp(w,Prop_Send,"m_releasedFireButton")) {
+        SetEntProp(w,Prop_Send,"m_isHoldingFireButton",0);
+        SetEntProp(w,Prop_Send,"m_releasedFireButton",1);
+    }
+    return Plugin_Continue;
 }
 void CheckCarriedReady(int c,float now) {
     int user=GetClientUserId(c);
@@ -345,9 +412,6 @@ public void OnPlayerRunCmdPre(int c,int buttons,int impulse,const float vel[3],c
     bool down=(buttons & SKILL_BUTTON)!=0;
     bool edge=down && !pressed[c];
     pressed[c]=down;
-    if(shotgunHeldRef[c]!=INVALID_ENT_REFERENCE && (!(buttons & IN_ATTACK)
-        || !LiveSurvivor(c) || GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon")!=EntRefToEntIndex(shotgunHeldRef[c])))
-        EndShotgunHold(c);
     if(!LiveSurvivor(c)) {
         HideCountdown(c);
         return;
@@ -383,6 +447,8 @@ public Action Fired(Event e,const char[] name,bool quiet) {
     int c=GetClientOfUserId(e.GetInt("userid"));
     if(!LiveSurvivor(c)) return Plugin_Continue;
     int w=GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon");
+    if(Owned(c,w) && triggerDown[c] && triggerRef[c]==EntIndexToEntRef(w))
+        triggerShot[c]=true;
     if(!Running(c,w) || IsStandardMelee(w)) return Plugin_Continue;
     int clip=GetEntProp(w,Prop_Send,"m_iClip1");
     if(clip<=0) return Plugin_Continue;
@@ -424,16 +490,6 @@ void AfterShot(int c) {
     float now=GetGameTime(),next=GetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack");
     if(next<=now) return;
     float scaled=now+(next-now)/FIRE_SPEED;
-    if((kind==5 || kind==6) && (GetClientButtons(c)&IN_ATTACK)) {
-        // Stock auto-shotguns wait about 0.20 seconds beyond primary recovery for
-        // a continuously held trigger. Compensate that part of the native repeat
-        // without manufacturing a press. A real release restores the tap deadline.
-        shotgunHeldRef[c]=EntIndexToEntRef(w);
-        shotgunTapDeadline[c]=scaled;
-        scaled-=0.20*(1.0-1.0/FIRE_SPEED);
-        if(scaled<now) scaled=now;
-        shotgunHoldDeadline[c]=scaled;
-    }
     SetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack",scaled);
 }
 public void OnPlayerRunCmdPost(int c,int buttons,int impulse,const float vel[3],const float angles[3],int weapon,int subtype,int cmdnum,int tickcount,int seed,const int mouse[2]) {
