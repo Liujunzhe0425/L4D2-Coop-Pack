@@ -1,6 +1,6 @@
 # L4D2 自用合作战役整合包
 
-**v2026.12.11.2** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 71 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.11.2) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
+**v2026.12.11.2** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 70 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.11.2) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
 
 ## 安装
 
@@ -15,7 +15,7 @@
 
 选 1 或 2 会从 GitHub 取校验过的新版配置、固定版本的模组底包与自有设置；先在准备目录重建，再更新游戏。保留个人皮肤、模组、配置、启用开关、Steam 云、订阅与启动项；同名但来源不明的插件或模组会触发保护。同版本 SourceMod 框架已在运行中更新的官方 gamedata 保持原样，不会被发行副本降级覆盖。请保留输出的回滚备份路径。
 
-从 GitHub 获取[配置包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Coop-Pack.zip)、[自有设置与来源](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Mods-Bundle.zip)与[部署提示词](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Prompt.md)。71 项模组从 GitHub 已封存的 v2026.12.09.1 固定底包取得，按固定摘要在本机重建；不请求工坊原作者页面、Steam Workshop 或其 CDN。最终成品见 [版本锁](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Version-Lock.json)。不打包、下载或订阅个人武器／角色皮肤及皮肤合集。
+从 GitHub 获取[配置包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Coop-Pack.zip)、[自有设置与来源](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Mods-Bundle.zip)与[部署提示词](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Prompt.md)。70 项模组从 GitHub 已封存的 v2026.12.09.1 固定底包取得，按固定摘要在本机重建；不请求工坊原作者页面、Steam Workshop 或其 CDN。最终成品见 [版本锁](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Version-Lock.json)。不打包、下载或订阅个人武器／角色皮肤及皮肤合集。
 
 ## 个人换键
 
@@ -104,7 +104,6 @@
 | [\[Vscript\] Keep Primary on Empty Ammo](https://steamcommunity.com/sharedfiles/filedetails/?id=3845148587) | 主武器打空仍可切回，附带低弹量、空仓与空击提示音。 |
 | [Keep Ammo On Reload VScript](https://steamcommunity.com/sharedfiles/filedetails/?id=3335801601) | 步枪、冲锋枪与狙击枪手动换弹时保留弹匣余弹。 |
 | [Refill M60 and Grenade Launcher From Ammo Piles](https://steamcommunity.com/sharedfiles/filedetails/?id=3480207636) | M60 与榴弹发射器可对弹药堆按 `E` 补弹；M60 将要打空时自动切枪。 |
-| [Rocket Jumping \[VSCRIPT\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3800907431) | 持榴弹发射器朝脚下跳射实现火箭跳。 |
 | [Admin Menu 简体中文](https://steamcommunity.com/sharedfiles/filedetails/?id=769926798)、[Admin System](https://steamcommunity.com/sharedfiles/filedetails/?id=214630948) | 管理员按 `-` 或 `=` 打开中文管理菜单，按数字执行命令。 |
 | [\[VScript\] Droppable Weapons and Items](https://steamcommunity.com/sharedfiles/filedetails/?id=3781111297) | 按 `G` 丢弃当前武器或物品，最后一把武器受保护。 |
 | [【L4D2】战役8人插件](https://steamcommunity.com/sharedfiles/filedetails/?id=2410233860) | 配合房主端组件开放 8 人战役槽位，观察席输入 `!join` 上场。 |
