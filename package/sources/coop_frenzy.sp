@@ -7,7 +7,7 @@
 
 public Plugin myinfo = {
     name="Co-operative weapon frenzy", author="Local",
-    description="Independent survivor and weapon-entity skill for a listen host", version="1.5"
+    description="Independent survivor and weapon-entity skill for a listen host", version="1.6"
 };
 
 #define SKILL_BUTTON (1 << 24)
@@ -62,34 +62,12 @@ static const char classes[][] = {
     "weapon_rifle_m60","weapon_pistol","weapon_pistol_magnum"
 };
 
-// The engine owns shot creation, movement, ammo, pump/bolt actions and reloads.
-// Re-arm only the stock weapons whose primary attack latches after one shot.
-int holdRef[MAXPLAYERS+1];
-bool holdRepeat[MAXPLAYERS+1];
-
-void AllowHeldTrigger(int c,int w) {
-    if(w<=MaxClients || !IsValidEntity(w)) return;
-    int ref=EntIndexToEntRef(w);
-    if(holdRef[c]!=ref) {
-        char cls[48];
-        GetEntityClassname(w,cls,sizeof(cls));
-        holdRef[c]=ref;
-        holdRepeat[c]=StrEqual(cls,"weapon_pistol") || StrEqual(cls,"weapon_pistol_magnum")
-            || StrEqual(cls,"weapon_pumpshotgun") || StrEqual(cls,"weapon_shotgun_chrome")
-            || StrEqual(cls,"weapon_hunting_rifle") || StrEqual(cls,"weapon_sniper_scout")
-            || StrEqual(cls,"weapon_sniper_awp") || StrEqual(cls,"weapon_grenade_launcher");
-    }
-    if(!holdRepeat[c] || Reloading(w) || GetEntProp(w,Prop_Send,"m_iClip1")<=0) return;
-    float commandTime=(GetEntProp(c,Prop_Send,"m_nTickBase")+1)*GetTickInterval();
-    if(GetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack")>commandTime+0.0001) return;
-    SetEntProp(w,Prop_Send,"m_isHoldingFireButton",0);
-    SetEntProp(w,Prop_Send,"m_releasedFireButton",1);
-}
+// Preserve stock trigger presses and releases, including during Frenzy.
+// Frenzy scales timing after actual shots instead of synthesizing presses.
 
 void ClearClient(int c) {
     HideCountdown(c);
     countdownClock[c]=0.0;
-    holdRef[c]=INVALID_ENT_REFERENCE;
     EndMeleeAnimation(c);
     pressed[c]=false;
     pendingRef[c]=INVALID_ENT_REFERENCE;
@@ -399,24 +377,6 @@ public void OnPlayerRunCmdPre(int c,int buttons,int impulse,const float vel[3],c
         if(kind<0 && IsStandardMelee(w)) kind=MELEE_KIND;
         if(kind>=0) StartSkill(c,w,ref,kind,index,now);
     }
-}
-public Action OnPlayerRunCmd(int c,int &buttons,int &impulse,float vel[3],float angles[3],int &weapon,int &subtype,int &cmdnum,int &tickcount,int &seed,int mouse[2]) {
-    if(!enabled || !(buttons & IN_ATTACK) || IsFakeClient(c) || !IsPlayerAlive(c) || GetClientTeam(c)!=2) return Plugin_Continue;
-    int w=GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon");
-    AllowHeldTrigger(c,w);
-    if(equippedRecord[c]<0) return Plugin_Continue;
-    if(!Running(c,w) || GunType(w)!=12 || Reloading(w)) return Plugin_Continue;
-    // The semi-automatic rifle sees the real, released trigger between actual shots.
-    // The weapon compares its next attack with this command's simulated player
-    // time. The frame's global clock may trail a remote command by several ticks.
-    float commandTime=(GetEntProp(c,Prop_Send,"m_nTickBase")+1)*GetTickInterval();
-    if(GetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack")>commandTime+0.0001) {
-        buttons&=~IN_ATTACK;
-        return Plugin_Changed;
-    }
-    SetEntProp(w,Prop_Send,"m_isHoldingFireButton",0);
-    SetEntProp(w,Prop_Send,"m_releasedFireButton",1);
-    return Plugin_Continue;
 }
 public Action Fired(Event e,const char[] name,bool quiet) {
     if(!enabled) return Plugin_Continue;

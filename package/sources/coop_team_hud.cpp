@@ -31,7 +31,8 @@ static bool armVpkMounted;
 static UINT_PTR menuWatchId;
 static UINT_PTR slideWatchId;
 static bool slideAutoThird;
-static double slideCamExpires;
+enum MotionCameraSource { MotionSlide, MotionMantle, MotionSourceCount };
+static double motionCamExpiry[MotionSourceCount];
 static int reportedSlide = 25, reportedCarry = 262144;
 static bool localKeysReported;
 
@@ -205,9 +206,9 @@ static void StopSlideWatch() {
 
 static void RestoreSlideCamera(bool forceCvarOff) {
     StopSlideWatch();
+    for (double &expiry : motionCamExpiry) expiry = 0.0;
     if (!slideAutoThird) return;
     slideAutoThird = false;
-    slideCamExpires = 0;
     ConVar *tp = g_pCVar ? g_pCVar->FindVar("c_thirdpersonshoulder") : nullptr;
     if (!tp || !tp->GetBool()) return;
     if (engine && engine->IsInGame()) {
@@ -217,32 +218,56 @@ static void RestoreSlideCamera(bool forceCvarOff) {
     }
 }
 
-static void SlideCamCommand(const CCommand &a) {
-    if (!engine || !engine->IsInGame() || !g_pCVar || a.ArgC() < 2) return;
-    int active = atoi(a[1]) != 0 ? 1 : 0;
+static bool MotionCameraEngaged() {
+    for (double expiry : motionCamExpiry) if (expiry != 0.0) return true;
+    return false;
+}
+
+// Slide and mantle can briefly overlap. Only the first lease chooses the
+// perspective and only the last can restore it.
+static void MotionCameraTransition(MotionCameraSource source, bool active) {
+    if (!active) {
+        motionCamExpiry[source] = 0.0;
+        if (!MotionCameraEngaged()) RestoreSlideCamera(false);
+        return;
+    }
+    if (!engine || !engine->IsInGame() || !g_pCVar) return;
     ConVar *tp = g_pCVar->FindVar("c_thirdpersonshoulder");
     if (!tp) return;
-    if (active) {
-        if (!slideAutoThird) {
-            if (tp->GetBool()) return; // Already in third-person; do not change camera.
-            if (!ToggleThirdPersonShoulder()) return;
-            if (!tp->GetBool()) return;
-            slideAutoThird = true;
-        } else if (!tp->GetBool()) {
-            ToggleThirdPersonShoulder();
-        }
-        slideCamExpires = Plat_FloatTime() + 5.0;
-        if (!slideWatchId && timerWindow) slideWatchId = SetTimer(timerWindow, 4, 200, nullptr);
-    } else {
-        RestoreSlideCamera(false);
+    if (!MotionCameraEngaged() && !tp->GetBool()) {
+        if (!ToggleThirdPersonShoulder() || !tp->GetBool()) return;
+        slideAutoThird = true;
     }
+    motionCamExpiry[source] = Plat_FloatTime() + 5.0;
+    if (!slideWatchId && timerWindow) slideWatchId = SetTimer(timerWindow, 4, 100, nullptr);
+}
+
+static void SlideCamCommand(const CCommand &a) {
+    if (a.ArgC() != 2) return;
+    const char *flag = a[1];
+    if (!strcmp(flag,"0") || !strcmp(flag,"1"))
+        MotionCameraTransition(MotionSlide, *flag == '1');
+}
+
+static bool ReadInt(const char *&p, int lo, int hi, char sep, int &out);
+
+static void MantleCamCommand(const CCommand &a) {
+    if (!engine || !engine->IsInGame() || a.ArgC() != 3) return;
+    int target, active;
+    const char *field = a[1];
+    if (!ReadInt(field,1,64,0,target) || target != engine->GetLocalPlayer()) return;
+    field = a[2];
+    if (ReadInt(field,0,1,0,active)) MotionCameraTransition(MotionMantle, active != 0);
 }
 
 static void CheckSlideCameraWatchdog() {
-    if (!slideAutoThird) { StopSlideWatch(); return; }
-    if (!engine || !engine->IsInGame() || Plat_FloatTime() >= slideCamExpires) {
+    if (!engine || !engine->IsInGame()) {
         RestoreSlideCamera(true);
+        return;
     }
+    const double now = Plat_FloatTime();
+    for (double &expiry : motionCamExpiry) if (expiry != 0.0 && now >= expiry) expiry = 0.0;
+    if (!MotionCameraEngaged()) RestoreSlideCamera(true);
 }
 
 static void ReportLocalKeys() {
@@ -604,6 +629,7 @@ static void Status() { display.Stats();
     Msg("[coop_team] self=%d roster=%d paints=%d ownFace=%d ownArm=%d armFallback=%d keys=%d:%d/%d slideCam=%d/%d",
         local,used,rendered,ownFace,ownArm,int(armVpkMounted),int(localKeysReported),reportedSlide,reportedCarry,
         int(slideAutoThird),tp?int(tp->GetBool()):-1);
+    Msg(" motionCamera=%d/%d", int(motionCamExpiry[MotionSlide] != 0.0), int(motionCamExpiry[MotionMantle] != 0.0));
     for(int i=0;i<used;i++)if(roster[i].entity!=local)Msg(" %d/%d:%d+%d:%d:%d,%d,%d",roster[i].entity,roster[i].character,
         roster[i].health,roster[i].temp,roster[i].state,roster[i].throwable,roster[i].medical,roster[i].pills);
     Msg("\n");
@@ -611,6 +637,7 @@ static void Status() { display.Stats();
 static ConCommand receive("coop_team_state",Receive,"Receive a survivor roster from the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
 static ConCommand reportLocalKeys("coop_report_local_keys",ReportLocalKeys,"Report this client's local slide/carry key configs to the co-op host.",FCVAR_SERVER_CAN_EXECUTE);
 static ConCommand slideCamCmd("coop_slide_cam",SlideCamCommand,"Temporarily switch first-person camera to third-person during quick slide.",FCVAR_SERVER_CAN_EXECUTE);
+static ConCommand mantleCamCmd("coop_mantle_cam",MantleCamCommand,"Temporarily switch the targeted local player's camera while climbing.",FCVAR_SERVER_CAN_EXECUTE);
 static ConCommand status("coop_team_hud_status",Status,"Report this client's displayed roster.");
 class TeamHUD final: public IServerPluginCallbacks {
 public:

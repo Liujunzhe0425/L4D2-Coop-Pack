@@ -1,5 +1,5 @@
 {
-  "version": "v2026.12.10",
+  "version": "v2026.12.11",
   "strategy": "managed-github-foundation-v1",
   "retired": [
     "3560760655",

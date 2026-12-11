@@ -33,9 +33,9 @@
         "a3b94180d580b585a6098b8747824be054692bc8ee2d0e85e2abad2b4bebf897"
       ],
       "addons/coop_team_hud.dll": [
-        295936,
-        "056973624931226e496a2162c5810c57873215e6",
-        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
+        296448,
+        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
+        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -338,9 +338,9 @@
         "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d"
       ],
       "addons/local_3712601191.vpk": [
-        14763,
-        "39d8a1d283fab15f25798f7a8fc2bb12d94411cf",
-        "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
+        17526,
+        "4b018cef4151106d8ed270ab0b4a2e11a7fb1951",
+        "d04c3e14213b717daba1da254d3a8c353c332ef073a76c6364f3282b0c2fef09"
       ],
       "addons/local_3731722570.vpk": [
         38888,
@@ -383,9 +383,9 @@
         "ee3b58bd24fced8c6f349af9e843fb7f023ec17dc6e93da36cb0a2e2548526ac"
       ],
       "addons/local_3828748697.vpk": [
-        58181550,
-        "e69b3a7a566f50306fa56705ffebd8673f105b54",
-        "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
+        58182234,
+        "adbbc80e7dfb8ddfb238eabeb2008a4e5732c66c",
+        "986f357ad85048a64694f551c3ad05b3f25ebad71c54f87a47388ec11d2c3a6f"
       ],
       "addons/local_3841737618.vpk": [
         1042174,
@@ -393,9 +393,9 @@
         "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a"
       ],
       "addons/local_3842345920.vpk": [
-        8722,
-        "3a63ba25a097826352ab2c76665a5dd25fb10de8",
-        "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4"
+        6115,
+        "1ef4000e2350790985bf1adfd92c4a7df26eb07f",
+        "5648ca4b88dca358e035ed082dbc3bd5acca1e60b40b81d24f8d1d27a9536dc2"
       ],
       "addons/local_3842832775.vpk": [
         2059,
@@ -1347,6 +1347,11 @@
         "2f5dbc35a1153587bba5eb0b82cd7b24056962bd",
         "cc5df66634948545d6d6603005c53ac4f12aef4e00afcc38b04231e2cc28f3a4"
       ],
+      "addons/sourcemod/gamedata/coop_upgrade_ammo.txt": [
+        1994,
+        "0e1f93cbe89d8790a6346ce95d286c9399be9141",
+        "1075084131f4a32fe55bcfacc7380043793d72c0ed4d71b4de79f437301fe1ec"
+      ],
       "addons/sourcemod/gamedata/core.games/blocklist.plugins.txt": [
         9725,
         "9faa3ede1d6a71eaffafb78db4893d6660d8d601",
@@ -2128,14 +2133,14 @@
         "a86bf2249b6df195e6826041d802dccb2f3bd62182a124e035186fd9f3171202"
       ],
       "addons/sourcemod/plugins/coop_frenzy.smx": [
-        16403,
-        "a2638dbb3ddf3909ab8da36a7d2044c76fb7d17b",
-        "9fc86cf5522c2e804b2e4425ce13de1904b884713692e0f546b97013a6f3bba4"
+        15536,
+        "dd916edefad52960f1fc3b41a0d99c1992d52034",
+        "63aec70f01feb197855d95384912d13bed5615923222f9ae9b50912e5ff7ff6d"
       ],
       "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [
-        5910,
-        "7b531564eb5894433b459bae4baaad3a4589d81f",
-        "d16199921f92c7303f0e36e5c645abb49f85e867a5b945bdff65fb494d6946e4"
+        4631,
+        "3b43aa64ed4082e43b5cc70e3e5b4683c7e6a85d",
+        "6ae285ad11e6894b292411e32a11a5d8938c87b7800ece95cec7ca57f28e518f"
       ],
       "addons/sourcemod/plugins/coop_gl.smx": [
         3255,
@@ -2158,9 +2163,14 @@
         "e2978ff8ee22ee2ecc6413e448ba2c39d9153971b740a9e0a301fcdbc4456820"
       ],
       "addons/sourcemod/plugins/coop_team_status.smx": [
-        15689,
-        "48b9e5398df55369022402bc10f7b78c4a280207",
-        "91c029ffcc1517784744253ff870c7a90a8752fcf7e1485c376dff1438159b6c"
+        19624,
+        "df99424b6c22bc674594a790f9efd81fa44054c4",
+        "8168ead4075cd8714c3161b263ef03c7ad360c3e4463c5115f397f20e10909b5"
+      ],
+      "addons/sourcemod/plugins/coop_upgrade_ammo.smx": [
+        8031,
+        "d1238331b8a115a6e9b2cb76c61b975a507cd6b1",
+        "a6129bf4b16674ebbff2d1717cd399b47f6dcf5d4e30152e2a63b6a6f796fe58"
       ],
       "addons/sourcemod/plugins/disabled/admin-sql-prefetch.smx": [
         6790,
@@ -6455,9 +6465,9 @@
         "a3b94180d580b585a6098b8747824be054692bc8ee2d0e85e2abad2b4bebf897"
       ],
       "addons/coop_team_hud.dll": [
-        295936,
-        "056973624931226e496a2162c5810c57873215e6",
-        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
+        296448,
+        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
+        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -6750,9 +6760,9 @@
         "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d"
       ],
       "addons/local_3712601191.vpk": [
-        14763,
-        "39d8a1d283fab15f25798f7a8fc2bb12d94411cf",
-        "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
+        17526,
+        "4b018cef4151106d8ed270ab0b4a2e11a7fb1951",
+        "d04c3e14213b717daba1da254d3a8c353c332ef073a76c6364f3282b0c2fef09"
       ],
       "addons/local_3731722570.vpk": [
         38888,
@@ -6795,9 +6805,9 @@
         "ee3b58bd24fced8c6f349af9e843fb7f023ec17dc6e93da36cb0a2e2548526ac"
       ],
       "addons/local_3828748697.vpk": [
-        58181550,
-        "e69b3a7a566f50306fa56705ffebd8673f105b54",
-        "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
+        58182234,
+        "adbbc80e7dfb8ddfb238eabeb2008a4e5732c66c",
+        "986f357ad85048a64694f551c3ad05b3f25ebad71c54f87a47388ec11d2c3a6f"
       ],
       "addons/local_3841737618.vpk": [
         1042174,
@@ -6805,9 +6815,9 @@
         "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a"
       ],
       "addons/local_3842345920.vpk": [
-        8722,
-        "3a63ba25a097826352ab2c76665a5dd25fb10de8",
-        "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4"
+        6115,
+        "1ef4000e2350790985bf1adfd92c4a7df26eb07f",
+        "5648ca4b88dca358e035ed082dbc3bd5acca1e60b40b81d24f8d1d27a9536dc2"
       ],
       "addons/local_3842832775.vpk": [
         2059,
@@ -6982,9 +6992,9 @@
         "1633a852f318ce56991a46b62164e431477d07e1c03cef54c15cf4d00f86aa5d"
       ],
       "addons/coop_team_hud.dll": [
-        295936,
-        "056973624931226e496a2162c5810c57873215e6",
-        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
+        296448,
+        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
+        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -7222,9 +7232,9 @@
         "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d"
       ],
       "addons/local_3712601191.vpk": [
-        14763,
-        "39d8a1d283fab15f25798f7a8fc2bb12d94411cf",
-        "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
+        17526,
+        "4b018cef4151106d8ed270ab0b4a2e11a7fb1951",
+        "d04c3e14213b717daba1da254d3a8c353c332ef073a76c6364f3282b0c2fef09"
       ],
       "addons/local_3731722570.vpk": [
         38888,
@@ -7257,9 +7267,9 @@
         "72767c9f1858034b79028f7e21d13ad5a1ccf8bfe930cb27d9aa87a2a8abfab3"
       ],
       "addons/local_3828748697.vpk": [
-        58181550,
-        "e69b3a7a566f50306fa56705ffebd8673f105b54",
-        "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
+        58182234,
+        "adbbc80e7dfb8ddfb238eabeb2008a4e5732c66c",
+        "986f357ad85048a64694f551c3ad05b3f25ebad71c54f87a47388ec11d2c3a6f"
       ],
       "addons/local_3841737618.vpk": [
         1042174,
@@ -7267,9 +7277,9 @@
         "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a"
       ],
       "addons/local_3842345920.vpk": [
-        8722,
-        "3a63ba25a097826352ab2c76665a5dd25fb10de8",
-        "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4"
+        6115,
+        "1ef4000e2350790985bf1adfd92c4a7df26eb07f",
+        "5648ca4b88dca358e035ed082dbc3bd5acca1e60b40b81d24f8d1d27a9536dc2"
       ],
       "addons/local_3842832775.vpk": [
         2059,
@@ -8221,6 +8231,11 @@
         "2f5dbc35a1153587bba5eb0b82cd7b24056962bd",
         "cc5df66634948545d6d6603005c53ac4f12aef4e00afcc38b04231e2cc28f3a4"
       ],
+      "addons/sourcemod/gamedata/coop_upgrade_ammo.txt": [
+        1994,
+        "0e1f93cbe89d8790a6346ce95d286c9399be9141",
+        "1075084131f4a32fe55bcfacc7380043793d72c0ed4d71b4de79f437301fe1ec"
+      ],
       "addons/sourcemod/gamedata/core.games/blocklist.plugins.txt": [
         9725,
         "9faa3ede1d6a71eaffafb78db4893d6660d8d601",
@@ -9002,14 +9017,14 @@
         "a86bf2249b6df195e6826041d802dccb2f3bd62182a124e035186fd9f3171202"
       ],
       "addons/sourcemod/plugins/coop_frenzy.smx": [
-        16403,
-        "a2638dbb3ddf3909ab8da36a7d2044c76fb7d17b",
-        "9fc86cf5522c2e804b2e4425ce13de1904b884713692e0f546b97013a6f3bba4"
+        15536,
+        "dd916edefad52960f1fc3b41a0d99c1992d52034",
+        "63aec70f01feb197855d95384912d13bed5615923222f9ae9b50912e5ff7ff6d"
       ],
       "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [
-        5910,
-        "7b531564eb5894433b459bae4baaad3a4589d81f",
-        "d16199921f92c7303f0e36e5c645abb49f85e867a5b945bdff65fb494d6946e4"
+        4631,
+        "3b43aa64ed4082e43b5cc70e3e5b4683c7e6a85d",
+        "6ae285ad11e6894b292411e32a11a5d8938c87b7800ece95cec7ca57f28e518f"
       ],
       "addons/sourcemod/plugins/coop_gl.smx": [
         3255,
@@ -9027,9 +9042,14 @@
         "e2978ff8ee22ee2ecc6413e448ba2c39d9153971b740a9e0a301fcdbc4456820"
       ],
       "addons/sourcemod/plugins/coop_team_status.smx": [
-        15689,
-        "48b9e5398df55369022402bc10f7b78c4a280207",
-        "91c029ffcc1517784744253ff870c7a90a8752fcf7e1485c376dff1438159b6c"
+        19624,
+        "df99424b6c22bc674594a790f9efd81fa44054c4",
+        "8168ead4075cd8714c3161b263ef03c7ad360c3e4463c5115f397f20e10909b5"
+      ],
+      "addons/sourcemod/plugins/coop_upgrade_ammo.smx": [
+        8031,
+        "d1238331b8a115a6e9b2cb76c61b975a507cd6b1",
+        "a6129bf4b16674ebbff2d1717cd399b47f6dcf5d4e30152e2a63b6a6f796fe58"
       ],
       "addons/sourcemod/plugins/disabled/admin-sql-prefetch.smx": [
         6790,
@@ -13284,9 +13304,9 @@
         "1633a852f318ce56991a46b62164e431477d07e1c03cef54c15cf4d00f86aa5d"
       ],
       "addons/coop_team_hud.dll": [
-        295936,
-        "056973624931226e496a2162c5810c57873215e6",
-        "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
+        296448,
+        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
+        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -13514,9 +13534,9 @@
         "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d"
       ],
       "addons/local_3712601191.vpk": [
-        14763,
-        "39d8a1d283fab15f25798f7a8fc2bb12d94411cf",
-        "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d"
+        17526,
+        "4b018cef4151106d8ed270ab0b4a2e11a7fb1951",
+        "d04c3e14213b717daba1da254d3a8c353c332ef073a76c6364f3282b0c2fef09"
       ],
       "addons/local_3731722570.vpk": [
         38888,
@@ -13549,9 +13569,9 @@
         "72767c9f1858034b79028f7e21d13ad5a1ccf8bfe930cb27d9aa87a2a8abfab3"
       ],
       "addons/local_3828748697.vpk": [
-        58181550,
-        "e69b3a7a566f50306fa56705ffebd8673f105b54",
-        "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96"
+        58182234,
+        "adbbc80e7dfb8ddfb238eabeb2008a4e5732c66c",
+        "986f357ad85048a64694f551c3ad05b3f25ebad71c54f87a47388ec11d2c3a6f"
       ],
       "addons/local_3841737618.vpk": [
         1042174,
@@ -13559,9 +13579,9 @@
         "feff4f9594bbd2abde6be531111f309bd41f002f6583685578d2ae127a32cc6a"
       ],
       "addons/local_3842345920.vpk": [
-        8722,
-        "3a63ba25a097826352ab2c76665a5dd25fb10de8",
-        "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4"
+        6115,
+        "1ef4000e2350790985bf1adfd92c4a7df26eb07f",
+        "5648ca4b88dca358e035ed082dbc3bd5acca1e60b40b81d24f8d1d27a9536dc2"
       ],
       "addons/local_3842832775.vpk": [
         2059,

@@ -45,7 +45,8 @@ def main():
         overlay = private/"include"
         (overlay/"vgui").mkdir(parents=True)
         (overlay/"vgui/IPanel.h").write_bytes(panel)
-        vnext = ("coop_chainsaw", "coop_gl", "coop_multi_items", "coop_frenzy_lock_r", "coop_air_slide")
+        vnext = ("coop_chainsaw", "coop_gl", "coop_multi_items", "coop_frenzy_lock_r", "coop_air_slide",
+                 "coop_upgrade_ammo")
         for name in ("coop_autojoin", "coop_survivor_identity", "coop_team_status", "coop_frenzy",
                      *(module for module in vnext if (ROOT / (module + ".sp")).is_file())):
             raw = private/(name+".smx")

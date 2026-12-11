@@ -1,6 +1,6 @@
 # L4D2 自用合作战役整合包
 
-**v2026.12.10** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 71 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.10) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
+**v2026.12.11** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 71 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.11) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
 
 ## 安装
 
@@ -48,7 +48,7 @@
 - **个人狂热**适用于主武器、手枪和普通近战，榴弹发射器与电锯除外。按 `Q` 或鼠标侧键 5 发动。持续 8 秒，射速或挥击速度为 1.35 倍。适用枪械锁定发动时的弹匣余量。结束后每把武器独立冷却 30 秒。
 - 技能就绪、持续时间和冷却余时通过屏幕中下方居中的无框无图标动态文字气泡提示持有人（原版提示同款字体风格，略小字号，带淡入淡出动效），每条显示 2 秒；主副武器冷却就绪时无论是否持握均会提示。冷却中按技能键可查询余时。击杀提示与连跳气泡各自独立互不遮挡。
 - **滑铲**默认使用左 Alt（可按各自本地配置修改，房主改键不会影响队友）。在第一人称下发动滑铲会自动切至第三人称过肩视角，滑铲动作结束后自动切回第一人称；原本已在第三人称下发动则保持第三人称不变。5 秒内可滑三次，第三次之后冷却 8 秒。起滑约 0.3 秒内按空格可接飞踢。
-- 手枪、沙鹰、单喷、猎枪、军狙、Scout、AWP 和榴弹发射器支持按住左键持续开火。倒地时可按 3 切投掷物，获救后恢复原副武器。
+- 枪械左键恢复原版的点射与长按规则；狂热仍保留原有射速与弹量效果。客机手枪和主武器恢复在狂热之外按原版换弹，狂热期间不响应换弹。人机不主动部署燃烧／高爆弹药包，榴弹发射器和 M60 不能从已部署弹药包获得升级弹，其他适用武器不受影响。客机手枪和主武器恢复在狂热之外按原版换弹，狂热期间不响应换弹。人机不主动部署燃烧／高爆弹药包，榴弹发射器不能从已部署弹药包获得升级弹，其他适用武器不受影响。倒地时可按 3 切投掷物，获救后恢复原副武器。
 
 ## 常用键位
 
@@ -56,9 +56,9 @@
 
 | 键位 | 功能 |
 |---|---|
-| `W / A / S / D`、`Ctrl`、`Shift` | 移动、蹲下、静步；面对矮墙或护栏按 `W + 空格` 翻越。 |
+| `W / A / S / D`、`Ctrl`、`Shift` | 移动、蹲下、静步；地面面对矮墙按 `W + 空格`；空中面对合适边缘时松开再按一次空格。 |
 | `空格`、`左 Alt` | 跳跃／按住自动连跳；移动中短按 `左 Alt` 滑铲，起滑约 0.3 秒内按 `空格` 飞踢。 |
-| `鼠标左 / 右键` | 左键开火（支持长按连射）、挥击或使用；右键连续推击。拿急救包时左键边走边自疗、右键治疗队友。 |
+| `鼠标左 / 右键` | 左键按原版规则开火、挥击或使用；右键连续推击。拿急救包时左键边走边自疗、右键治疗队友。 |
 | `鼠标中键` | 点按切换普通枪第一人称机瞄；SG552、猎枪、军狙、Scout、AWP 沿用原生开镜；双手枪居中分列。 |
 | `Z` / `C` | 按住向左／向右探身，松开回正。 |
 | `V`、`侧键 4` | 进入过肩视角／切换第一与第三人称。房主第三人称持普通枪按住 `Shift + 中键` 可肩瞄。 |
@@ -68,7 +68,7 @@
 | R | 换弹，无双击动作；狂热期间不换弹也不会播放换弹动画。 |
 | X | 单按检视武器。 |
 | K | 战斗 HUD 显隐；切换过场或死亡时同步隐藏。 |
-| E、B | E 交互、扶人、回收哨戒枪；对准倒地队友按 B 搬起，松开 B 不放下，左键抛出、右键放下。 |
+| E、B | E 交互、扶人、回收哨戒枪；对准可搬运的倒地队友短按 B 搬起，松开 B 不放下，左键抛出、右键放下。 |
 | `G`、`T` | `G` 丢弃当前武器或物品；`T` 短按标点，长按开标点轮盘。 |
 | `J`、`H` | 开关手电、喷漆。 |
 | `[`、`]`、`\` | 指令轮盘、问答轮盘、按住语音说话。 |
@@ -93,7 +93,7 @@
 | [Smoker Tongue Cut Trainer & Timing Aid](https://steamcommunity.com/sharedfiles/filedetails/?id=3789560943) | Smoker 出舌时提示砍舌时机；控制台输 `scripted_user_func stcs_toggle` 可开关。 |
 | [\[VSCRIPT\] Trailer-Accurate Tank](https://steamcommunity.com/sharedfiles/filedetails/?id=3663949926) | Tank 挥拳时同时击飞挡路的感染者。 |
 | [移除受击跳跃冷却](https://steamcommunity.com/sharedfiles/filedetails/?id=3842832775) | 挨打后无需等待冷却即可立刻起跳。 |
-| [Simple Wall & Object Climbing](https://steamcommunity.com/sharedfiles/filedetails/?id=3712601191) | 面对矮墙、护栏或低障碍，按住 `W` 再按空格翻越。 |
+| [Simple Wall & Object Climbing](https://steamcommunity.com/sharedfiles/filedetails/?id=3712601191) | 地面仍是 `W + 空格`；空中面对接近当前人物高度的可攀边缘，再按一次空格。第一人称自动切第三人称，攀爬结束恢复；原本就是第三人称则不改变。 |
 | [Wabisuke Shared Library](https://steamcommunity.com/sharedfiles/filedetails/?id=3636175261)、[Dropkick + Quick Slide](https://steamcommunity.com/sharedfiles/filedetails/?id=3654144966) | 移动中短按左 Alt 滑铲，起滑约 0.3 秒内按空格飞踢；每人 5 秒内可滑 3 次（第 3 铲仍可飞踢），之后冷却 8 秒，冷却中按 Alt 仅向本人显示余时。 |
 | [取消幸存者碰撞(push)](https://steamcommunity.com/sharedfiles/filedetails/?id=3319861107) | 默认关闭队友互推，聊天输入 `/nudg` 可切换。 |
 | [\[VScript\] Animation Fixer](https://steamcommunity.com/sharedfiles/filedetails/?id=3841737618) | 修复联机角色皮肤可能出现的 T 姿与拉伸。 |
@@ -120,10 +120,10 @@
 | [物品高亮（原版材质）Glow Item(Default Textures)](https://steamcommunity.com/sharedfiles/filedetails/?id=3003460579) | 原版材质的医疗、弹药和投掷物在暗处发亮易识别。 |
 | [Riot Shield Unlocker](https://steamcommunity.com/sharedfiles/filedetails/?id=1827847412) | 解锁支持地图中的防暴盾近战。玩《黄昏时刻：后传》等自带专属近战的第三方图若遇近战缺失，全队在「附加内容」暂时取消勾选并重启游戏即可。 |
 | [更多生还者AI功能](https://steamcommunity.com/sharedfiles/filedetails/?id=1968764163) | 强化电脑队友救援、分药与投掷物能力，房主输入 `!botmenu` 可调。 |
-| [个人狂热与军狙强化](https://steamcommunity.com/sharedfiles/filedetails/?id=3842345920) | 长按左键连射 + 按 `Q` 或侧键 5 发动 8 秒个人狂热，枪械及普通近战统一冷却 30 秒（榴弹与电锯除外）。 |
+| [个人狂热与军狙强化](https://steamcommunity.com/sharedfiles/filedetails/?id=3842345920) | 按 `Q` 或侧键 5 发动 8 秒个人狂热，枪械及普通近战统一冷却 30 秒（榴弹与电锯除外）。 |
 | [检视武器 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3566800973) | 按 X 检视武器；不再和换弹共用按键。 |
 | [命中反馈 \[VScript\]](https://steamcommunity.com/sharedfiles/filedetails/?id=3612420662)、[高清动态击杀反馈(HD dynamic Hitmarker)](https://steamcommunity.com/sharedfiles/filedetails/?id=3625063668) | 腰射与开镜的命中、爆头、击杀图标与音效均只提示射手本人。 |
-| [Tf2 Sentry Gun](https://steamcommunity.com/sharedfiles/filedetails/?id=3828748697) | 部署高爆／燃烧弹药包分别架起普通／迷你哨戒枪；放置前右键旋转，近战可维护，长按 `E` 约 3 秒回收。 |
+| [Tf2 Sentry Gun](https://steamcommunity.com/sharedfiles/filedetails/?id=3828748697) | 部署高爆／燃烧弹药包分别架起普通／迷你哨戒枪；放置前右键旋转，近战可维护，全队可同时放一座普通和一座迷你；同类型重复部署不消耗包，并只提醒尝试者。对准自己的炮台长按 `E` 两秒回收。 |
 | [Lib Collections](https://steamcommunity.com/sharedfiles/filedetails/?id=3426183287)、[Scripted Mode Hooks Loader](https://steamcommunity.com/sharedfiles/filedetails/?id=3426183582)、[No Revive Interrupt](https://steamcommunity.com/sharedfiles/filedetails/?id=3506353460)、[Freely Healing](https://steamcommunity.com/sharedfiles/filedetails/?id=3466220150) | 持续按 `E` 扶人时倒地者受击保留进度；急救包左键自疗、右键疗友，自动切第三人称边走边包扎。 |
 | [Manacat Common Library](https://steamcommunity.com/sharedfiles/filedetails/?id=213445426)、[\[辅助\] 安全屋回血 / Checkpoint Heal](https://steamcommunity.com/sharedfiles/filedetails/?id=2294680496) | 过安全屋时为低实血生还者补血并清除倒地次数（例如 20 实血过章可恢复至 60）。 |
 

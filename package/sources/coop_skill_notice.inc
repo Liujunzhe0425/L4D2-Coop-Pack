@@ -1,7 +1,7 @@
 // coop_skill_notice <recipient> <event> <weapon kind/slot> <seconds>
 // Independent, box-free, icon-free dynamic caption for the active player's weapon skill.
 namespace {
-enum SkillEvent { HideActive, ActiveTime, RemainingCooldown, WeaponReady, ChainsawLow, ChainsawEmpty };
+enum SkillEvent { HideActive, ActiveTime, RemainingCooldown, WeaponReady, ChainsawLow, ChainsawEmpty, SentryOccupied };
 static constexpr int kNoticeLevels = 10;
 static constexpr ULONGLONG kNoticeLifetimeMs = 2000;
 static constexpr ULONGLONG kNoticeFadeInMs = 180;
@@ -201,11 +201,14 @@ static void ReceiveSkillNotice(const CCommand &args) {
     int recipient, type, detail, seconds;
     const char *field = args[1];
     if (!ReadInt(field, 1, 64, 0, recipient) || recipient != engine->GetLocalPlayer()) return;
-    field = args[2]; if (!ReadInt(field, HideActive, ChainsawEmpty, 0, type)) return;
+    field = args[2]; if (!ReadInt(field, HideActive, SentryOccupied, 0, type)) return;
     field = args[3]; if (!ReadInt(field, 0, 19, 0, detail)) return;
     field = args[4]; if (!ReadInt(field, 0, 45, 0, seconds)) return;
 
     const ULONGLONG now = GetTickCount64();
+    // A denied deployment gets its full native two-second notice.
+    // Active skill remaining-time broadcasts can resume after it expires.
+    if (noticeEvent == SentryOccupied && now < noticeDeadlineMs && type != SentryOccupied) return;
     switch (type) {
         case HideActive:
             if (noticeEvent == ActiveTime && !detail && !seconds) {
@@ -232,6 +235,10 @@ static void ReceiveSkillNotice(const CCommand &args) {
         case ChainsawEmpty:
             if (detail || seconds) return;
             wcscpy_s(noticeText, L"电锯油量已耗尽 | 正在自动补油");
+            break;
+        case SentryOccupied:
+            if (detail > 1 || seconds) return;
+            wcscpy_s(noticeText, detail ? L"队伍已部署迷你炮台" : L"队伍已部署普通炮台");
             break;
         case WeaponReady:
             if (detail > 1 || seconds) return;

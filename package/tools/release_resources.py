@@ -1,4 +1,4 @@
-"""Apply only this release's seven small overlays to the pinned GitHub foundation."""
+"""Apply only this release's small overlays to the pinned GitHub foundation."""
 import re
 import struct
 import zlib
@@ -106,7 +106,7 @@ def menu_info(data,title):
 
 
 PATCH_IDS = frozenset(("2314785668", "2848399287", "3229160997", "3480207636",
-                       "3548015440", "3566800973", "3731722570"))
+                       "3548015440", "3566800973", "3712601191", "3731722570", "3828748697", "3842345920"))
 
 
 def gameplay(ident, source, target, game):
@@ -141,6 +141,32 @@ def gameplay(ident, source, target, game):
         text="普通感染者默认同屏上限 150。战役或事件独立的 Director 选项优先；不改特感或尸潮刷新。"
         changes[key]=one(menu,rb'(?im)(\b"?addondescription"?\s+")[^"]*(")',
                          lambda m:m[1]+text.encode("utf8")+m[2])
+    elif ident == "3712601191":
+        import mantle_local
+        key = mantle_local.SOURCE
+        changes[key] = mantle_local.mantle_script(archive[key].read())
+        key = "addoninfo.txt"
+        changes[key] = one(archive[key].read(), rb'(?im)(^\s*AddonDescription\s+")(")', lambda m:
+                           m[1] + "地面 W 加空格保持原版判定，空中面对合适障碍再按空格可攀爬；自动第三人称在攀爬结束时恢复。".encode("utf-8") + m[2])
+    elif ident == "3828748697":
+        from hashlib import sha256
+        import sentry_patch
+        if sha256(source.read_bytes()).hexdigest() != sentry_patch.BASE_VPK_SHA256:
+            raise ValueError("Unexpected sealed Engineer Sentry base")
+        key = sentry_patch.MEMBER
+        changes[key] = sentry_patch.patch_engineer_sentry(archive[key].read())
+        key = "addoninfo.txt"
+        changes[key] = one(archive[key].read(), rb' Deployable Sentry Guns from Team Fortress 2\.',
+                           "全队同时可部署普通炮台、迷你炮台各一座。对准自己的炮台长按交互键 2 秒回收。".encode("utf-8"))
+    elif ident == "3842345920":
+        # Keep the individual Frenzy and rifle statistics; remove only the
+        # separate script that turns a held trigger into repeated shots.
+        key = "scripts/vscripts/director_base_addon.nut"
+        changes[key] = one(archive[key].read(), rb'(?m)^IncludeScript\("coop_military",getroottable\(\)\);[ \t]*(?:\r?\n|$)', b'')
+        changes["scripts/vscripts/coop_military.nut"] = None
+        key = "addoninfo.txt"
+        changes[key] = one(archive[key].read(), "长按左键可连续射击。".encode("utf8"),
+                           "左键遵循原版开火规则。".encode("utf8"))
     elif ident in KEY_MODS:
         for name, transform in KEY_MODS[ident].items():
             key = "scripts/vscripts/" + name

@@ -1,0 +1,55 @@
+"Games"
+{
+    "left4dead2"
+    {
+        // Native CBaseBackpackItem paths in current Windows x86 retail and
+        // dedicated server.dll. Verified against both upgrade-pack vtables
+        // and the upgrade_pack_begin / upgrade_pack_used dispatch path.
+        "Signatures"
+        {
+            "CoopUpgradeAmmo::BeginUse"
+            {
+                "library" "server"
+                "windows" "\x55\x8B\xEC\x51\x56\x57\x8B\xF1\xE8\x2A\x2A\x2A\x2A\x8B\xF8\x85\xFF\x75\x0A\x5F\x32\xC0\x5E\x8B\xE5\x5D\xC2\x08\x00\x8B\x4D\x08"
+            }
+            "CoopUpgradeAmmo::CompleteUse"
+            {
+                "library" "server"
+                "windows" "\x55\x8B\xEC\x51\x53\x57\x8B\xF9\xE8\x2A\x2A\x2A\x2A\x8B\xD8\x85\xDB\x0F\x84\x2A\x2A\x2A\x2A\x56\x8B\xCB\xE8\x2A\x2A\x2A\x2A\x8B\xF0\x89\x75\xFC\x85\xF6"
+            }
+            "CoopUpgradeAmmo::CancelUse"
+            {
+                "library" "server"
+                "windows" "\x56\x8B\xF1\x80\xBE\x2A\x2A\x2A\x2A\x00\x0F\x84\x2A\x2A\x2A\x2A\x80\x7E\x64\x00\x74\x06\x80\x4E\x68\x01\xEB\x18\x8B\x4E\x28\x85\xC9\x74\x11\x81\x09\x01\x01\x00\x00\xE8\x2A\x2A\x2A\x2A\x33\xC9\x66\x89\x48\x02\x57\x8B\xCE\xC6\x86"
+            }
+        }
+        "Functions"
+        {
+            "CoopUpgradeAmmo::BeginUse"
+            {
+                "signature" "CoopUpgradeAmmo::BeginUse"
+                "callconv" "thiscall"
+                "return" "bool"
+                "this" "entity"
+                "arguments"
+                {
+                    "mode"
+                    {
+                        "type" "int"
+                    }
+                    "flags"
+                    {
+                        "type" "int"
+                    }
+                }
+            }
+            "CoopUpgradeAmmo::CompleteUse"
+            {
+                "signature" "CoopUpgradeAmmo::CompleteUse"
+                "callconv" "thiscall"
+                "return" "void"
+                "this" "entity"
+            }
+        }
+    }
+}

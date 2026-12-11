@@ -5,7 +5,7 @@
 #include <left4dhooks>
 
 public Plugin myinfo = {
-    name = "Co-op team roster", author = "L4D2 Coop Pack", description = "Publishes surviving, downed and dead teammates, local survivor arm identity, per-player keybind isolation, and third-person slide camera.", version = "2.3"
+    name = "Co-op team roster", author = "L4D2 Coop Pack", description = "Publishes surviving, downed and dead teammates, local survivor arm identity, per-player keybind isolation, and third-person slide camera.", version = "2.5"
 };
 
 static const int DEFAULT_SLIDE_BIT = 25;
@@ -46,6 +46,8 @@ char lastSent[MAXPLAYERS + 1][320];
 float lastTime[MAXPLAYERS + 1];
 int g_SlideBit[MAXPLAYERS + 1];
 int g_CarryMask[MAXPLAYERS + 1];
+int g_CarryButtons[MAXPLAYERS + 1];
+bool g_JumpDown[MAXPLAYERS+1],g_AirJumpEdge[MAXPLAYERS+1],g_MantleCam[MAXPLAYERS+1];
 bool g_KeysKnown[MAXPLAYERS + 1];
 bool g_KeysSynced[MAXPLAYERS + 1];
 int g_KeyReqTries[MAXPLAYERS + 1];
@@ -69,6 +71,8 @@ public void OnPluginStart() {
     RegConsoleCmd("coop_my_keys", Cmd_MyKeys, "Receive this client's local slide/carry key settings.");
     RegConsoleCmd("coop_keys_status", Cmd_KeysStatus, "Inspect per-player local key isolation state.");
     RegServerCmd("coop_slide_evt", Cmd_SlideEvt, "Forward VScript slide camera transitions to the sliding player.");
+    RegServerCmd("coop_climb_evt", Cmd_MantleEvt, "Forward VScript mantle phases to their owning client.");
+    HookEvent("round_end", ClearMantleCameras, EventHookMode_PostNoCopy);
     for (int i = 1; i <= MAXPLAYERS; i++) ResetKeys(i, true);
     g_HooksPending = true;
     g_HookTicks = 0;
@@ -115,7 +119,7 @@ public void OnRoundRefresh(Event event, const char[] name, bool silent) {
     g_HooksPending = true;
     g_HookTicks = 0;
     for (int i = 1; i <= MaxClients; i++) {
-        if (IsClientInGame(i) && !IsFakeClient(i)) ClientCommand(i, "coop_slide_cam 0");
+        {StopMantleCam(i);if (IsClientInGame(i) && !IsFakeClient(i)) ClientCommand(i, "coop_slide_cam 0");}
     }
 }
 public void OnPlayerBotReplace(Event event, const char[] name, bool silent) {
@@ -124,6 +128,7 @@ public void OnPlayerBotReplace(Event event, const char[] name, bool silent) {
     if (client > 0 && IsClientInGame(client) && !IsFakeClient(client)) {
         ClientCommand(client, "coop_slide_cam 0");
     }
+    StopMantleCam(client);
     ClearSlideCamState(uid);
 }
 public void OnPlayerDeath(Event event, const char[] name, bool silent) {
@@ -132,6 +137,7 @@ public void OnPlayerDeath(Event event, const char[] name, bool silent) {
     if (client > 0 && IsClientInGame(client) && !IsFakeClient(client)) {
         ClientCommand(client, "coop_slide_cam 0");
     }
+    StopMantleCam(client);
     ClearSlideCamState(uid);
 }
 void ClearSlideCamState(int uid) {
@@ -156,6 +162,9 @@ public Action Cmd_SlideEvt(int args) {
     return Plugin_Handled;
 }
 void ResetKeys(int client, bool clearValues) {
+    g_CarryButtons[client] = 0;
+    g_JumpDown[client] = g_AirJumpEdge[client] = false;
+    StopMantleCam(client);
     if (clearValues) {
         g_SlideBit[client] = DEFAULT_SLIDE_BIT;
         g_CarryMask[client] = DEFAULT_CARRY_MASK;
@@ -225,15 +234,115 @@ void InstallKeyIsolationHooks() {
     );
     ExecVScriptSafe(
         "if(\"CarryIncap\" in getroottable()&&!(\"_coopKeyIso\" in ::CarryIncap)){" ...
-        "::CarryIncap._coopKeyIso<-true;::CarryIncap._coopGrab<-{};::CarryIncap._coopUid<-0;" ...
+        "::CarryIncap._coopKeyIso<-true;::CarryIncap._coopGrab<-{};::CarryIncap._coopUid<-0;::CarryIncap._coopFastUntil<-{};" ...
         "::CarryIncap._coopOrigCatch<-::CarryIncap._TryCatchThrownPass;" ...
         "::CarryIncap._TryCatchThrownPass=function(r){_coopUid=(r&&r.IsValid())?r.GetPlayerUserId():0;return _coopOrigCatch.call(this,r);};" ...
-        "::CarryIncap._PressedGrabKey=function(cm,pm){" ...
+        "::CarryIncap._coopMaskFor<-function(u){" ...
         "local h=GetListenServerHost(),hu=(h&&h.IsValid())?h.GetPlayerUserId():-1;" ...
-        "local b=(_coopUid in _coopGrab)?_coopGrab[_coopUid]:((_coopUid==hu)?CarryIncapConfig.Get().grab_button:262144);" ...
-        "if(b<=0)b=262144;return ((cm&b)!=0)&&((pm&b)==0);};}"
+        "local b=(u in _coopGrab)?_coopGrab[u]:((u==hu)?CarryIncapConfig.Get().grab_button:262144);" ...
+        "return b>0?b:262144;};" ...
+        "::CarryIncap._PressedGrabKey=function(cm,pm){" ...
+        "if(_coopUid in _coopFastUntil && Time()<_coopFastUntil[_coopUid])return false;" ...
+        "local b=_coopMaskFor(_coopUid);return ((cm&b)!=0)&&((pm&b)==0);};}"
+    );
+    ExecVScriptSafe(
+        "if(\"CarryIncap\" in getroottable()&&\"_coopFastUntil\" in ::CarryIncap&&!(\"_coopInput\" in ::CarryIncap)){" ...
+        "::CarryIncap._coopInput<-function(u,cm,pm){" ...
+        "local p=GetPlayerFromUserID(u);if(!_IsSurvivorPlayer(p)||IsPlayerABot(p))return;" ...
+        "local b=_coopMaskFor(u);if(!(cm&b)||(pm&b))return;" ...
+        "_coopFastUntil[u]<-Time()+0.12;" ...
+        "local idx=_Idx(p),now=Time();" ...
+        "if(_HasCarry(p)||(idx in CarryState.victimToCarrier))return;" ...
+        "if(_TryCatchThrownPass(p)||(idx in cooldown&&now<cooldown[idx]))return;" ...
+        "local cfg=CarryIncapConfig.Get(),target=_FindTargetInFront(p,cfg.grab_distance,cfg.grab_dot);" ...
+        "if(target){StartCarry(p,target);cooldown[idx]<-now+0.35;}};}"
     );
 }
+
+// Think can sample two B-up frames and miss a short intervening B tap.
+// Capture each native command after the server applies its view angles.
+public void OnPlayerRunCmdPost(int client,int buttons,int impulse,const float vel[3],const float angles[3],int weapon,int subtype,int cmdnum,int tickcount,int seed,const int mouse[2]){
+    if(!IsClientInGame(client)||IsFakeClient(client))return;
+    if(g_AirJumpEdge[client]){g_AirJumpEdge[client]=false;TryAirMantle(client);}
+    int prior=g_CarryButtons[client];
+    g_CarryButtons[client]=buttons;
+    int mask=g_CarryMask[client];
+    if(!(buttons&mask)||(prior&mask)||GetClientTeam(client)!=2||!IsPlayerAlive(client))return;
+    int uid=GetClientUserId(client);
+    if(uid<=0)return;
+    char code[192];
+    Format(code,sizeof(code),
+        "if(\"CarryIncap\" in getroottable()&&\"_coopInput\" in ::CarryIncap)::CarryIncap._coopInput(%d,%d,%d);",
+        uid,buttons,prior);
+    ExecVScriptSafe(code);
+}
+
+
+void SetMantleCam(int c,bool active){
+    if(c<1||c>MaxClients||g_MantleCam[c]==active)return;
+    g_MantleCam[c]=active;
+    if(IsClientInGame(c)&&!IsFakeClient(c))ClientCommand(c,"coop_mantle_cam %d %d",c,active?1:0);
+}
+void StopMantleCam(int c){SetMantleCam(c,false);}
+public void ClearMantleCameras(Event event,const char[] name,bool quiet){
+    for(int c=1;c<=MaxClients;c++)StopMantleCam(c);
+}
+public void OnPluginEnd(){
+    for(int c=1;c<=MaxClients;c++)StopMantleCam(c);
+}
+public Action Cmd_MantleEvt(int args){
+    if(args!=2)return Plugin_Handled;
+    char id[16],on[4];int uid;
+    GetCmdArg(1,id,sizeof(id));GetCmdArg(2,on,sizeof(on));
+    if(StringToIntEx(id,uid)!=strlen(id)||uid<=0||strlen(on)!=1||(on[0]!='0'&&on[0]!='1'))return Plugin_Handled;
+    int c=GetClientOfUserId(uid);
+    if(c>0&&IsClientInGame(c)&&!IsFakeClient(c)&&(on[0]=='0'||(GetClientTeam(c)==2&&IsPlayerAlive(c))))
+        SetMantleCam(c,on[0]=='1');
+    return Plugin_Handled;
+}
+bool AirMantleInputEligible(int c){
+    return GetClientTeam(c)==2&&IsPlayerAlive(c)&&GetEntityMoveType(c)==MOVETYPE_WALK&&
+        !GetEntProp(c,Prop_Send,"m_isIncapacitated")&&!GetEntProp(c,Prop_Send,"m_isHangingFromLedge")&&
+        (!HasEntProp(c,Prop_Send,"m_nWaterLevel")||GetEntProp(c,Prop_Send,"m_nWaterLevel")<2);
+}
+// The pre-command ground state prevents the ground jump's own input from
+// also entering the air path after the engine applies takeoff.
+public void OnPlayerRunCmdPre(int c,int buttons,int impulse,const float vel[3],const float angles[3],int weapon,int subtype,int cmdnum,int tickcount,int seed,const int mouse[2]){
+    if(!IsClientInGame(c)||IsFakeClient(c))return;
+    bool down=(buttons&IN_JUMP)!=0;
+    g_AirJumpEdge[c]=down&&!g_JumpDown[c]&&!(GetEntityFlags(c)&FL_ONGROUND)&&AirMantleInputEligible(c);
+    g_JumpDown[c]=down;
+}
+public bool MantleTraceFilter(int entity,int mask,any c){return entity!=c;}
+bool MantleHullClear(const float a[3],const float b[3],const float mins[3],const float maxs[3],int c){
+    Handle h=TR_TraceHullFilterEx(a,b,mins,maxs,MASK_PLAYERSOLID,MantleTraceFilter,c);
+    bool clear=!TR_DidHit(h)&&!TR_StartSolid(h)&&!TR_AllSolid(h);
+    delete h;
+    return clear;
+}
+void TryAirMantle(int c){
+    if(!AirMantleInputEligible(c)||(GetEntityFlags(c)&FL_ONGROUND))return;
+    int uid=GetClientUserId(c);
+    if(uid<=0)return;
+    char code[300],line[230],pieces[6][30];
+    Format(code,sizeof(code),
+        "<RETURN>((\"MANTLE_SYSTEM\" in DirectorScript)&&(\"AirCandidate\" in DirectorScript.MANTLE_SYSTEM))?DirectorScript.MANTLE_SYSTEM.AirCandidate(%d):\"\"</RETURN>;",uid);
+    if(!L4D2_GetVScriptOutput(code,line,sizeof(line))||ExplodeString(line," ",pieces,sizeof(pieces),sizeof(pieces[]))!=6)return;
+    float x,y,height,to[3],mid[3],from[3],mins[3],maxs[3];
+    if(StringToFloatEx(pieces[0],x)!=strlen(pieces[0])||StringToFloatEx(pieces[1],y)!=strlen(pieces[1])||
+        StringToFloatEx(pieces[2],height)!=strlen(pieces[2])||height<59.0||height>90.0)return;
+    for(int k=0;k<3;k++)if(StringToFloatEx(pieces[k+3],to[k])!=strlen(pieces[k+3]))return;
+    GetClientAbsOrigin(c,from);GetClientMins(c,mins);GetClientMaxs(c,maxs);
+    // Keep air mantle to one climbable current-body ledge, with a real
+    // trajectory clearance test and enough headroom for the standing hull.
+    if(to[2]-from[2]<60.0||to[2]-from[2]>93.0)return;
+    if(maxs[2]<72.0)maxs[2]=72.0;
+    mid[0]=from[0];mid[1]=from[1];mid[2]=to[2];from[2]+=1.0;
+    if(!MantleHullClear(from,mid,mins,maxs,c)||!MantleHullClear(mid,to,mins,maxs,c))return;
+    Format(code,sizeof(code),"DirectorScript.MANTLE_SYSTEM.CommitAir(%d,%.7f,%.7f,%.5f);",uid,x,y,height);
+    ExecVScriptSafe(code);
+}
+
 void PushClientKeysToVScript(int client) {
     if (!IsServerProcessing() || !IsValidEntity(0)) return;
     if (client <= 0 || client > MaxClients || !IsClientInGame(client) || IsFakeClient(client)) return;
@@ -248,12 +357,13 @@ void PushClientKeysToVScript(int client) {
 }
 void RemoveClientKeysFromVScript(int uid) {
     if (!IsServerProcessing() || !IsValidEntity(0) || uid <= 0) return;
-    char code[480];
+    char code[640];
     Format(code, sizeof(code),
         "if(\"Slide\" in getroottable()&&\"_coopKeys\" in ::Slide&&%d in ::Slide._coopKeys)delete ::Slide._coopKeys[%d];" ...
         "if(\"Slide\" in getroottable()&&\"_coopCam\" in ::Slide&&%d in ::Slide._coopCam)delete ::Slide._coopCam[%d];" ...
-        "if(\"CarryIncap\" in getroottable()&&\"_coopGrab\" in ::CarryIncap&&%d in ::CarryIncap._coopGrab)delete ::CarryIncap._coopGrab[%d];",
-        uid, uid, uid, uid, uid, uid);
+        "if(\"CarryIncap\" in getroottable()&&\"_coopGrab\" in ::CarryIncap&&%d in ::CarryIncap._coopGrab)delete ::CarryIncap._coopGrab[%d];" ...
+        "if(\"CarryIncap\" in getroottable()&&\"_coopFastUntil\" in ::CarryIncap&&%d in ::CarryIncap._coopFastUntil)delete ::CarryIncap._coopFastUntil[%d];",
+        uid, uid, uid, uid, uid, uid, uid, uid);
     L4D2_ExecVScriptCode(code);
 }
 void PushAllKnownKeysToVScript() {
@@ -335,6 +445,7 @@ void MarkArrival(int client) {
 public void TeamChanged(Event event,const char[] name,bool silent) {
     int client=GetClientOfUserId(event.GetInt("userid"));
     if(client && event.GetInt("team")==2)MarkArrival(client);
+    else if(client)StopMantleCam(client);
 }
 public int CompareArrival(int a,int b,const int[] list,Handle data) {
     return arrival[a]-arrival[b];

@@ -142,7 +142,7 @@
           "id": "3712601191",
           "name": "Simple Wall & Object Climbing",
           "workshop_sha1": "39d8a1d283fab15f25798f7a8fc2bb12d94411cf",
-          "installed_sha256": "0f9369f9bd322f4078ab72a1555cdeef280976d6539ebeb0946712545f8b2d8d",
+          "installed_sha256": "d04c3e14213b717daba1da254d3a8c353c332ef073a76c6364f3282b0c2fef09",
           "default_enabled": true,
           "addonlist_order": 14,
           "menu_title": "Climb Walls"
@@ -448,7 +448,7 @@
           "id": "3842345920",
           "name": "个人狂热与军狙强化",
           "workshop_sha1": "468941e1e276115c5b446ccec8ca9c78202764df",
-          "installed_sha256": "d200baaa362de797b6ffc8df6587f03db7a80aba48260d56f561a6264a36ddb4",
+          "installed_sha256": "5648ca4b88dca358e035ed082dbc3bd5acca1e60b40b81d24f8d1d27a9536dc2",
           "default_enabled": true,
           "addonlist_order": 39,
           "menu_title": "个人狂热与军狙强化"
@@ -484,7 +484,7 @@
           "id": "3828748697",
           "name": "Tf2 Sentry Gun",
           "workshop_sha1": "e69b3a7a566f50306fa56705ffebd8673f105b54",
-          "installed_sha256": "84c03253ab252579aff9b7076c8fde70d8a47c5b57b52e05db50c800b6db4a96",
+          "installed_sha256": "986f357ad85048a64694f551c3ad05b3f25ebad71c54f87a47388ec11d2c3a6f",
           "default_enabled": true,
           "addonlist_order": 47,
           "menu_title": "TF2 Sentry Gun"
