@@ -75,7 +75,7 @@ for(const extra of ['giveMedkit','giveTempHealItem','giveThrowable']){
 rep('\n\t}\n\t\n\tfunction getMaxAmmo(weapon, AmmoType)',`
         if (coopRow != null) {
             if (coopRow.coop_dead) {
-                local hp = Convars.GetFloat("survivor_respawn_health");
+                local hp = Convars.GetFloat("z_survivor_respawn_health");
                 if (hp != null && hp > 0) player.SetHealth(hp.tointeger());
                 player.SetHealthBuffer(0.0);
             } else {
