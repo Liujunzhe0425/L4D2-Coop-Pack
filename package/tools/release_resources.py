@@ -123,12 +123,13 @@ def gameplay(ident, source, target, game):
         model = "models/weapons/melee/v_chainsaw.mdl"
         changes[model] = retime_saw_viewmodel(official.read(model))
         key = "scripts/weapon_grenade_launcher.txt"
-        gl = one(archive[key].read(), rb'("clip_size"\s*")2"', rb'\g<1>40"')
-        gl = one(gl, rb'("primary_ammo"\s*")AMMO_TYPE_GRENADELAUNCHER"', rb'\g<1>AMMO_TYPE_M60"')
-        changes[key] = one(gl, rb'("item_flags"\s*"0")', rb'\1\r\n\t"ITEM_FLAG_NOAUTORELOAD" "1"')
+        # Use the retail launcher reload, ammo type, HUD class and animation values.
+        # Only the magazine capacity differs; the SourceMod pile hook owns refill.
+        changes[key] = one(official.read(key), rb'("clip_size"\s*")1"', rb'\g<1>4"')
     elif ident == "3480207636":
         key = "scripts/vscripts/director_base_addon.nut"
-        changes[key] = one(archive[key].read(), rb'playerweapon\.GiveDefaultAmmo\(\)\s*player\.GiveAmmo\(30\);', b'playerweapon.SetClip1(40);')
+        changes[key] = one(archive[key].read(),
+            rb'(?ms)^[ \t]*if\(playerweapon\.GetClassname\(\) == "weapon_grenade_launcher"\)\s*\{\s*playerweapon\.GiveDefaultAmmo\(\)\s*player\.GiveAmmo\(30\);\s*\}[ \t]*\r?\n', b'')
     elif ident == "3229160997":
         changes = b4b_resource.multi_resources(archive, official)
     elif ident == "2314785668":
