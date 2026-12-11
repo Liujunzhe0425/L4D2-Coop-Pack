@@ -6,7 +6,7 @@
 
 public Plugin myinfo = {name="Co-op chainsaw", author="Local", description="Carried saw fuel and starting threshold", version="1.0"};
 #define CHAINSAW_MAX_FUEL 250.0
-#define REGEN_PER_SEC (250.0 / 300.0)
+#define REGEN_PER_SEC (250.0 / 480.0)
 #define DRAIN_PER_SEC (250.0 / 30.0)
 #define START_THRESHOLD 12.5
 float g_Fuel[2049], g_LastNotice[MAXPLAYERS+1], previousTime;

@@ -449,6 +449,44 @@ namespace Multi { static void CardRow(int,VPANEL,int,int,int,int); }
 #ifdef VNEXT_FRENZY_LOCK_R
 #include "reload_input.inc"
 #endif
+static int slideCharges=-1;
+static void PaintSlideCharges(bool hidden){
+    if(!view || !panels || !engine) return;
+    auto root=view->GetPanel(PANEL_CLIENTDLL);
+    if(!root) return;
+    if(!engine->IsInGame()) slideCharges=-1;
+    const auto middle=FindNamed(root,"digits6",8);
+    if(!middle) return;
+    auto parent=panels->GetParent(middle);
+    const bool show=!hidden && slideCharges>=0 && panels->IsVisible(middle);
+    for(int i=0;i<3;i++){
+        char name[32];
+        sprintf_s(name,"CoopSlideOuter%d",i);
+        if(auto p=FindNamed(parent,name,1)) panels->SetVisible(p,show);
+        sprintf_s(name,"CoopSlideHollow%d",i);
+        if(auto p=FindNamed(parent,name,1)) panels->SetVisible(p,show);
+        sprintf_s(name,"CoopSlideInner%d",i);
+        if(auto p=FindNamed(parent,name,1)) panels->SetVisible(p,show && i<slideCharges);
+    }
+}
+static void ReceiveSlideCharges(const CCommand &args){
+    int recipient, count;
+    if(!engine || !engine->IsInGame() || args.ArgC()!=3) return;
+    const char *field=args[1];
+    if(!ReadInt(field,1,64,0,recipient) || recipient!=engine->GetLocalPlayer()) return;
+    field=args[2];
+    if(!ReadInt(field,0,3,0,count)) return;
+    slideCharges=count;
+    PaintSlideCharges(
+#ifdef COOP_HUD_TOGGLE
+        CampaignHud::hidden || CampaignHud::stockHidden
+#else
+        false
+#endif
+    );
+}
+static ConCommand slideCharge("coop_slide_charge",ReceiveSlideCharges,
+    "Display this survivor's slide charges.",FCVAR_SERVER_CAN_EXECUTE);
 static void PaintExtraHud(){
 #ifdef VNEXT_FRENZY_LOCK_R
     ReloadInput::Check();
@@ -465,6 +503,7 @@ static void PaintExtraHud(){
 #endif
 #ifdef COOP_HUD_TOGGLE
     CampaignHud::Paint();
+    hidden=hidden || CampaignHud::stockHidden;
 #endif
 }
 static NativeRoster display;

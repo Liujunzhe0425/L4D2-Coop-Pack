@@ -27,7 +27,7 @@ static void Walk(VPANEL p,bool pickup,int depth,bool suppress){
     if(!n)n="";
     bool managed=!strcmp(n,"CHudLocalPlayerDisplay")||!strcmp(n,"CHudTeamDisplay")||!strcmp(n,"HudWeaponSelection")
         ||!strncmp(n,"CoopOwnFace",11)||!strcmp(n,"CoopOwnDownSign")||!strncmp(n,"CoopOwnItem",11)
-        ||!strncmp(n,"CoopB4BCard",11)||!strncmp(n,"CoopB4BItemBg",13)||!strncmp(n,"CoopNative",10)||!strncmp(n,"CoopMultiRight",14)
+        ||!strncmp(n,"CoopB4BCard",11)||!strncmp(n,"CoopB4BItemBg",13)||!strncmp(n,"CoopNative",10)||!strncmp(n,"CoopMultiRight",14)||!strncmp(n,"CoopSlide",9)
         ||(pickup&&(!strcmp(n,"digits5")||!strcmp(n,"digits6")||!strcmp(n,"digits7")||!strcmp(n,"Arc-ai")||!strncmp(n,"time_",5)));
     if(managed){
         int x,y;panels->GetPos(p,x,y);

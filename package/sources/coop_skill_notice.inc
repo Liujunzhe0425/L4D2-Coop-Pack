@@ -1,7 +1,7 @@
 // coop_skill_notice <recipient> <event> <weapon kind/slot> <seconds>
 // Independent, box-free, icon-free dynamic caption for the active player's weapon skill.
 namespace {
-enum SkillEvent { HideActive, ActiveTime, RemainingCooldown, WeaponReady, ChainsawLow, ChainsawEmpty, SentryOccupied };
+enum SkillEvent { HideActive, ActiveTime, RemainingCooldown, WeaponReady, ChainsawLow, ChainsawEmpty, SentryOccupied, SlideEmpty };
 static constexpr int kNoticeLevels = 10;
 static constexpr ULONGLONG kNoticeLifetimeMs = 2000;
 static constexpr ULONGLONG kNoticeFadeInMs = 180;
@@ -127,7 +127,11 @@ static void RefreshSkillNotice() {
         return;
     }
     const bool hudAllowed = (!drawHud || drawHud->GetBool()) && (!hideHud || !(hideHud->GetInt() & 12));
+#ifdef COOP_HUD_TOGGLE
+    if (!hudAllowed || (noticeEvent==SlideEmpty && (CampaignHud::hidden || CampaignHud::stockHidden))) {
+#else
     if (!hudAllowed) {
+#endif
         for (int i = 0; i < kNoticeLevels; ++i) panels->SetVisible(noticeHandles[i], false);
         noticeShownLevel = -1;
         ScheduleSkillNoticeTimer(now);
@@ -161,7 +165,7 @@ static void RefreshSkillNotice() {
     panels->GetSize(viewport, width, height);
     const bool b4b = Parts::B4BActive(root);
     // Lower-center cleanly below the bhop bubble in B4B and stock 1-4; in stock 5-8 sit cleanly above bhop & row 2.
-    const int baseY480 = noticeEvent == SentryOccupied ? 130 : (b4b ? 424 : (used > 4 ? 278 : 376));
+    const int baseY480 = (noticeEvent == SentryOccupied || noticeEvent == SlideEmpty) ? 130 : (b4b ? 424 : (used > 4 ? 278 : 376));
     const int w = (std::min)(width, MulDiv(380, height, 480));
     const int h = MulDiv(22, height, 480);
     const int x = (width - w) / 2;
@@ -201,14 +205,14 @@ static void ReceiveSkillNotice(const CCommand &args) {
     int recipient, type, detail, seconds;
     const char *field = args[1];
     if (!ReadInt(field, 1, 64, 0, recipient) || recipient != engine->GetLocalPlayer()) return;
-    field = args[2]; if (!ReadInt(field, HideActive, SentryOccupied, 0, type)) return;
+    field = args[2]; if (!ReadInt(field, HideActive, SlideEmpty, 0, type)) return;
     field = args[3]; if (!ReadInt(field, 0, 19, 0, detail)) return;
     field = args[4]; if (!ReadInt(field, 0, 45, 0, seconds)) return;
 
     const ULONGLONG now = GetTickCount64();
     // A denied deployment gets its full native two-second notice.
     // Active skill remaining-time broadcasts can resume after it expires.
-    if (noticeEvent == SentryOccupied && now < noticeDeadlineMs && type != SentryOccupied) return;
+    if ((noticeEvent == SentryOccupied || noticeEvent == SlideEmpty) && now < noticeDeadlineMs && type < SentryOccupied) return;
     switch (type) {
         case HideActive:
             if (noticeEvent == ActiveTime && !detail && !seconds) {
@@ -240,6 +244,10 @@ static void ReceiveSkillNotice(const CCommand &args) {
             if (detail > 1 || seconds) return;
             wcscpy_s(noticeText, detail ? L"队伍已部署迷你炮台" : L"队伍已部署普通炮台");
             break;
+        case SlideEmpty:
+            if (detail || seconds) return;
+            wcscpy_s(noticeText, L"滑铲的充能点不足");
+            break;
         case WeaponReady:
             if (detail > 1 || seconds) return;
             swprintf_s(noticeText, L"%ls武器狂热已就绪", detail ? L"副" : L"主");
@@ -251,7 +259,7 @@ static void ReceiveSkillNotice(const CCommand &args) {
     noticeEvent = nextEvent;
     noticeFadingOut = false;
     if (!continueActive) noticeStartMs = now;
-    noticeDeadlineMs = now + kNoticeLifetimeMs;
+    noticeDeadlineMs = now + (nextEvent == SlideEmpty ? 1000 : kNoticeLifetimeMs);
     noticeFadeOutStartMs = noticeDeadlineMs - kNoticeFadeOutMs;
     RefreshSkillNotice();
 }
