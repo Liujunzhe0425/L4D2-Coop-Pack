@@ -44,7 +44,7 @@ int reloadRefs[2049];
 int triggerRef[MAXPLAYERS+1];
 int triggerBegin[MAXPLAYERS+1];
 bool triggerDown[MAXPLAYERS+1], triggerShot[MAXPLAYERS+1], triggerFreshWeapon[MAXPLAYERS+1];
-bool triggerRepeat[MAXPLAYERS+1], triggerShotgun[MAXPLAYERS+1], triggerRapid[MAXPLAYERS+1];
+bool triggerRepeat[MAXPLAYERS+1], triggerRapid[MAXPLAYERS+1];
 
 // A light click stays native. Do not re-arm a semi-auto until an actual shot
 // has occurred and the same physical press has lasted at least 160 ms.
@@ -81,7 +81,6 @@ void ClearClient(int c) {
     triggerShot[c]=false;
     triggerFreshWeapon[c]=false;
     triggerRepeat[c]=false;
-    triggerShotgun[c]=false;
     triggerRapid[c]=false;
 }
 
@@ -344,10 +343,9 @@ public Action OnPlayerRunCmd(int c,int &buttons) {
         triggerFreshWeapon[c]=false;
         triggerShot[c]=false;
         int kind=GunType(w);
-        triggerShotgun[c]=kind>=3 && kind<=6;
         // Keep a native burst as one burst; only gate entry into the next burst.
         triggerRapid[c]=(kind>=0 && kind<=2) || (kind>=7 && kind<=10) || kind==15;
-        triggerRepeat[c]=(kind>=11 && kind<=14) || kind==16 || kind==17;
+        triggerRepeat[c]=(kind==3 || kind==4) || (kind>=11 && kind<=14) || kind==16 || kind==17;
         if(kind<0) {
             char cls[48];GetEntityClassname(w,cls,sizeof(cls));
             triggerRepeat[c]=StrEqual(cls,"weapon_grenade_launcher");
@@ -365,10 +363,8 @@ public Action OnPlayerRunCmd(int c,int &buttons) {
         triggerFreshWeapon[c]=true;
         return Plugin_Continue;
     }
-    if(triggerShotgun[c] && (triggerShot[c] || !triggerFreshWeapon[c])) {
-        buttons&=~IN_ATTACK;
-        return Plugin_Changed;
-    }
+    // All four keep physical IN_ATTACK. Pumps re-arm the native firing latch
+    // only after a real shot and after their existing readiness gates expire.
     bool shortPress=(tick-triggerBegin[c])*GetTickInterval()<TRIGGER_HOLD;
     if(triggerRapid[c] && triggerFreshWeapon[c] && triggerShot[c] && shortPress) {
         buttons&=~IN_ATTACK;

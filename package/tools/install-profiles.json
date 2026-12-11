@@ -34,8 +34,8 @@
       ],
       "addons/coop_team_hud.dll": [
         296448,
-        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
-        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
+        "26c37089208ce9c754abb6bb177d0f4e348caf37",
+        "39e98d875cad36c4d73cf09ee347016cb1415e551f08562577b6464d8af38c45"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -1348,9 +1348,9 @@
         "cc5df66634948545d6d6603005c53ac4f12aef4e00afcc38b04231e2cc28f3a4"
       ],
       "addons/sourcemod/gamedata/coop_upgrade_ammo.txt": [
-        1994,
-        "0e1f93cbe89d8790a6346ce95d286c9399be9141",
-        "1075084131f4a32fe55bcfacc7380043793d72c0ed4d71b4de79f437301fe1ec"
+        2893,
+        "0c9231b1b37cd52c76fb30b3775b914bb4a43233",
+        "fddca49fb6339398f1453fce728ca4c0ed874ffbe2da97b795c1422ee0af5004"
       ],
       "addons/sourcemod/gamedata/core.games/blocklist.plugins.txt": [
         9725,
@@ -2133,9 +2133,9 @@
         "a86bf2249b6df195e6826041d802dccb2f3bd62182a124e035186fd9f3171202"
       ],
       "addons/sourcemod/plugins/coop_frenzy.smx": [
-        16309,
-        "b895e258820df3eab387e9aedd9574121393acc0",
-        "456f65c67e12341ccfe8c604d129149bb63b21197a5885a9c62b7a71caca84eb"
+        16210,
+        "4228bbdd658a88faae7f7b2ad7b71fb1fc73b6fc",
+        "b6049adc013e4592af7ab957c1ecbe634cf8a2821ed7fd4108ef0e026a11f271"
       ],
       "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [
         4631,
@@ -2168,9 +2168,9 @@
         "8168ead4075cd8714c3161b263ef03c7ad360c3e4463c5115f397f20e10909b5"
       ],
       "addons/sourcemod/plugins/coop_upgrade_ammo.smx": [
-        8031,
-        "d1238331b8a115a6e9b2cb76c61b975a507cd6b1",
-        "a6129bf4b16674ebbff2d1717cd399b47f6dcf5d4e30152e2a63b6a6f796fe58"
+        8352,
+        "9a27b45f614f7d60baf04bcb096e110abf84bc14",
+        "abfc10bd6ee883f125f394d72f153aefb72fe98c6c35cebf43150875a05fedc9"
       ],
       "addons/sourcemod/plugins/disabled/admin-sql-prefetch.smx": [
         6790,
@@ -6466,8 +6466,8 @@
       ],
       "addons/coop_team_hud.dll": [
         296448,
-        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
-        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
+        "26c37089208ce9c754abb6bb177d0f4e348caf37",
+        "39e98d875cad36c4d73cf09ee347016cb1415e551f08562577b6464d8af38c45"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -6993,8 +6993,8 @@
       ],
       "addons/coop_team_hud.dll": [
         296448,
-        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
-        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
+        "26c37089208ce9c754abb6bb177d0f4e348caf37",
+        "39e98d875cad36c4d73cf09ee347016cb1415e551f08562577b6464d8af38c45"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -8232,9 +8232,9 @@
         "cc5df66634948545d6d6603005c53ac4f12aef4e00afcc38b04231e2cc28f3a4"
       ],
       "addons/sourcemod/gamedata/coop_upgrade_ammo.txt": [
-        1994,
-        "0e1f93cbe89d8790a6346ce95d286c9399be9141",
-        "1075084131f4a32fe55bcfacc7380043793d72c0ed4d71b4de79f437301fe1ec"
+        2893,
+        "0c9231b1b37cd52c76fb30b3775b914bb4a43233",
+        "fddca49fb6339398f1453fce728ca4c0ed874ffbe2da97b795c1422ee0af5004"
       ],
       "addons/sourcemod/gamedata/core.games/blocklist.plugins.txt": [
         9725,
@@ -9017,9 +9017,9 @@
         "a86bf2249b6df195e6826041d802dccb2f3bd62182a124e035186fd9f3171202"
       ],
       "addons/sourcemod/plugins/coop_frenzy.smx": [
-        16309,
-        "b895e258820df3eab387e9aedd9574121393acc0",
-        "456f65c67e12341ccfe8c604d129149bb63b21197a5885a9c62b7a71caca84eb"
+        16210,
+        "4228bbdd658a88faae7f7b2ad7b71fb1fc73b6fc",
+        "b6049adc013e4592af7ab957c1ecbe634cf8a2821ed7fd4108ef0e026a11f271"
       ],
       "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [
         4631,
@@ -9047,9 +9047,9 @@
         "8168ead4075cd8714c3161b263ef03c7ad360c3e4463c5115f397f20e10909b5"
       ],
       "addons/sourcemod/plugins/coop_upgrade_ammo.smx": [
-        8031,
-        "d1238331b8a115a6e9b2cb76c61b975a507cd6b1",
-        "a6129bf4b16674ebbff2d1717cd399b47f6dcf5d4e30152e2a63b6a6f796fe58"
+        8352,
+        "9a27b45f614f7d60baf04bcb096e110abf84bc14",
+        "abfc10bd6ee883f125f394d72f153aefb72fe98c6c35cebf43150875a05fedc9"
       ],
       "addons/sourcemod/plugins/disabled/admin-sql-prefetch.smx": [
         6790,
@@ -13305,8 +13305,8 @@
       ],
       "addons/coop_team_hud.dll": [
         296448,
-        "33f7f1997845504f2ec17f853ee30079aa04bbdd",
-        "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103"
+        "26c37089208ce9c754abb6bb177d0f4e348caf37",
+        "39e98d875cad36c4d73cf09ee347016cb1415e551f08562577b6464d8af38c45"
       ],
       "addons/coop_team_hud.vdf": [
         47,

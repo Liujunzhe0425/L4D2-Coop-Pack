@@ -7,6 +7,13 @@
         // and the upgrade_pack_begin / upgrade_pack_used dispatch path.
         "Signatures"
         {
+            // CTerrorPlayer grant reached by pack Use, map triggers, upgrade_add
+            // and VScript GiveUpgrade. The return value precedes pack accounting.
+            "CoopUpgradeAmmo::GrantPrimaryUpgrade"
+            {
+                "library" "server"
+                "windows" "\x55\x8B\xEC\x81\xEC\x18\x01\x00\x00\xA1\x2A\x2A\x2A\x2A\x33\xC5\x89\x45\xFC\x53\x8B\x5D\x08\x56\x57\x53\x8B\xF9\xE8\x2A\x2A\x2A\x2A\x83\xC4\x04\x89\x85\xEC\xFE\xFF\xFF"
+            }
             "CoopUpgradeAmmo::BeginUse"
             {
                 "library" "server"
@@ -25,6 +32,20 @@
         }
         "Functions"
         {
+            "CoopUpgradeAmmo::GrantPrimaryUpgrade"
+            {
+                "signature" "CoopUpgradeAmmo::GrantPrimaryUpgrade"
+                "callconv" "thiscall"
+                "return" "bool"
+                "this" "entity"
+                "arguments"
+                {
+                    "upgrade"
+                    {
+                        "type" "int"
+                    }
+                }
+            }
             "CoopUpgradeAmmo::BeginUse"
             {
                 "signature" "CoopUpgradeAmmo::BeginUse"

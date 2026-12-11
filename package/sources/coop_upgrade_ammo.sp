@@ -11,7 +11,7 @@ public Plugin myinfo =
     name = "Co-op upgrade ammunition and sentry rules",
     author = "Local",
     description = "Restrict upgrade rounds and regulate each team's active sentries",
-    version = "1.1"
+    version = "1.2"
 };
 
 static const char g_DeployedPacks[][] =
@@ -35,6 +35,7 @@ static const char g_TurretThinker[] = "tf2_coop_sentry_limit_v1";
 static const int EFL_KILLME = (1 << 0);
 DynamicDetour g_Begin;
 DynamicDetour g_Complete;
+DynamicDetour g_GrantUpgrade;
 Handle g_Cancel;
 bool g_NativeGuard;
 int g_ReserveRef[sizeof(g_HeldPacks)];
@@ -66,6 +67,8 @@ public void OnPluginStart()
     GameData data = new GameData("coop_upgrade_ammo");
     if (data != null)
     {
+        if (data.GetMemSig("CoopUpgradeAmmo::GrantPrimaryUpgrade") != Address_Null)
+            g_GrantUpgrade = DynamicDetour.FromConf(data, "CoopUpgradeAmmo::GrantPrimaryUpgrade");
         if (data.GetMemSig("CoopUpgradeAmmo::BeginUse") != Address_Null
             && data.GetMemSig("CoopUpgradeAmmo::CompleteUse") != Address_Null
             && data.GetMemSig("CoopUpgradeAmmo::CancelUse") != Address_Null)
@@ -94,6 +97,8 @@ public void OnPluginStart()
     }
     if (!g_NativeGuard)
         LogError("Native bot-deployment/sentry guard unavailable on this game build; input-only fallback active.");
+    if (g_GrantUpgrade == null || !g_GrantUpgrade.Enable(Hook_Pre, OnGrantPrimaryUpgrade))
+        LogError("Native primary-upgrade guard unavailable on this game build; deployed pack Use hooks remain active.");
 }
 
 public void OnMapStart() { ResetReservations(); }
@@ -303,19 +308,35 @@ public Action OnPlayerRunCmd(int client, int &buttons)
     return Plugin_Changed;
 }
 
+bool BlocksSpecialAmmo(int client)
+{
+    if (!IsSurvivor(client))
+        return false;
+
+    // The engine grants firearm upgrades to slot 0, even if the active
+    // item is a pistol or medkit. Do not modify live ammo, clips or lasers.
+    char classname[40];
+    int primary = GetPlayerWeaponSlot(client, 0);
+    return primary > MaxClients && GetEntityClassname(primary, classname, sizeof(classname))
+        && (StrEqual(classname, "weapon_grenade_launcher")
+            || StrEqual(classname, "weapon_rifle_m60"));
+}
+
+public MRESReturn OnGrantPrimaryUpgrade(int client, DHookReturn result, DHookParam params)
+{
+    // Native engine enum: incendiary = 0, explosive = 1, laser sight = 2.
+    // Native pickups, map triggers and VScript GiveUpgrade converge here.
+    // A false return also leaves the pack unused for this survivor.
+    int kind = params.Get(1);
+    if ((kind != 0 && kind != 1) || !BlocksSpecialAmmo(client))
+        return MRES_Ignored;
+    result.Value = false;
+    return MRES_Supercede;
+}
+
 public Action OnDeployedPackUse(int pack, int activator, int caller, UseType type, float value)
 {
-    if (!IsSurvivor(activator))
-        return Plugin_Continue;
-
-    // The engine upgrades slot 0 even with a pistol or medkit in hand. Veto
-    // before writing rounds or marking this survivor as a previous user.
-    char classname[40];
-    int primary = GetPlayerWeaponSlot(activator, 0);
-    if (primary > MaxClients && GetEntityClassname(primary, classname, sizeof(classname))
-        && (StrEqual(classname, "weapon_grenade_launcher")
-            || StrEqual(classname, "weapon_rifle_m60")))
-        return Plugin_Handled;
-
-    return Plugin_Continue;
+    // Preserve the entity-level veto as a second line and as a fallback on
+    // a new engine build. This never changes who else can use the pack.
+    return BlocksSpecialAmmo(activator) ? Plugin_Handled : Plugin_Continue;
 }

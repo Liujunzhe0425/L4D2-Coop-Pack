@@ -161,7 +161,7 @@ static void RefreshSkillNotice() {
     panels->GetSize(viewport, width, height);
     const bool b4b = Parts::B4BActive(root);
     // Lower-center cleanly below the bhop bubble in B4B and stock 1-4; in stock 5-8 sit cleanly above bhop & row 2.
-    const int baseY480 = b4b ? 424 : (used > 4 ? 278 : 376);
+    const int baseY480 = noticeEvent == SentryOccupied ? 130 : (b4b ? 424 : (used > 4 ? 278 : 376));
     const int w = (std::min)(width, MulDiv(380, height, 480));
     const int h = MulDiv(22, height, 480);
     const int x = (width - w) / 2;
