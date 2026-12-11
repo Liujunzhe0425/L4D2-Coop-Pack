@@ -23,29 +23,6 @@ class WorkshopResources:
             return member.read()
 
 
-def slide_charge_controls(pickup):
-    at = pickup.rfind(b"}")
-    if at < 0:
-        raise ValueError("B4B speed readout has no resource root")
-    charge_controls = []
-    for i, x in enumerate((72, 63, 54)):
-        for field, dx, y, size, color in (
-            ("Outer", 0, 129, 7, "190 205 220 225"),
-            ("Inner", -1, 130, 5, "55 165 255 255"),
-        ):
-            name = f"CoopSlide{field}{i}"
-            layer = 17045 if field == "Outer" else 17047
-            charge_controls.append(f'"{name}" {{ "ControlName" "Panel" "fieldName" "{name}" '
-                                   f'"xpos" "r{x + dx}" "ypos" "{y}" "wide" "{size}" "tall" "{size}" '
-                                   f'"visible" "0" "enabled" "0" "zpos" "{layer}" '
-                                   f'"bgcolor_override" "{color}" "paintbackground" "1" }}\n')
-        name = f"CoopSlideHollow{i}"
-        charge_controls.append(f'"{name}" {{ "ControlName" "Panel" "fieldName" "{name}" '
-                               f'"xpos" "r{x - 1}" "ypos" "130" "wide" "5" "tall" "5" '
-                               f'"visible" "0" "enabled" "0" "zpos" "17046" '
-                               f'"bgcolor_override" "22 31 43 235" "paintbackground" "1" }}\n')
-    return pickup[:at] + ("\n" + "".join(charge_controls)).encode("ascii") + pickup[at:]
-
 def compatibility(source):
     patches = json.loads(Path(__file__).with_name("b4b_compat.json").read_text("utf8"))
     result = {}
@@ -54,8 +31,6 @@ def compatibility(source):
         for start, end, insert in reversed(hunks):
             lines[start:end] = [line.encode("ascii") + b"\r\n" for line in insert]
         result[name] = b"".join(lines)
-
-    result["resource/ui/hud/itempickup.res"] = slide_charge_controls(result["resource/ui/hud/itempickup.res"])
 
     for name in ("digits_1", "time_colon", "time_number"):
         result[READOUT + name + ".vtf"] = source.read("materials/vgui/" + name + ".vtf")

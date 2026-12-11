@@ -106,7 +106,7 @@ def menu_info(data,title):
 
 
 PATCH_IDS = frozenset(("2314785668", "2848399287", "3229160997", "3480207636",
-                       "3548015440", "3566800973", "3712601191", "3731722570", "3828748697", "3842345920", "3845148587"))
+                       "3548015440", "3566800973", "3712601191", "3731722570", "3828748697", "3842345920"))
 
 
 def gameplay(ident, source, target, game):
@@ -123,13 +123,12 @@ def gameplay(ident, source, target, game):
         model = "models/weapons/melee/v_chainsaw.mdl"
         changes[model] = retime_saw_viewmodel(official.read(model))
         key = "scripts/weapon_grenade_launcher.txt"
-        # Use the retail launcher reload, ammo type, HUD class and animation values.
-        # Only the magazine capacity differs; the SourceMod pile hook owns refill.
-        changes[key] = one(official.read(key), rb'("clip_size"\s*")1"', rb'\g<1>4"')
+        gl = one(archive[key].read(), rb'("clip_size"\s*")2"', rb'\g<1>40"')
+        gl = one(gl, rb'("primary_ammo"\s*")AMMO_TYPE_GRENADELAUNCHER"', rb'\g<1>AMMO_TYPE_M60"')
+        changes[key] = one(gl, rb'("item_flags"\s*"0")', rb'\1\r\n\t"ITEM_FLAG_NOAUTORELOAD" "1"')
     elif ident == "3480207636":
         key = "scripts/vscripts/director_base_addon.nut"
-        changes[key] = one(archive[key].read(),
-            rb'(?ms)^[ \t]*if\(playerweapon\.GetClassname\(\) == "weapon_grenade_launcher"\)\s*\{\s*playerweapon\.GiveDefaultAmmo\(\)\s*player\.GiveAmmo\(30\);\s*\}[ \t]*\r?\n', b'')
+        changes[key] = one(archive[key].read(), rb'playerweapon\.GiveDefaultAmmo\(\)\s*player\.GiveAmmo\(30\);', b'playerweapon.SetClip1(40);')
     elif ident == "3229160997":
         changes = b4b_resource.multi_resources(archive, official)
     elif ident == "2314785668":
@@ -159,15 +158,6 @@ def gameplay(ident, source, target, game):
         key = "addoninfo.txt"
         changes[key] = one(archive[key].read(), rb' Deployable Sentry Guns from Team Fortress 2\.',
                            "全队同时可部署普通炮台、迷你炮台各一座。对准自己的炮台长按交互键 2 秒回收。".encode("utf-8"))
-    elif ident == "3845148587":
-        # Leave genuine GL magazine ammo and native reload alone. Exclude it
-        # from each stock fake-clip / empty-weapon tracking entry point only.
-        key = "scripts/vscripts/manualgunswitch.nut"
-        src = archive[key].read()
-        anchor = b'!NetProps.HasProp(aw, "m_upgradeBitVec")'
-        if src.count(anchor) != 5:
-            raise ValueError("Unexpected Manual Gun Switch launcher overlap")
-        changes[key] = src.replace(anchor, b'aw.GetClassname() == "weapon_grenade_launcher" || ' + anchor)
     elif ident == "3842345920":
         # Keep the individual Frenzy and rifle statistics; remove only the
         # separate script that turns a held trigger into repeated shots.

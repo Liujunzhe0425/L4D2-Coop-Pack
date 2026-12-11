@@ -216,12 +216,19 @@ def localized_mods(pack: Path, cache: Path, items: dict, meta: dict, game: Path,
                 if overlays:
                     if checksum_file(built) != entry["previous_installed_sha256"]:
                         raise ValueError(f"{name} 与 GitHub 上版封存基底不符。")
+                    delta = entry.get("release_delta")
+                    previous_final = delta["prior_sha256"] if delta else item["installed_sha256"]
                     needs_patch = wid in release_resources.PATCH_IDS
-                    if needs_patch != (entry["previous_installed_sha256"] != item["installed_sha256"]):
+                    if needs_patch != (entry["previous_installed_sha256"] != previous_final):
                         raise ValueError(f"{name} 发行覆盖白名单不一致。")
                     if needs_patch:
                         updated = work / "patched.vpk"
                         release_resources.gameplay(wid,built,updated,game)
+                        built = updated
+                    if delta:
+                        import vpk_delta
+                        updated = work / "current.vpk"
+                        vpk_delta.install(pack, wid, delta, built, updated, item["installed_sha256"])
                         built = updated
                 if checksum_file(built) != item["installed_sha256"]:
                     raise ValueError(f"{name} 成品校验失败，请在 Steam 验证游戏文件完整性后重试。")

@@ -97,7 +97,7 @@
           "id": "3704275281",
           "name": "Restore Checkpoint System v2",
           "workshop_sha1": "652371473e9109eb2206c4377f487cc3fe519f11",
-          "installed_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
+          "installed_sha256": "de0f72a818755aa0d30713cad74c04f746fa733b96ee50ac7b6ea5f859e149b0",
           "default_enabled": true,
           "addonlist_order": 10,
           "menu_title": "Restore Checkpoint System v2026-09-24"
@@ -277,7 +277,7 @@
           "id": "3480207636",
           "name": "Refill M60 and Grenade Launcher From Ammo Piles",
           "workshop_sha1": "e885410825a7b68a8449c304dd40b15ec2fc3a66",
-          "installed_sha256": "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299",
+          "installed_sha256": "a30e078976e41dc88807c3439031271e0b440f27a99874cbdd54bd9373b3c073",
           "default_enabled": true,
           "addonlist_order": 35,
           "menu_title": "Refill M60 And Grenade Launcher Ammo"
@@ -620,7 +620,7 @@
           "id": "3229160997",
           "name": "B4B Modified HUD & UI（自用改版）",
           "workshop_sha1": "42070f2ab2fa964f4d4913c2360a77ac7e654c9f",
-          "installed_sha256": "441412823ee93de66dcea9859be4b7632faec0fee075227c5bbb9977f6375675",
+          "installed_sha256": "6ab8f8b3791f322f8202e383974402dc901db411e7d4844c301fa0442d1f1120",
           "default_enabled": true,
           "addonlist_order": 1,
           "menu_title": "B4BHUD"
@@ -682,7 +682,7 @@
           "id": "2848399287",
           "name": "主弹匣1.5倍子弹（Weapon magazine 1.5x）",
           "workshop_sha1": "1347f82f801b54df9dab22eb22c93103bdf4f069",
-          "installed_sha256": "b24d5c004a0fdac7e91abd3173962173b3385264f3b6837677ff30aa4a215410",
+          "installed_sha256": "e174c37fda51e4331175c5726a5fd5c5c9b5ab7d1426b4936818288a03da4e3b",
           "default_enabled": true,
           "addonlist_order": 56,
           "menu_title": "主弹匣 1.5 倍子弹"

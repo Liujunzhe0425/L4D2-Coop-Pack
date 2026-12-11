@@ -1,5 +1,5 @@
 {
-  "version": "v2026.12.11.2",
+  "version": "v2026.12.12",
   "source": "github-pinned-foundation-v1",
   "count": 70,
   "foundation": {
@@ -145,7 +145,14 @@
         "member": "mods/local_2848399287.vpk",
         "sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72",
         "size": 80998,
-        "previous_installed_sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72"
+        "previous_installed_sha256": "b8f6dc96e1414d6d7e3717c3b6457bc7d4a97a28858864431d93867a6b98af72",
+        "release_delta": {
+          "member": "tools/vpk-deltas/2848399287.vpd",
+          "sha256": "b42a1fbde6d7cb40ca5411c5a03f48aa5daff644ccb0e0e8bbf83a26222e2a7b",
+          "size": 1036,
+          "prior_sha256": "b24d5c004a0fdac7e91abd3173962173b3385264f3b6837677ff30aa4a215410",
+          "final_sha256": "e174c37fda51e4331175c5726a5fd5c5c9b5ab7d1426b4936818288a03da4e3b"
+        }
       },
       "local_2863006488.vpk": {
         "id": "2863006488",
@@ -202,7 +209,14 @@
         "sha256": "be34697f60610ab49691e08fd2910221ddad4842573484352056cf117f829f9f",
         "size": 31115952,
         "build": "b4b",
-        "previous_installed_sha256": "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2"
+        "previous_installed_sha256": "451f8832ea7620be6dcde6428f4f379dee4705717bd32dabb11ccbe5334194e2",
+        "release_delta": {
+          "member": "tools/vpk-deltas/3229160997.vpd",
+          "sha256": "104e48de059b3ede376ea9245c3649c8f24389dd917011807e9bd35fd4d083b3",
+          "size": 7553,
+          "prior_sha256": "441412823ee93de66dcea9859be4b7632faec0fee075227c5bbb9977f6375675",
+          "final_sha256": "6ab8f8b3791f322f8202e383974402dc901db411e7d4844c301fa0442d1f1120"
+        }
       },
       "local_3233665119.vpk": {
         "id": "3233665119",
@@ -338,7 +352,14 @@
         "member": "mods/local_3480207636.vpk",
         "sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288",
         "size": 3764,
-        "previous_installed_sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288"
+        "previous_installed_sha256": "b6b5454de032a7440398b2cb1220972faf00adca5ca66811de4ee01f4fca3288",
+        "release_delta": {
+          "member": "tools/vpk-deltas/3480207636.vpd",
+          "sha256": "f635ed32be3ffd9c2cb8b8068f02c0eca4b7c6aca8ca3801e3558f3c2b09ad28",
+          "size": 185,
+          "prior_sha256": "2b1862c923b026947cb94ecbe53baa31c50b33fc5fe1b46cdb56c06cd771f299",
+          "final_sha256": "a30e078976e41dc88807c3439031271e0b440f27a99874cbdd54bd9373b3c073"
+        }
       },
       "local_3506353460.vpk": {
         "id": "3506353460",
@@ -459,7 +480,14 @@
         "member": "mods/local_3704275281.vpk",
         "sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
         "size": 162629,
-        "previous_installed_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d"
+        "previous_installed_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
+        "release_delta": {
+          "member": "tools/vpk-deltas/3704275281.vpd",
+          "sha256": "7bdeaba5ba1fd43b1cd2ead38d09bd57f9af5fcc1d4f3f7dea0806544d17f073",
+          "size": 11128,
+          "prior_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
+          "final_sha256": "de0f72a818755aa0d30713cad74c04f746fa733b96ee50ac7b6ea5f859e149b0"
+        }
       },
       "local_3712601191.vpk": {
         "id": "3712601191",
@@ -572,7 +600,14 @@
         "member": "mods/local_3845148587.vpk",
         "sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
         "size": 74719,
-        "previous_installed_sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a"
+        "previous_installed_sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
+        "release_delta": {
+          "member": "tools/vpk-deltas/3845148587.vpd",
+          "sha256": "67cd1ae32a6e7b8ecd6a4bd4bdf789e3ab1359b1b433e9de8ac3a2ad548b4257",
+          "size": 941,
+          "prior_sha256": "46a915798fa16659006e2fccd6bd773a0b2f4c1162c66946221e3f9cf8a6684a",
+          "final_sha256": "617987a1c34b924230961cc839cf6d6f881679745e1a0bca39f8eaba2c75db40"
+        }
       },
       "local_769926798.vpk": {
         "id": "769926798",
@@ -591,7 +626,7 @@
   },
   "settings_overlay": {
     "asset": "L4D2-Mods-Bundle.zip",
-    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.10/L4D2-Mods-Bundle.zip",
+    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.12/L4D2-Mods-Bundle.zip",
     "sha256": "adf529d70d000bdbf1c2c719ce406087b11abe64b36fade5df4db83bdb7a434b",
     "size": 3237,
     "settings": {

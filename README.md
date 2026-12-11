@@ -1,6 +1,6 @@
 # L4D2 自用合作战役整合包
 
-**v2026.12.11.2** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 70 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.11.2) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
+**v2026.12.12** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 70 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.12) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
 
 ## 安装
 
@@ -15,7 +15,7 @@
 
 选 1 或 2 会从 GitHub 取校验过的新版配置、固定版本的模组底包与自有设置；先在准备目录重建，再更新游戏。保留个人皮肤、模组、配置、启用开关、Steam 云、订阅与启动项；同名但来源不明的插件或模组会触发保护。同版本 SourceMod 框架已在运行中更新的官方 gamedata 保持原样，不会被发行副本降级覆盖。请保留输出的回滚备份路径。
 
-从 GitHub 获取[配置包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Coop-Pack.zip)、[自有设置与来源](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Mods-Bundle.zip)与[部署提示词](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Prompt.md)。70 项模组从 GitHub 已封存的 v2026.12.09.1 固定底包取得，按固定摘要在本机重建；不请求工坊原作者页面、Steam Workshop 或其 CDN。最终成品见 [版本锁](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Version-Lock.json)。不打包、下载或订阅个人武器／角色皮肤及皮肤合集。
+从 GitHub 获取[配置包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Coop-Pack.zip)、[自有设置封存包](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Mods-Bundle.zip)与[部署提示词](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Prompt.md)。70 项模组从 GitHub 已封存的 v2026.12.09.1 固定底包取得，按固定摘要在本机重建；不请求工坊原作者页面、Steam Workshop 或其 CDN。最终成品见 [版本锁](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/latest/download/L4D2-Version-Lock.json)。不打包、下载或订阅个人武器／角色皮肤及皮肤合集。
 
 ## 个人换键
 
@@ -29,13 +29,21 @@
 
 ## 本版变化
 
-- 九种物资同种各一件。投掷真正离手、药品实际使用才扣；取消前摇不扣，快速切换不重复扣。死亡掉落集中在身旁，安全屋换章保留库存。
-- 右侧九格按原格尺寸，不再叠旧三格；左下也去重。统一战斗 HUD 的过场、死亡、复活和 K 显隐。
-- 电锯保留长按攻击，只缩短启动前摇；榴弹堆按 E 真实补到 40 发可发射。
-- 普通感染者默认同屏上限从 150 调至 120；地图或事件的独立限制优先，不改特感上限、尸潮规模或生成规则。
-- R 无双击检视延迟；技能期间完全不响应，按住跨技能结束后得松开重按。X 检视，B 搬运。
-- 安装只更新整合包可核验的文件。旧电锯和旧背包退役，不再加载；Steam 集合可以保留历史来源。没有用私人模组、皮肤或皮肤兼容补丁作为发行输入。
-- 本机验收为真人房主；未声称已验证双端真人客机。
+### 操作与武器
+- 倒地时，滚轮可在副武器、土制炸弹、燃烧瓶和胆汁之间双向循环，自动跳过没带的物品。数字 3 仍可用；投掷仍以实际离手为扣除时机。
+- 榴弹发射器恢复原生换弹，弹匣 4 发。离弹药堆够近按 E，不论手上拿什么，主武器榴弹的弹匣加备弹补到 44 发；不会直接填弹匣。备弹不够时只装现有弹药。满匣补给为 4/40，空匣补给为 0/44；右侧装备栏沿用其他主武器的原生双行弹量显示。禁用特种弹的规则保留，移除整合包内的榴弹火箭跳。
+- 电锯仍在携带时后台补油，无论拿在手上或收起；从空到满调整为 8 分钟，推油立即补满。
+- 单喷客机长按续射的输入逻辑通过离线模型检查；没有修改射击代码，后续发射的客机音效和特效问题不列为已修复。
+
+### 动作与 HUD
+- 滑铲最多存 3 次，每 6 秒回 1 次。滑铲加飞踢只扣 1 次，继续使用不会重置正在恢复的那一格。
+- 右上速度数字下方新增三格充能条，不显示倒计时，随 K 和战斗 HUD 一起开关。用完再次尝试时，显示 1 秒无框提示「滑铲的充能点不足」。
+
+### 检查点
+- 一章内所有检查点共用 3 次重开机会。每次检查点恢复在队伍聊天显示次数，第 3 次预告下次回到本章起点。第 4 次从安全屋按本章首次进入时的状态重玩，并将本章次数清零；换章也独立从零计数。
+- 检查点快照中存活或倒地的队友恢复记录的实血、虚血、装备、物资和弹药；已死亡的队友复活时按救援屋规则给初始血量和基础装备，不继承死前负载。
+
+已做离线逻辑模拟和隔离安装器回归；没有验证实机 HUD、真人客机单喷音画、原生换弹动画和实机检查点恢复。
 
 ## 和好友开房
 
@@ -47,8 +55,8 @@
 
 - **个人狂热**适用于主武器、手枪和普通近战，榴弹发射器与电锯除外。按 `Q` 或鼠标侧键 5 发动。持续 8 秒，射速或挥击速度为 1.35 倍。适用枪械锁定发动时的弹匣余量。结束后每把武器独立冷却 30 秒。
 - 技能就绪、持续时间和冷却余时通过屏幕中下方居中的无框无图标动态文字气泡提示持有人（原版提示同款字体风格，略小字号，带淡入淡出动效），每条显示 2 秒；主副武器冷却就绪时无论是否持握均会提示。冷却中按技能键可查询余时。击杀提示与连跳气泡各自独立互不遮挡。
-- **滑铲**默认使用左 Alt（可按各自本地配置修改，房主改键不会影响队友）。在第一人称下发动滑铲会自动切至第三人称过肩视角，滑铲动作结束后自动切回第一人称；原本已在第三人称下发动则保持第三人称不变。5 秒内可滑三次，第三次之后冷却 8 秒。起滑约 0.3 秒内按空格可接飞踢。
-- 手枪、狙击枪和四种霰弹枪均可长按左键续射，轻点不会额外续射；SCAR 仍保留原版三发点射。霰弹枪在常态和狂热中都遵循实际射速、泵动与弹量，不再出现只播放动画和弹孔的假射。 狂热期间不响应换弹，平时按原版换弹。人机不主动部署燃烧／高爆弹药包，榴弹发射器和 M60 不能从已部署的高爆或燃烧弹药包获得升级弹；普通适用武器照常拾取。倒地时可按 3 切投掷物，获救后恢复原副武器。
+- **滑铲**默认使用左 Alt（可按各自本地配置修改，房主改键不会影响队友）。在第一人称下发动滑铲会自动切至第三人称过肩视角，滑铲动作结束后自动切回第一人称；原本已在第三人称下发动则保持第三人称不变。最多 3 次，未满时每 6 秒恢复 1 次；起滑和接飞踢共扣 1 次。起滑约 0.3 秒内按空格可接飞踢。
+- 手枪、狙击枪和四种霰弹枪均可长按左键续射，轻点不会额外续射；SCAR 仍保留原版三发点射。霰弹枪在常态和狂热中都遵循实际射速、泵动与弹量，不再出现只播放动画和弹孔的假射。 狂热期间不响应换弹，平时按原版换弹。人机不主动部署燃烧／高爆弹药包，榴弹发射器和 M60 不能从已部署的高爆或燃烧弹药包获得升级弹；普通适用武器照常拾取。倒地时可按 3 切投掷物，或滚轮在副武器与已带投掷物之间双向循环；获救后恢复原副武器。
 
 ## 常用键位
 
@@ -88,13 +96,13 @@
 | [AI Stagger Claw Fix VScript](https://steamcommunity.com/sharedfiles/filedetails/?id=2871020083)、[Glory Kill](https://steamcommunity.com/sharedfiles/filedetails/?id=3777098698) | 修复电脑特感硬直中仍能伤人的问题；残血特感发橙光时靠近，变红后推击或贴脸开枪可处决回血。 |
 | [血量显示 MOD 修正增强版](https://steamcommunity.com/sharedfiles/filedetails/?id=3322300698) | 中文显示普感受伤数值与特感血条。 |
 | [脚本mod文件前置](https://steamcommunity.com/sharedfiles/filedetails/?id=1965453299)、[自动连跳MOD](https://steamcommunity.com/sharedfiles/filedetails/?id=1961515847)、[连跳显示速度(气泡版)](https://steamcommunity.com/sharedfiles/filedetails/?id=3577533909) | 按住空格自动连跳，气泡显示连跳次数、速度与加速；房主输入 `!bhop` 切换全房开关。 |
-| [Restore Checkpoint System v2](https://steamcommunity.com/sharedfiles/filedetails/?id=3704275281) | 沿途自动保存检查点，团灭可续档；聊天输入 `!rscp list` 查看，`!rscp restore previous` 回退一处。 |
+| [Restore Checkpoint System v2](https://steamcommunity.com/sharedfiles/filedetails/?id=3704275281) | 沿途自动保存检查点。本章第 4 次重开回安全屋并清零。 |
 | [Boomer death attracts commons](https://steamcommunity.com/sharedfiles/filedetails/?id=3806184599) | Boomer 死后吸引周围普通感染者 15 秒。 |
 | [Smoker Tongue Cut Trainer & Timing Aid](https://steamcommunity.com/sharedfiles/filedetails/?id=3789560943) | Smoker 出舌时提示砍舌时机；控制台输 `scripted_user_func stcs_toggle` 可开关。 |
 | [\[VSCRIPT\] Trailer-Accurate Tank](https://steamcommunity.com/sharedfiles/filedetails/?id=3663949926) | Tank 挥拳时同时击飞挡路的感染者。 |
 | [移除受击跳跃冷却](https://steamcommunity.com/sharedfiles/filedetails/?id=3842832775) | 挨打后无需等待冷却即可立刻起跳。 |
 | [Simple Wall & Object Climbing](https://steamcommunity.com/sharedfiles/filedetails/?id=3712601191) | 地面仍是 `W + 空格`；空中面对接近当前人物高度的可攀边缘，再按一次空格。第一人称自动切第三人称，攀爬结束恢复；原本就是第三人称则不改变。 |
-| [Wabisuke Shared Library](https://steamcommunity.com/sharedfiles/filedetails/?id=3636175261)、[Dropkick + Quick Slide](https://steamcommunity.com/sharedfiles/filedetails/?id=3654144966) | 移动中短按左 Alt 滑铲，起滑约 0.3 秒内按空格飞踢；每人 5 秒内可滑 3 次（第 3 铲仍可飞踢），之后冷却 8 秒，冷却中按 Alt 仅向本人显示余时。 |
+| [Wabisuke Shared Library](https://steamcommunity.com/sharedfiles/filedetails/?id=3636175261)、[Dropkick + Quick Slide](https://steamcommunity.com/sharedfiles/filedetails/?id=3654144966) | 移动中短按左 Alt 滑铲，起滑约 0.3 秒内按空格飞踢；每人最多 3 次，未满时每 6 秒恢复 1 次。滑铲接飞踢共扣 1 次。 |
 | [取消幸存者碰撞(push)](https://steamcommunity.com/sharedfiles/filedetails/?id=3319861107) | 默认关闭队友互推，聊天输入 `/nudg` 可切换。 |
 | [\[VScript\] Animation Fixer](https://steamcommunity.com/sharedfiles/filedetails/?id=3841737618) | 修复联机角色皮肤可能出现的 T 姿与拉伸。 |
 | [\[脚本\] 玩家爬梯开枪](https://steamcommunity.com/sharedfiles/filedetails/?id=3253831949) | 爬梯停住时可举枪射击。 |
@@ -152,6 +160,6 @@
 
 ## 来源与署名
 
-工坊模组与素材归各自作者所有。GitHub 正式版 `L4D2-Mods-Bundle.zip` 封存新版可分发设置。第三方 VPK 使用 GitHub v2026.12.09.1 已有底包，固定 tag、commit 和 SHA-256；64 项成品与旧版逐字节一致（包括命中音效与 Lib Collections），另 7 项在本机应用新版最小覆盖。原版模型、袖口回退、图标从本机正版 Steam 游戏文件生成，不在新版重新上传第三方 VPK、官方游戏素材或私人皮肤。
+工坊模组与素材归各自作者所有。GitHub 正式版 `L4D2-Mods-Bundle.zip` 封存新版可分发设置。第三方 VPK 使用 GitHub v2026.12.09.1 已有底包，固定 tag、commit 和 SHA-256；按本版补丁在本机确定性重建，最终摘要见本版版本锁。原版模型、袖口回退、图标从本机正版 Steam 游戏文件生成，不在新版重新上传第三方 VPK、官方游戏素材或私人皮肤。
 
 房主框架与依赖来自 AlliedModders 的[Metamod:Source](https://github.com/alliedmodders/metamod-source/releases/tag/1.12.0.1225) 与 [SourceMod](https://github.com/alliedmodders/sourcemod/releases/tag/1.12.0.7246)、[lakwsh 的 L4DToolZ](https://github.com/lakwsh/l4dtoolz/releases/tag/2.5.1)、[SilvDev 的 Left4DHooks](https://github.com/SilvDev/Left4DHooks/tree/f90ae5e62228e0b7baf12cda922e3fd40db844f4)、[HarryPotter 等作者的 MultiSlots / CreateSurvivorBot](https://github.com/fbef0102/L4D1_2-Plugins/tree/b570e9efd9534ea8822f6fc7909704b4ee8fcdf2)；SCAR 连发时序参考 [Weapon Handling API](https://github.com/LuxLuma/Weapon_Handling_API)。本仓库附带全部自研适配源码与对应开源许可。
