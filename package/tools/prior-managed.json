@@ -3893,7 +3893,8 @@
       "4d419228ba3b2044a804a56a17249fdc8b645662e2807dd91e5496646ed4767d"
     ],
     "addons/sourcemod/plugins/coop_multi_items.smx": [
-      "06cec7dc4c3d3be743c2e4d1ab0baa64855b73843b8177793887567b0819bd82"
+      "06cec7dc4c3d3be743c2e4d1ab0baa64855b73843b8177793887567b0819bd82",
+      "66a1d09b2beaafa74e7571abc47b4115dd721dadbd37bdcd0b7ea34a7644823f"
     ],
     "cfg/coop_user_keys.cfg": [
       "9f39d1bb1d0057baa19f6db4b7324c1f9e476269de5bdd162b9f76adc40eda31"

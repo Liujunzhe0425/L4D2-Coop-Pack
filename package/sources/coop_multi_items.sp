@@ -110,7 +110,7 @@ public void OnMapStart(){
     for(int c=1;c<=MaxClients;c++) Reset(c);
 }
 public void OnClientPutInServer(int c){
-    Reset(c);readyAfter[c]=GetGameTime()+1.0;SDKHook(c,SDKHook_WeaponCanUse,CanUse);SDKHook(c,SDKHook_WeaponDropPost,ClearPrivatePickupAfterDrop);
+    Reset(c);readyAfter[c]=GetGameTime()+1.0;SDKHook(c,SDKHook_WeaponSwitch,GuardDownedSwitch);SDKHook(c,SDKHook_WeaponCanUse,CanUse);SDKHook(c,SDKHook_WeaponDropPost,ClearPrivatePickupAfterDrop);
 }
 public void OnClientDisconnect(int c){CheckpointBagDispose(c);Reset(c);}
 public void Transition(Event e,const char[] n,bool quiet){
@@ -208,7 +208,24 @@ void ClearPrivatePickup(int w){
     if(tag>PRIVATE_CLIP_TAG && tag<=PRIVATE_CLIP_TAG+64) SetEntData(w,offset,-1,4,true);
 }
 public void ClearPrivatePickupAfterDrop(int c,int w){ClearPrivatePickup(w);}
+bool DownedHuman(int c){
+    return Survivor(c) && !IsFakeClient(c) && IsPlayerAlive(c) && GetEntProp(c,Prop_Send,"m_isIncapacitated")!=0;
+}
+bool BlockPrimary(int c,int w){
+    return w>MaxClients && DownedHuman(c) && w==GetPlayerWeaponSlot(c,0);
+}
+// Native auto-selection during detach is not a coop_inv_cmd. Reject it BEFORE
+// Weapon_Switch can expose a temporary primary in the stock equipment row.
+public Action GuardDownedSwitch(int c,int w){
+    return BlockPrimary(c,w) ? Plugin_Handled : Plugin_Continue;
+}
 void DiscardSlot(int c,int w){
+    // Avoid leaving a selected throwable dangling while the slot is replaced.
+    // Do not touch the bag, force a deploy, or override a throw in progress.
+    if(DownedHuman(c) && GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon")==w && GetPlayerWeaponSlot(c,2)==w){
+        int sidearm=GetPlayerWeaponSlot(c,1);
+        if(sidearm>MaxClients) SelectWeapon(c,sidearm);
+    }
     if(RemovePlayerItem(c,w)) RemoveEntity(w);
 }
 int Materialize(int c,int bit,bool select){
@@ -266,7 +283,15 @@ public Action CanUse(int c,int w){
     ClearPrivatePickup(w); // ground item or hand-off, even if it once came out of a bag
     return Plugin_Continue;
 }
-public Action OnPlayerRunCmd(int c,int &buttons){
+public Action OnPlayerRunCmd(int c,int &buttons,int &impulse,float vel[3],float angles[3],int &weapon,int &subtype){
+    // Ignore any queued stock primary request crossing the incap boundary.
+    // Still process normal input, checkpoint and consumption logic this tick.
+    bool filtered=BlockPrimary(c,weapon);
+    if(filtered){weapon=0;subtype=0;}
+    Action result=ProcessBagInput(c,buttons);
+    return filtered && result==Plugin_Continue ? Plugin_Changed : result;
+}
+Action ProcessBagInput(int c,int &buttons){
     CheckpointBeforeCmd(c,buttons);
     if(!Survivor(c) || IsFakeClient(c) || !IsPlayerAlive(c)) return Plugin_Continue;
     if(buttons&IN_ATTACK){
