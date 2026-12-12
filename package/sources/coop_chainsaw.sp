@@ -71,7 +71,7 @@ public Action OnPlayerRunCmd(int c,int &buttons) {
         float now=GetGameTime();
         if((edge && now-g_LastNotice[c]>=1.5) || now-g_LastNotice[c]>=2.0) {
             int seconds=RoundToCeil((START_THRESHOLD-g_Fuel[w])/REGEN_PER_SEC);
-            ClientCommand(c,"coop_skill_notice %d 4 0 %d",c,seconds>15?15:seconds);
+            ClientCommand(c,"coop_skill_notice %d 4 0 %d",c,seconds);
             g_LastNotice[c]=now;
         }
         buttons &= ~IN_ATTACK;

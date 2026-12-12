@@ -26,6 +26,7 @@
       "39e98d875cad36c4d73cf09ee347016cb1415e551f08562577b6464d8af38c45",
       "5809e00b35783f11df6ba5084476e54359a834f92319cbf7f7c63bd2fd9b7103",
       "9c74391688dd634c5d5f6ee769c39b76a84b2f56b85be2c7c07df5256d9127e8",
+      "f5b9e5d22815526963ebf5fd9bb65320b706125eaea82fa349914b20355dcf94",
       "f6c5d968bdfac43075ca90af98e609a939623392e1111c8e97177c1f004a5aa7"
     ],
     "addons/coop_team_hud.vdf": [
@@ -3877,9 +3878,11 @@
       "ea825385f1a43b1b8e9b38372e03431da3c268b16e691923711e496869b0afa7"
     ],
     "addons/sourcemod/plugins/coop_air_slide.smx": [
-      "da4cb3a3e9cef25ded3fac84e66427234f2a14a36e4717264cb745c18d211e9e"
+      "da4cb3a3e9cef25ded3fac84e66427234f2a14a36e4717264cb745c18d211e9e",
+      "eef39260a04744abd2b04813ef2959774c8b66b66be706abde7709099bcc947c"
     ],
     "addons/sourcemod/plugins/coop_chainsaw.smx": [
+      "4e7ae46756802e7542bfe8dc2414bd4caccd6208c794580d43f6e27f7766fe72",
       "aa3506583241849a54c70840df9b3877b8d78b1e4a1252498f2cf9b141cefb0d"
     ],
     "addons/sourcemod/plugins/coop_frenzy_lock_r.smx": [

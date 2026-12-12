@@ -34,8 +34,8 @@
       ],
       "addons/coop_team_hud.dll": [
         297472,
-        "bd50b2fc658581275195b8f153d6859bd4d7882a",
-        "f5b9e5d22815526963ebf5fd9bb65320b706125eaea82fa349914b20355dcf94"
+        "b7ec12b26c9f53cd363d38c878b9a9bb02e4f3e8",
+        "2457e2110870c8eb64c85009954a0a0a442789aeea0ca4fdd6de860febdbb870"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -2108,9 +2108,9 @@
         "d0ddafd8b3b068392f850f29c5ac80558b8784c2da631d667adf9fed3aafb986"
       ],
       "addons/sourcemod/plugins/coop_air_slide.smx": [
-        9773,
-        "b85cb3b297e34dbbee41e577aac6d5db979f32a8",
-        "eef39260a04744abd2b04813ef2959774c8b66b66be706abde7709099bcc947c"
+        10242,
+        "3d5978f682082b0714c36fed3ce20333692dae1a",
+        "f407fbe43d179aa9cbbe9ddffe4a27a32f41cced9ddb8c6edccef068933de206"
       ],
       "addons/sourcemod/plugins/coop_autojoin.smx": [
         9060,
@@ -2118,9 +2118,9 @@
         "676818a27a483a56fbbe3462d35375d9dc3a96759dfc1d6d7e26457134b10080"
       ],
       "addons/sourcemod/plugins/coop_chainsaw.smx": [
-        6878,
-        "370c71119f5b60209516473744c1f3e0be572fa9",
-        "4e7ae46756802e7542bfe8dc2414bd4caccd6208c794580d43f6e27f7766fe72"
+        6834,
+        "4ac072262cfad228641ac2ed1de4c1e4c8a9cf75",
+        "245b31dae28f9b112e4f4bdc9425a86bef51e1e4808be3ba0ec3fbedacef707f"
       ],
       "addons/sourcemod/plugins/coop_feedback.smx": [
         3910,
@@ -6461,8 +6461,8 @@
       ],
       "addons/coop_team_hud.dll": [
         297472,
-        "bd50b2fc658581275195b8f153d6859bd4d7882a",
-        "f5b9e5d22815526963ebf5fd9bb65320b706125eaea82fa349914b20355dcf94"
+        "b7ec12b26c9f53cd363d38c878b9a9bb02e4f3e8",
+        "2457e2110870c8eb64c85009954a0a0a442789aeea0ca4fdd6de860febdbb870"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -6983,8 +6983,8 @@
       ],
       "addons/coop_team_hud.dll": [
         297472,
-        "bd50b2fc658581275195b8f153d6859bd4d7882a",
-        "f5b9e5d22815526963ebf5fd9bb65320b706125eaea82fa349914b20355dcf94"
+        "b7ec12b26c9f53cd363d38c878b9a9bb02e4f3e8",
+        "2457e2110870c8eb64c85009954a0a0a442789aeea0ca4fdd6de860febdbb870"
       ],
       "addons/coop_team_hud.vdf": [
         47,
@@ -8982,9 +8982,9 @@
         "d0ddafd8b3b068392f850f29c5ac80558b8784c2da631d667adf9fed3aafb986"
       ],
       "addons/sourcemod/plugins/coop_air_slide.smx": [
-        9773,
-        "b85cb3b297e34dbbee41e577aac6d5db979f32a8",
-        "eef39260a04744abd2b04813ef2959774c8b66b66be706abde7709099bcc947c"
+        10242,
+        "3d5978f682082b0714c36fed3ce20333692dae1a",
+        "f407fbe43d179aa9cbbe9ddffe4a27a32f41cced9ddb8c6edccef068933de206"
       ],
       "addons/sourcemod/plugins/coop_autojoin.smx": [
         9060,
@@ -8992,9 +8992,9 @@
         "676818a27a483a56fbbe3462d35375d9dc3a96759dfc1d6d7e26457134b10080"
       ],
       "addons/sourcemod/plugins/coop_chainsaw.smx": [
-        6878,
-        "370c71119f5b60209516473744c1f3e0be572fa9",
-        "4e7ae46756802e7542bfe8dc2414bd4caccd6208c794580d43f6e27f7766fe72"
+        6834,
+        "4ac072262cfad228641ac2ed1de4c1e4c8a9cf75",
+        "245b31dae28f9b112e4f4bdc9425a86bef51e1e4808be3ba0ec3fbedacef707f"
       ],
       "addons/sourcemod/plugins/coop_feedback.smx": [
         3910,
@@ -13290,8 +13290,8 @@
       ],
       "addons/coop_team_hud.dll": [
         297472,
-        "bd50b2fc658581275195b8f153d6859bd4d7882a",
-        "f5b9e5d22815526963ebf5fd9bb65320b706125eaea82fa349914b20355dcf94"
+        "b7ec12b26c9f53cd363d38c878b9a9bb02e4f3e8",
+        "2457e2110870c8eb64c85009954a0a0a442789aeea0ca4fdd6de860febdbb870"
       ],
       "addons/coop_team_hud.vdf": [
         47,

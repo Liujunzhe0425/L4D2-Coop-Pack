@@ -233,7 +233,7 @@ static void ReceiveSkillNotice(const CCommand &args) {
             swprintf_s(noticeText, L"%ls狂热冷却 | 还剩 %d 秒", detail ? L"近战" : L"枪械", seconds);
             break;
         case ChainsawLow:
-            if (detail || seconds < 1 || seconds > 15) return;
+            if (detail || seconds < 1 || seconds > 24) return;
             swprintf_s(noticeText, L"电锯油量不足 5%% | 还需约 %d 秒启动", seconds);
             break;
         case ChainsawEmpty:

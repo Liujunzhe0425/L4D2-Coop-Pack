@@ -1,5 +1,5 @@
 {
-  "version": "v2026.12.12",
+  "version": "v2026.12.12.1",
   "source": "github-pinned-foundation-v1",
   "count": 70,
   "foundation": {
@@ -626,7 +626,7 @@
   },
   "settings_overlay": {
     "asset": "L4D2-Mods-Bundle.zip",
-    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.12/L4D2-Mods-Bundle.zip",
+    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.12.1/L4D2-Mods-Bundle.zip",
     "sha256": "adf529d70d000bdbf1c2c719ce406087b11abe64b36fade5df4db83bdb7a434b",
     "size": 3237,
     "settings": {

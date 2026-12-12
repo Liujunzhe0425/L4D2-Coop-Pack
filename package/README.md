@@ -1,6 +1,6 @@
 # L4D2 自用合作战役整合包
 
-**v2026.12.12** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 70 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.12) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
+**v2026.12.12.1** 适用于 Windows Steam 版《求生之路 2》。八人本地战役请让房主与队友使用同一版。全套有 70 个默认启用的本地模组，包含 B4B HUD、白点准星、个人命中反馈和枪械机瞄。不要求订阅工坊，也不会改动已有订阅。 [正式发布页](https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/tag/v2026.12.12.1) · [Steam 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3852395318)
 
 ## 安装
 
@@ -28,6 +28,12 @@
 3. 重启游戏，或在控制台输入 exec coop_user_keys.cfg 立即应用。搬运使用 `+walk`，HUD 使用 `coop_toggle_hud`，换弹保留 `+reload`（技能锁针对换弹命令，不是物理 R 键）。不要直接改受管的 `coop_friend_keys.cfg`，也不要覆盖移动、互动或技能等已有绑定。客机在自己电脑设置，不需要改房主文件。
 
 ## 本版变化
+
+修复了滑铲插件误判脚本版本、导致三格充能和 HUD 同步未启用的问题。增加加载检查和失败重试，避免过关或重开时沿用上一回合的计时器。
+
+修复电锯油量不足 5% 时等待提示被截断为 15 秒的问题。现在按实际剩余恢复时间提示，补油速度不变。
+
+### 上一版主要变化
 
 ### 操作与武器
 - 倒地时，滚轮可在副武器、土制炸弹、燃烧瓶和胆汁之间双向循环，自动跳过没带的物品。数字 3 仍可用；投掷仍以实际离手为扣除时机。
