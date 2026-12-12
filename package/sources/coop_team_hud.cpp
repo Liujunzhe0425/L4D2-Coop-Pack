@@ -450,24 +450,37 @@ namespace Multi { static void CardRow(int,VPANEL,int,int,int,int); }
 #include "reload_input.inc"
 #endif
 static int slideCharges=-1;
-static void PaintSlideCharges(bool hidden){
-    if(!view || !panels || !engine) return;
-    auto root=view->GetPanel(PANEL_CLIENTDLL);
-    if(!root) return;
-    if(!engine->IsInGame()) slideCharges=-1;
-    const auto middle=FindNamed(root,"digits6",8);
-    if(!middle) return;
-    auto parent=panels->GetParent(middle);
-    const bool show=!hidden && slideCharges>=0 && panels->IsVisible(middle);
-    for(int i=0;i<3;i++){
-        char name[32];
-        sprintf_s(name,"CoopSlideOuter%d",i);
-        if(auto p=FindNamed(parent,name,1)) panels->SetVisible(p,show);
-        sprintf_s(name,"CoopSlideHollow%d",i);
-        if(auto p=FindNamed(parent,name,1)) panels->SetVisible(p,show);
-        sprintf_s(name,"CoopSlideInner%d",i);
-        if(auto p=FindNamed(parent,name,1)) panels->SetVisible(p,show && i<slideCharges);
+// Multiple CBaseViewports can own identically named readouts. The first one
+// is often the dormant split-screen viewport. Never cache its panel handles.
+static void SlideReadouts(VPANEL p,int depth,bool allowed) {
+    if(!p || depth<0 || !panels->IsVisible(p))return;
+    const char* n=panels->GetName(p);
+    if(n && !strcmp(n,"CItemPickupPanel")){
+        auto digit=FindNamed(p,"digits6",1);
+        const bool show=allowed && digit && VisibleBranch(digit);
+        for(int j=0,end=panels->GetChildCount(p);j<end;++j){
+            auto child=panels->GetChild(p,j);
+            if(!child)continue;
+            auto name=panels->GetName(child);
+            if(!name || strncmp(name,"CoopSlide",9))continue;
+            auto part=name+9;
+            const bool fill=!strncmp(part,"Inner",5);
+            if(fill || !strncmp(part,"Outer",5))part+=5;
+            else if(!strncmp(part,"Hollow",6))part+=6;
+            else continue;
+            if(part[0]<'0'||part[0]>'2'||part[1])continue;
+            const bool on=show && (!fill || part[0]-'0'<slideCharges);
+            if(panels->IsVisible(child)!=on)panels->SetVisible(child,on);
+        }
+        return;
     }
+    for(int i=0,end=panels->GetChildCount(p);i<end;++i)
+        SlideReadouts(panels->GetChild(p,i),depth-1,allowed);
+}
+static void PaintSlideCharges(bool hidden){
+    if(!view || !panels || !engine)return;
+    if(!engine->IsInGame()){slideCharges=-1;return;}
+    SlideReadouts(view->GetPanel(PANEL_CLIENTDLL),7,!hidden && slideCharges>=0);
 }
 static void ReceiveSlideCharges(const CCommand &args){
     int recipient, count;
@@ -505,6 +518,7 @@ static void PaintExtraHud(){
     CampaignHud::Paint();
     hidden=hidden || CampaignHud::stockHidden;
 #endif
+    PaintSlideCharges(hidden);
 }
 static NativeRoster display;
 // Attach only the corrected portrait to the original Head control. Its owner
@@ -573,7 +587,68 @@ static void OwnPortrait(int face) {
 static void StopClock(){if(clockId){KillTimer(timerWindow,clockId);clockId=0;}}
 static void ClearRoster(){used=0;local=0;ownFace=0;ownArm=0;l4d1Map=false;expires=0;}
 static void ResetLive(){StopClock();ClearRoster();display.Hide();OwnPortrait(0);ApplyArms(0);}
-static void LeaveLevel(){
+// CareBar display bridge. This is intentionally independent of use-action
+// properties: the game still owns movement, input, kit consumption and timing.
+namespace CareBar {
+static int ownerSlot, ownerUid, mode;
+static double until;
+static UINT_PTR watch;
+static void Reset(){
+    if(watch && timerWindow)KillTimer(timerWindow,watch);
+    ownerSlot=ownerUid=mode=0; until=0; watch=0;
+}
+static void Visit(VPANEL p,int depth){
+    if(!p || depth<0 || !panels->IsVisible(p))return;
+    const char *name=panels->GetName(p);
+    if(name && (!_stricmp(name,"HudProgressBar") || !_stricmp(name,"CHudProgressBar"))){
+        for(int i=0,n=panels->GetChildCount(p);i<n;i++){
+            VPANEL label=panels->GetChild(p,i);
+            if(!label || !panels->IsVisible(label))continue;
+            const char *id=panels->GetName(label);
+            if(!id || _stricmp(id,"BarLabel"))continue;
+            // Only the main label, never the healer name, bar, or icon.
+            // Respect unrelated recipient actions (including a newly started
+            // self heal) even while an old packet is still in flight.
+            auto *get=new KeyValues("GetText");
+            const bool readable=panels->RequestInfo(label,get);
+            const wchar_t *current=get->GetWString("text",L"");
+            const bool revive=!wcscmp(current,L"正在被队友救起") || !wcscmp(current,L"被救活") ||
+                !_wcsicmp(current,L"Being revived") || !_wcsicmp(current,L"#L4D_progress_being_revived");
+            const bool heal=!wcscmp(current,L"正在接受治疗") || !wcscmp(current,L"被治療") ||
+                !_wcsicmp(current,L"Being healed") || !_wcsicmp(current,L"#L4D_progress_being_healed");
+            const bool update=readable && (mode==1 ? revive : heal);
+            get->deleteThis();
+            if(!update)continue;
+            auto *msg=new KeyValues("SetText");
+            msg->SetString("text",mode==1?"#L4D_progress_being_healed":"#L4D_progress_being_revived");
+            panels->SendMessage(label,msg,0);
+            msg->deleteThis();
+        }
+        return;
+    }
+    for(int i=0,n=panels->GetChildCount(p);i<n;i++)Visit(panels->GetChild(p,i),depth-1);
+}
+static void Tick(){
+    if(!mode || Plat_FloatTime()>=until || !engine || !view || !panels || !engine->IsInGame() ||
+       engine->GetLocalPlayer()!=ownerSlot || engine->GetPlayerForUserID(ownerUid)!=ownerSlot){Reset();return;}
+    Visit(view->GetPanel(PANEL_CLIENTDLL),9);
+}
+static void Receive(const CCommand& a){
+    if(!engine || !engine->IsInGame() || a.ArgC()!=4)return;
+    int slot,uid,kind;
+    const char *s=a[1];if(!ReadInt(s,1,64,0,slot) || slot!=engine->GetLocalPlayer())return;
+    s=a[2];if(!ReadInt(s,1,99999999,0,uid) || engine->GetPlayerForUserID(uid)!=slot)return;
+    s=a[3];if(!ReadInt(s,0,2,0,kind))return;
+    if(!kind){Reset();return;}
+    ownerSlot=slot;ownerUid=uid;mode=kind;until=Plat_FloatTime()+0.60;
+    if(!watch && timerWindow)watch=SetTimer(timerWindow,5,50,nullptr);
+    Tick();
+}
+} // namespace CareBar
+static ConCommand careBarCommand("coop_care_caption",CareBar::Receive,"Local recipient progress caption.",FCVAR_SERVER_CAN_EXECUTE);
+
+static void LeaveLevel(){CareBar::Reset();
+    slideCharges=-1;
 #ifdef VNEXT_FRENZY_LOCK_R
     ReloadInput::Enable(false);
 #endif
@@ -599,7 +674,7 @@ static void Tick(){
     display.Refresh();OwnPortrait(ownFace);ApplyArms(ownArm);PaintExtraHud();
 }
 static LRESULT CALLBACK TimerWindowProc(HWND window,UINT message,WPARAM id,LPARAM data){
-    if(message==WM_TIMER && id==2){ExpireSkillNotice();return 0;}
+    if(message==WM_TIMER && id==5){CareBar::Tick();return 0;}if(message==WM_TIMER && id==2){ExpireSkillNotice();return 0;}
     if(message==WM_TIMER && id==3){if(engine && !engine->IsInGame() && !engine->IsConnected()){
         EnsureArmFallbackVpk();
 #ifdef COOP_HUD_TOGGLE
@@ -655,12 +730,14 @@ static void Status() { display.Stats();
         auto dump=[](auto&& self,VPANEL p,int depth)->void{
             if(!p||depth>8)return;
             const char* n=panels->GetName(p);
-            if(n && (strstr(n,"WeaponSelection")||!strcmp(n,"CoopOwnItem3")||!strcmp(n,"CoopOwnItemBg")||!strcmp(n,"CHudLocalPlayerDisplay")||!strcmp(n,"CItemPickupPanel")||!strcmp(n,"Arc-ai")||!strcmp(n,"CoopMultiRightBg8")||!strcmp(n,"CHudTeamDisplay")||!strncmp(n,"time_",5)||!strcmp(n,"digits5"))){
+            if(n && (!strcmp(n,"HudMenu")||!strcmp(n,"CHudMenu")))Msg("[coop_menu] %s parent=%s z=%d\n",n,panels->GetName(panels->GetParent(p)),panels->GetZPos(p));
+            if(n && (!strncmp(n,"CoopSlide",9)||!strcmp(n,"digits6")||strstr(n,"WeaponSelection")||!strcmp(n,"CoopOwnItem3")||!strcmp(n,"CoopOwnItemBg")||!strcmp(n,"CHudLocalPlayerDisplay")||!strcmp(n,"CItemPickupPanel")||!strcmp(n,"Arc-ai")||!strcmp(n,"CoopMultiRightBg8")||!strcmp(n,"CHudTeamDisplay")||!strncmp(n,"time_",5)||!strcmp(n,"digits5"))){
                 int x,y,w,h;panels->GetAbsPos(p,x,y);panels->GetSize(p,w,h);
                 Msg("[coop_layout] %s parent=%s visible=%d/%d xy=%d,%d wh=%d,%d\n",n,panels->GetName(panels->GetParent(p)),int(panels->IsVisible(p)),int(VisibleBranch(p)),x,y,w,h);
             }
             for(int j=0;j<panels->GetChildCount(p);j++)self(self,panels->GetChild(p,j),depth+1);
         };
+        Msg("[coop_slide] charges=%d\n",slideCharges);
         Msg("[coop_multi] active=%d mask=%d selected=%d pickupHook=%d privateCuesSuppressed=%u\n",int(Multi::active),Multi::mask,Multi::selected,int(Multi::PackPickup::slot!=nullptr),Multi::PackPickup::suppressed);
         dump(dump,root,0);
     }
@@ -706,7 +783,7 @@ public:
         Multi::Forget();
         Multi::PackPickup::Unhook();
 #endif
-        DestroyClockWindow();ClearRoster();ReleaseArmFallbackVpk();gameModDir.clear();localKeysReported=false;armsModified=false;matSystem=nullptr;engine=nullptr;view=nullptr;panels=nullptr;ConVar_Unregister();DisconnectTier1Libraries();}
+        CareBar::Reset();DestroyClockWindow();ClearRoster();ReleaseArmFallbackVpk();gameModDir.clear();localKeysReported=false;armsModified=false;matSystem=nullptr;engine=nullptr;view=nullptr;panels=nullptr;ConVar_Unregister();DisconnectTier1Libraries();}
     void GameFrame(bool) override{} void Pause() override{} void UnPause() override{}
     const char* GetPluginDescription() override{return "Co-op team HUD, B4B, arms, key isolation and slide cam 2.6";}
     void LevelInit(const char*) override{EnsureArmFallbackVpk();LeaveLevel();} void LevelShutdown() override{LeaveLevel();}

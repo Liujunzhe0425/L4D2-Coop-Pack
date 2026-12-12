@@ -1,5 +1,5 @@
 {
-  "version": "v2026.12.12.2",
+  "version": "v2026.12.12",
   "source": "github-pinned-foundation-v1",
   "count": 70,
   "foundation": {
@@ -336,14 +336,7 @@
         "member": "mods/local_3466220150.vpk",
         "sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
         "size": 29670,
-        "previous_installed_sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
-        "release_delta": {
-          "member": "tools/vpk-deltas/3466220150.vpd",
-          "sha256": "571757b38960f7a47bb1d486ffce421a8dea6803e3d64c71cb42ff318a665211",
-          "size": 3525,
-          "prior_sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
-          "final_sha256": "70a82568aa23da9785886bc98c08aa5ceb2f066d20fa0e46821527662f74ddeb"
-        }
+        "previous_installed_sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce"
       },
       "local_3467703130.vpk": {
         "id": "3467703130",
@@ -490,10 +483,10 @@
         "previous_installed_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
         "release_delta": {
           "member": "tools/vpk-deltas/3704275281.vpd",
-          "sha256": "7bdeaba5ba1fd43b1cd2ead38d09bd57f9af5fcc1d4f3f7dea0806544d17f073",
-          "size": 11128,
+          "sha256": "193537701fd08d764fc94ec589c03a5a2ac29bf6f4c2025cf4b28742e713acf4",
+          "size": 24701,
           "prior_sha256": "fdb5fe9c8f86e5c7ca705d2790e464c804bde893bf2d916051397f1480088f9d",
-          "final_sha256": "de0f72a818755aa0d30713cad74c04f746fa733b96ee50ac7b6ea5f859e149b0"
+          "final_sha256": "6b022479254e8c4ba277e36da78c0a3fd47b8b6c46000a99356ac8c6971580ee"
         }
       },
       "local_3712601191.vpk": {
@@ -633,7 +626,7 @@
   },
   "settings_overlay": {
     "asset": "L4D2-Mods-Bundle.zip",
-    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.12.2/L4D2-Mods-Bundle.zip",
+    "url": "https://github.com/Liujunzhe0425/L4D2-Coop-Pack/releases/download/v2026.12.12/L4D2-Mods-Bundle.zip",
     "sha256": "adf529d70d000bdbf1c2c719ce406087b11abe64b36fade5df4db83bdb7a434b",
     "size": 3237,
     "settings": {

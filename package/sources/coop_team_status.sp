@@ -55,7 +55,129 @@ float g_LastKeyReq[MAXPLAYERS + 1];
 bool g_HooksPending;
 int g_HookTicks;
 
+
+// Recipient-only progress caption. We only observe: never repopulate use
+// handles or action ids after Freely Healing detaches its native interaction.
+int careSubject[MAXPLAYERS+1], careActor[MAXPLAYERS+1], careKind[MAXPLAYERS+1], careShown[MAXPLAYERS+1];
+float careBegan[MAXPLAYERS+1], careNext[MAXPLAYERS+1];
+int careCount;
+ConVar careTrace;
+
+void CareSend(int t,int mode) {
+    if(IsClientInGame(t) && GetClientUserId(t)==careSubject[t]){
+        if(!IsFakeClient(t)) ClientCommand(t,"coop_care_caption %d %d %d",t,careSubject[t],mode);
+        if(careTrace.BoolValue && mode!=careShown[t])
+            PrintToServer("[CareBar] t=%.3f subject=%d actor=%d mode=%d fake=%d",GetGameTime(),careSubject[t],careActor[t],mode,IsFakeClient(t));
+    }
+    careShown[t]=mode;
+}
+void CareOff(int t) {
+    if(!careSubject[t])return;
+    if(careTrace.BoolValue) PrintToServer("[CareBar] off subject=%d began=%.4f now=%.4f",careSubject[t],careBegan[t],GetGameTime());
+    if(careShown[t])CareSend(t,0);
+    careSubject[t]=0;careActor[t]=0;careKind[t]=0;careCount--;
+}
+void CareForget(int uid){
+    if(uid<=0 || !careCount)return;
+    for(int t=1;t<=MaxClients;t++)if(careSubject[t]==uid || careActor[t]==uid)CareOff(t);
+}
+void CareClear(){
+    for(int t=1;t<=MaxClients;t++)CareOff(t);
+}
+public void CareRoundEnd(Event e,const char[] name,bool silent){CareClear();}
+public void CareLife(Event e,const char[] name,bool silent){CareForget(e.GetInt("userid"));}
+public void CarePair(Event e,const char[] name,bool silent){
+    CareForget(e.GetInt("player"));CareForget(e.GetInt("bot"));
+}
+public void CareEvent(Event e,const char[] name,bool silent){
+    int src=e.GetInt("userid"),uid=e.GetInt("subject");
+    int t=GetClientOfUserId(uid);
+    if(careTrace.BoolValue) PrintToServer("[CareBar] %s uid=%d subject=%d slot=%d",name,src,uid,t);
+    if(t<=0 || !IsClientInGame(t))return;
+    int kind=(name[0]=='r')?2:1;
+    if(StrEqual(name,"heal_begin") || StrEqual(name,"revive_begin")){
+        if(src<=0 || src==uid){if(src==uid)CareOff(t);return;}
+        if(careKind[t]==2 && kind==1 && GetEntPropEnt(t,Prop_Send,"m_reviveOwner")>0)return;
+        if(careSubject[t]==uid && careActor[t]==src && careKind[t]==kind)return;
+        CareOff(t);
+        careSubject[t]=uid;careActor[t]=src;careKind[t]=kind;careCount++;
+        careBegan[t]=GetGameTime();careNext[t]=0.0;
+    }else if(careKind[t]==kind && careActor[t]==src && careSubject[t]==uid){
+        // An early native heal_end can be emitted as the scripted heal takes
+        // over. Only the actual progress and script pair can cancel it.
+        if(StrEqual(name,"heal_end"))careNext[t]=0.0;
+        else CareOff(t);
+    }
+}
+public void CareInterrupted(Event e,const char[] name,bool silent){
+    int t=GetClientOfUserId(e.GetInt("userid"));
+    if(t>0 && careKind[t]==1)careNext[t]=0.0;
+}
+bool CareFriend(int uid,int actor){
+    char code[240],out[16];
+    Format(code,sizeof(code),"<RETURN>((\"FreelyHealing\" in getroottable()) && (%d in ::FreelyHealing.IsHealing) && (::FreelyHealing.IsHealing[%d]==%d)) ? \"YES\" : \"NO\"</RETURN>;",actor,actor,uid);
+    bool ok=L4D2_GetVScriptOutput(code,out,sizeof(out));
+    if(careTrace.BoolValue && !StrEqual(out,"YES")) PrintToServer("[CareBar] pair=%s ok=%d",out,ok);
+    return ok && StrEqual(out,"YES");
+}
+bool CareAlive(int c){
+    return c>0 && IsClientInGame(c) && GetClientTeam(c)==2 && IsPlayerAlive(c);
+}
+public void OnGameFrame(){
+    if(!careCount)return;
+    float now=GetGameTime();
+    for(int t=1;t<=MaxClients;t++){
+        if(!careSubject[t])continue;
+        int m=GetClientOfUserId(careActor[t]);
+        if(careTrace.BoolValue && !careShown[t]) PrintToServer("[CareBar] pending t=%d m=%d tOk=%d mOk=%d now=%.4f began=%.4f",t,m,CareAlive(t),CareAlive(m),now,careBegan[t]);
+        if(GetClientOfUserId(careSubject[t])!=t || !CareAlive(t) || !CareAlive(m) || m==t
+            || now+1.0<careBegan[t] || now-careBegan[t]>60.0){CareOff(t);continue;}
+        if(now<=careBegan[t])continue;
+        int rev=GetEntPropEnt(t,Prop_Send,"m_reviveOwner");
+        bool down=GetEntProp(t,Prop_Send,"m_isIncapacitated")!=0;
+        bool ledge=GetEntProp(t,Prop_Send,"m_isHangingFromLedge")!=0;
+        if(ledge || (careKind[t]==1 && (down || rev>0))){CareOff(t);continue;}
+        float dur=GetEntPropFloat(t,Prop_Send,"m_flProgressBarDuration");
+        float start=GetEntPropFloat(t,Prop_Send,"m_flProgressBarStartTime");
+        bool active=dur>0.0 && start<=now+0.10 && start+dur>now;
+        if(careKind[t]==2)active=active && down && rev==m;
+        else {
+            int act=GetEntProp(t,Prop_Send,"m_iCurrentUseAction");
+            int owner=GetEntPropEnt(t,Prop_Send,"m_useActionOwner");
+            active=active && (act==0 || (act==1 && owner==m))
+                   && GetEntPropFloat(m,Prop_Send,"m_flProgressBarDuration")>0.0;
+        }
+        if(!active){
+            if(careTrace.BoolValue)PrintToServer("[CareBar] idle %.3f st=%.3f dur=%.3f rev=%d down=%d",now,start,dur,rev,down);
+            if(careShown[t] || now-careBegan[t]>0.35)CareOff(t);
+            continue;
+        }
+        if(now<careNext[t])continue;
+        careNext[t]=now+0.20;
+        if(careKind[t]==1 && !CareFriend(careSubject[t],careActor[t])){
+            if(careShown[t] || now-careBegan[t]>0.35)CareOff(t);
+            continue;
+        }
+        CareSend(t,careKind[t]);
+    }
+}
+void CareInit(){
+    careTrace=CreateConVar("coop_care_trace","0","Log recipient caption transitions only.",FCVAR_DONTRECORD);
+    HookEvent("heal_begin",CareEvent);
+    HookEventEx("heal_end",CareEvent);
+    HookEventEx("heal_interrupted",CareInterrupted);
+    HookEvent("heal_success",CareEvent);
+    HookEvent("revive_begin",CareEvent);
+    HookEvent("revive_end",CareEvent);
+    HookEvent("revive_success",CareEvent);
+    HookEvent("player_spawn",CareLife);
+    HookEvent("player_incapacitated",CareLife);
+    HookEvent("bot_player_replace",CarePair);
+    HookEvent("round_end",CareRoundEnd,EventHookMode_PostNoCopy);
+}
+
 public void OnPluginStart() {
+    CareInit();
 #if defined VNEXT_HUD_TOGGLE
     g_HudTravelers=new StringMap();
     g_HudArrivals=new StringMap();
@@ -80,6 +202,7 @@ public void OnPluginStart() {
 }
 
 public void OnMapStart() {
+    CareClear();
 #if defined VNEXT_HUD_TOGGLE
     char map[PLATFORM_MAX_PATH];GetCurrentMap(map,sizeof(map));
     StringMap spare=g_HudArrivals;g_HudArrivals=g_HudTravelers;g_HudTravelers=spare;g_HudTravelers.Clear();
@@ -109,6 +232,7 @@ public void OnClientPutInServer(int client) {
     }
 }
 public void OnClientDisconnect(int client) {
+    CareForget(GetClientUserId(client));
     int uid = GetClientUserId(client);
     if (uid > 0 && !IsFakeClient(client)) RemoveClientKeysFromVScript(uid);
     ResetKeys(client, true);
@@ -116,6 +240,7 @@ public void OnClientDisconnect(int client) {
     arrivalUser[client]=0;
 }
 public void OnRoundRefresh(Event event, const char[] name, bool silent) {
+    CareClear();
     g_HooksPending = true;
     g_HookTicks = 0;
     for (int i = 1; i <= MaxClients; i++) {
@@ -123,6 +248,7 @@ public void OnRoundRefresh(Event event, const char[] name, bool silent) {
     }
 }
 public void OnPlayerBotReplace(Event event, const char[] name, bool silent) {
+    CareForget(event.GetInt("player"));CareForget(event.GetInt("bot"));
     int uid = event.GetInt("player");
     int client = GetClientOfUserId(uid);
     if (client > 0 && IsClientInGame(client) && !IsFakeClient(client)) {
@@ -132,6 +258,7 @@ public void OnPlayerBotReplace(Event event, const char[] name, bool silent) {
     ClearSlideCamState(uid);
 }
 public void OnPlayerDeath(Event event, const char[] name, bool silent) {
+    CareForget(event.GetInt("userid"));
     int uid = event.GetInt("userid");
     int client = GetClientOfUserId(uid);
     if (client > 0 && IsClientInGame(client) && !IsFakeClient(client)) {
@@ -288,6 +415,7 @@ public void ClearMantleCameras(Event event,const char[] name,bool quiet){
     for(int c=1;c<=MaxClients;c++)StopMantleCam(c);
 }
 public void OnPluginEnd(){
+    CareClear();
     for(int c=1;c<=MaxClients;c++)StopMantleCam(c);
 }
 public Action Cmd_MantleEvt(int args){
@@ -443,6 +571,7 @@ void MarkArrival(int client) {
     }
 }
 public void TeamChanged(Event event,const char[] name,bool silent) {
+    CareForget(event.GetInt("userid"));
     int client=GetClientOfUserId(event.GetInt("userid"));
     if(client && event.GetInt("team")==2)MarkArrival(client);
     else if(client)StopMantleCam(client);

@@ -97,7 +97,7 @@
           "id": "3704275281",
           "name": "Restore Checkpoint System v2",
           "workshop_sha1": "652371473e9109eb2206c4377f487cc3fe519f11",
-          "installed_sha256": "de0f72a818755aa0d30713cad74c04f746fa733b96ee50ac7b6ea5f859e149b0",
+          "installed_sha256": "6b022479254e8c4ba277e36da78c0a3fd47b8b6c46000a99356ac8c6971580ee",
           "default_enabled": true,
           "addonlist_order": 10,
           "menu_title": "Restore Checkpoint System v2026-09-24"
@@ -519,7 +519,7 @@
           "id": "3466220150",
           "name": "Freely Healing",
           "workshop_sha1": "0e13b85724ceea36a9bc9cae6ec4387feacbc5ea",
-          "installed_sha256": "70a82568aa23da9785886bc98c08aa5ceb2f066d20fa0e46821527662f74ddeb",
+          "installed_sha256": "aa9787d46c0871a5c2818fd56c6198de536c78604b6bf618549f4bfc82ba8dce",
           "default_enabled": true,
           "addonlist_order": 65,
           "menu_title": "Freely Healing",

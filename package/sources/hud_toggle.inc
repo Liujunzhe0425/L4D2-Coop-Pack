@@ -13,11 +13,29 @@ static bool HasStockWeapons(VPANEL p,int depth){
         if(HasStockWeapons(panels->GetChild(p,i),depth-1))return true;
     return false;
 }
+// show_menu (including the Chinese Admin Menu) uses the native viewport HudMenu.
+// B4B mounts roster pieces on that same viewport at 21000+, above the stock z=1.
+// Raise each viewport's menu, not its parent, without changing focus or visibility.
+// SetZPos reorders siblings; defer each change until that sibling scan has ended.
+static constexpr int MenuZ = 32000;
+static void RaiseMenus(VPANEL parent,int depth){
+    if(!parent || depth<=0)return;
+    VPANEL menu=0;
+    for(int i=0,n=panels->GetChildCount(parent);i<n;++i){
+        VPANEL child=panels->GetChild(parent,i);
+        if(!child)continue;
+        const char *name=panels->GetName(child);
+        if(name && (!strcmp(name,"HudMenu") || !strcmp(name,"CHudMenu")))menu=child;
+        else if(depth>1 && panels->GetChildCount(child)>0)RaiseMenus(child,depth-1);
+    }
+    if(menu && panels->GetZPos(menu)<MenuZ)panels->SetZPos(menu,MenuZ);
+}
 static bool Sync(bool dead){
     deadLocal=dead;
     if(!engine || !engine->IsInGame() || !view || !panels){stockHidden=false;return hidden;}
     auto root=view->GetPanel(PANEL_CLIENTDLL);
     const bool b4b=FindNamed(FindNamed(root,"CHudVote",5),"CoopB4BStyle",1)!=0;
+    if(b4b)RaiseMenus(root,5);
     stockHidden=b4b && (deadLocal || !HasStockWeapons(root,7) || (drawHud&&!drawHud->GetBool()) || (hideHud && (hideHud->GetInt()&12)));
     return hidden || stockHidden;
 }

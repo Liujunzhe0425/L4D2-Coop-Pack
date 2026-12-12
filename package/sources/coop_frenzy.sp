@@ -7,7 +7,7 @@
 
 public Plugin myinfo = {
     name="Co-operative weapon frenzy", author="Local",
-    description="Independent survivor and weapon-entity skill for a listen host", version="1.7"
+    description="Independent survivor and weapon-entity skill for a listen host", version="1.8"
 };
 
 #define SKILL_BUTTON (1 << 24)
@@ -42,6 +42,7 @@ int countdownSeconds[MAXPLAYERS+1];
 float countdownClock[MAXPLAYERS+1];
 int reloadRefs[2049];
 int triggerRef[MAXPLAYERS+1];
+bool triggerPumpGuest[MAXPLAYERS+1];
 int triggerBegin[MAXPLAYERS+1];
 bool triggerDown[MAXPLAYERS+1], triggerShot[MAXPLAYERS+1], triggerFreshWeapon[MAXPLAYERS+1];
 bool triggerRepeat[MAXPLAYERS+1], triggerRapid[MAXPLAYERS+1];
@@ -81,6 +82,7 @@ void ClearClient(int c) {
     triggerShot[c]=false;
     triggerFreshWeapon[c]=false;
     triggerRepeat[c]=false;
+    triggerPumpGuest[c]=false;
     triggerRapid[c]=false;
 }
 
@@ -344,6 +346,7 @@ public Action OnPlayerRunCmd(int c,int &buttons) {
         triggerShot[c]=false;
         int kind=GunType(w);
         // Keep a native burst as one burst; only gate entry into the next burst.
+        triggerPumpGuest[c]=(kind==3 || kind==4) && (IsDedicatedServer() || c!=1);
         triggerRapid[c]=(kind>=0 && kind<=2) || (kind>=7 && kind<=10) || kind==15;
         triggerRepeat[c]=(kind==3 || kind==4) || (kind>=11 && kind<=14) || kind==16 || kind==17;
         if(kind<0) {
@@ -488,8 +491,31 @@ void AfterShot(int c) {
     float scaled=now+(next-now)/FIRE_SPEED;
     SetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack",scaled);
 }
+
+// During cooldown the client has to see a released latch before predicting
+// the next pump shot. Do not create attack commands, alter native deadlines,
+// send duplicate effects, or touch the local listen host's native feedback.
+void PublishPumpReady(int c,int buttons) {
+    if(!triggerPumpGuest[c] || !triggerDown[c] || !triggerShot[c] || !triggerFreshWeapon[c] ||
+        !(buttons&IN_ATTACK) || (buttons&(IN_ATTACK2|IN_RELOAD|IN_USE)) || !LiveSurvivor(c)) return;
+    int w=EntRefToEntIndex(triggerRef[c]);
+    if(!Owned(c,w) || GetEntPropEnt(c,Prop_Send,"m_hActiveWeapon")!=w || Reloading(w) ||
+        GetEntProp(w,Prop_Send,"m_iClip1")<=0) return;
+    int tick=GetEntProp(c,Prop_Send,"m_nTickBase");
+    float clock=tick*GetTickInterval();
+    if((tick-triggerBegin[c])*GetTickInterval()<TRIGGER_HOLD ||
+        GetEntPropFloat(c,Prop_Send,"m_flNextAttack")>clock+0.0001 ||
+        GetEntPropFloat(w,Prop_Send,"m_flNextPrimaryAttack")<=clock+0.0001) return;
+    if(HasEntProp(w,Prop_Send,"m_isHoldingFireButton") && HasEntProp(w,Prop_Send,"m_releasedFireButton")) {
+        if(GetEntProp(w,Prop_Send,"m_isHoldingFireButton")!=0)
+            SetEntProp(w,Prop_Send,"m_isHoldingFireButton",0);
+        if(GetEntProp(w,Prop_Send,"m_releasedFireButton")==0)
+            SetEntProp(w,Prop_Send,"m_releasedFireButton",1);
+    }
+}
 public void OnPlayerRunCmdPost(int c,int buttons,int impulse,const float vel[3],const float angles[3],int weapon,int subtype,int cmdnum,int tickcount,int seed,const int mouse[2]) {
     if(enabled && pendingRef[c]!=INVALID_ENT_REFERENCE) AfterShot(c);
+    if(enabled && triggerPumpGuest[c]) PublishPumpReady(c,buttons);
 }
 public void OnGameFrame() {
     if(!enabled) return;

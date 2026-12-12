@@ -21,7 +21,8 @@ let src=old.data.toString('latin1').split(nl).join('\n');
 function rep(a,b) { if(src.indexOf(a)<0 || src.indexOf(a)!==src.lastIndexOf(a)) throw Error('missing or ambiguous integration anchor '+a);src=src.replace(a,()=>b); }
 const once = (a,b) => {if(!src.includes(a)) throw Error('missing integration anchor '+a); src=src.replace(a,()=>b);};
 rep('IncludeScript("restore_checkpoint/local_export");','IncludeScript("restore_checkpoint/local_export");\nIncludeScript("restore_checkpoint/coop_checkpoint_runtime");');
-rep('if(!::rs_cp.isInitiate){','if(!::rs_cp.isInitiate){\n\t\t\t::coop_cp_runtime.begin();');
+rep('if(!::rs_cp.isInitiate){','if(!::rs_cp.isInitiate){\n\t\t\tlocal coopResume = ::coop_cp_runtime.begin();');
+rep('if(Director.GetMissionWipes() == 0){','if(!coopResume){');
 rep('function OnGameEvent_mission_lost(params){', 'function OnGameEvent_mission_lost(params){\n        SaveTable("rs_common", {});\n        SaveTable("rs_survivors", {});');
 rep('function tryRestoreCheckpoint()\n\t{','function tryRestoreCheckpoint()\n\t{\n        if (::coop_cp_runtime.committed || ::rs_cp.restoreUntilTime > Time()) return;');
 rep('\t\tsurv.SetOrigin(tp_pos);','\t\tif (!::coop_cp_runtime.safeMode) {\n\t\t    surv.SetOrigin(tp_pos);');
@@ -39,7 +40,7 @@ src=src.slice(0,first)+'\t\t\t\t\tlocal row = ::coop_cp_runtime.row(surv, uid);\
 rep('local row = ::rs_cp.findRestoreRowForSurvivor(surv, scopeUID);','local row = ::coop_cp_runtime.lookup(surv, scopeUID);');
 rep('::rs_cp.RestorePlayerAllInventory(surv, row.invdata);',`if ("coop_dead" in row) {
                 local dead = row.coop_dead;
-                local inv = dead ? {slot1 = {classname = "weapon_pistol", clip = 15, is_dual = 0}} : row.invdata;
+                local inv = dead ? ::coop_cp_runtime.starter(row) : row.invdata;
                 ::rs_cp.RestorePlayerAllInventory(surv, inv, row);
             }
             else {
@@ -74,16 +75,10 @@ for(const extra of ['giveMedkit','giveTempHealItem','giveThrowable']){
 }
 rep('\n\t}\n\t\n\tfunction getMaxAmmo(weapon, AmmoType)',`
         if (coopRow != null) {
-            if (coopRow.coop_dead) {
-                local hp = Convars.GetFloat("z_survivor_respawn_health");
-                if (hp != null && hp > 0) player.SetHealth(hp.tointeger());
-                player.SetHealthBuffer(0.0);
-            } else {
-                player.SetHealth(coopRow.HP);
-                player.SetHealthBuffer(coopRow.HP_buff);
-                if (coopRow.coop_incap)
-                    NetProps.SetPropInt(player, "m_isIncapacitated", 1);
-            }
+            ::coop_cp_runtime.applyVitals(player,coopRow);
+            params.userid <- player.GetPlayerUserId();
+            ::raya_timer.AddTimer(0.35, false, ::coop_cp_runtime.checkVitals, params);
+            ::raya_timer.AddTimer(1.10, false, ::coop_cp_runtime.checkVitals, params);
             if (!IsPlayerABot(player))
                 SendToServerConsole(format("coop_checkpoint_apply_bag %d %d", player.GetPlayerUserId(), coopRow.coop_bag == null ? 0 : coopRow.coop_bag));
         }
@@ -91,6 +86,42 @@ rep('\n\t}\n\t\n\tfunction getMaxAmmo(weapon, AmmoType)',`
 \t}
 \t
 \tfunction getMaxAmmo(weapon, AmmoType)`);
+// A genuine mission_lost marker works even if the two mission-clock reads
+// are identical or reset at round start. Never infer a wipe from spawn alone.
+rep('gt_data["gametime"] <- Director.GetTotalElapsedMissionTime();',
+    'gt_data["gametime"] <- Director.GetTotalElapsedMissionTime();\n        ::coop_cp_runtime.storeLoss(gt_data);');
+rep('if("gametime" in gt_data && Director.GetTotalElapsedMissionTime() > gt_data["gametime"])',
+    'if(("coop_pending_map" in gt_data && gt_data.coop_pending_map == Director.GetMapName()) || (!::coop_cp_runtime.handoff && "gametime" in gt_data && Director.GetTotalElapsedMissionTime() > gt_data["gametime"]))');
+rep('::rs_cp.tryIntroSkipOnce();\n\t\t\t\n\t\t\tlocal data_common', 'if ("coop_pending_map" in gt_data) { delete gt_data.coop_pending_map; SaveTable("rs_table", gt_data); }\n            ::rs_cp.tryIntroSkipOnce();\n            local data_common');
+// A validated flow checkpoint can be near spawn on a vertically stacked map.
+rep('if(::coop_cp_runtime.safeMode || (tp_pos - ::rs_cp.initialPos).Length() > 500){',
+    'if(::coop_cp_runtime.safeMode || (::coop_cp_runtime.restoreKind == "checkpoint" && data_common.flow > 0) || (tp_pos - ::rs_cp.initialPos).Length() > 500){');
+rep('if(!::coop_cp_runtime.safeMode && (tp_pos - ::rs_cp.initialPos).Length() <= 500)',
+    'if(!::coop_cp_runtime.safeMode && !(::coop_cp_runtime.restoreKind == "checkpoint" && ::rs_cp.restoreDataCommon.flow > 0) && (tp_pos - ::rs_cp.initialPos).Length() <= 500)');
+rep('function OnGameEvent_mission_lost(params){', `function OnGameEvent_item_pickup(params){ ::coop_cp_runtime.afterEquip(params); }
+    function OnGameEvent_weapon_drop(params){ if ("userid" in params) ::raya_timer.AddTimer(0.05,false,::coop_cp_runtime.captureLate,{user=params.userid}); }
+    function OnGameEvent_player_incapacitated(params){ if ("userid" in params) ::coop_cp_runtime.remember(GetPlayerFromUserID(params.userid)); }
+    function OnGameEvent_player_hurt(params){ if (!("userid" in params)) return; if (("dmg_health" in params) && params.dmg_health == 0) return; if (::coop_cp_runtime.handoff && !(params.userid in ::coop_cp_runtime.spawned) && ("health" in params) && params.health == 100 && !("dmg_health" in params)) return; ::coop_cp_runtime.changed(params.userid); }
+    function OnGameEvent_heal_success(params){ if ("subject" in params) ::coop_cp_runtime.changed(params.subject); }
+    function OnGameEvent_pills_used(params){ if ("userid" in params) ::coop_cp_runtime.changed(params.userid); }
+    function OnGameEvent_adrenaline_used(params){ if ("userid" in params) ::coop_cp_runtime.changed(params.userid); }
+    function OnGameEvent_revive_success(params){ if ("subject" in params) ::coop_cp_runtime.changed(params.subject); }
+    function OnGameEvent_mission_lost(params){`);
+rep('if((surv.GetOrigin() - ::rs_cp.initialPos).Length() > 500 && (surv.GetOrigin() - params.tp_pos).Length() <= 500){',
+    'if(((surv.GetOrigin() - ::rs_cp.initialPos).Length() > 500 || (::coop_cp_runtime.restoreKind == "checkpoint" && (surv.GetOrigin() - params.tp_pos).Length() <= 96)) && (surv.GetOrigin() - params.tp_pos).Length() <= 500){');
+rep('if(!::rs_cp.isInitiate){','::coop_cp_runtime.spawned[params.userid] <- true;\n        if(!::rs_cp.isInitiate){');
+rep('::rs_cp.restoreStamp = UniqueString();\n\t\t\t::rs_cp.restoreUsedRowIndexes = {};','::rs_cp.restoreStamp = UniqueString();\n\t\t\t::rs_cp.restoreUsedRowIndexes = {};\n            ::raya_timer.AddTimer(1.65, false, ::coop_cp_runtime.settle, {stamp=::rs_cp.restoreStamp});');
+rep('scope.rs_cp_restoreStamp <- ::rs_cp.restoreStamp;', 'if (!::coop_cp_runtime.ready(surv)) return false;\n        scope.rs_cp_restoreStamp <- ::rs_cp.restoreStamp;');
+const horde = src.indexOf('if(!::rs_cp.isFinaleStart && !::rs_cp.isOfficialMap() && (::rs_cp.isPanicEvent > 0.0 || ::rs_cp.isHordeNow())){');
+const clamp = src.indexOf('if(index < 0) index = 0;', horde);
+if (horde < 0 || clamp <= horde || !src.slice(horde,clamp).includes('base_flow - ::rs_cp.hordeBehindFlow')) throw Error('checkpoint horde anchor');
+rep(src.slice(horde,clamp),'// Automatic retries must use the confirmed save, never a temporary sample.\n            ');
+rep('::rs_cp.setupIntroRestoreGate();','::rs_cp.setupIntroRestoreGate();\n            ::coop_cp_runtime.early(player);');
+rep('if(::rs_cp.restoreUntilTime > Time())\n\t\t\t::rs_cp.restoreSingleSurvivor(player);','::coop_cp_runtime.early(player);\n        if(::rs_cp.restoreUntilTime > Time())\n\t\t\t::rs_cp.restoreSingleSurvivor(player);');
+rep('::coop_cp_runtime.storeLoss(gt_data);','::coop_cp_runtime.seal();\n        ::coop_cp_runtime.storeLoss(gt_data);');
+rep('newScope.SurvivorUID <- oldScope.SurvivorUID;', 'newScope.SurvivorUID <- oldScope.SurvivorUID; if ("coop_cp_starter" in oldScope) newScope.coop_cp_starter <- oldScope.coop_cp_starter;');
+rep('local is_valid_slot0 = true;', 'if (coopRow != null && coopRow.coop_dead) { foreach (kind in [5,7]) NetProps.SetPropIntArray(player,"m_iAmmo",0,kind); }\n        local is_valid_slot0 = true;');
+rep('::coop_cp_runtime.applyVitals(player,coopRow);','::coop_cp_runtime.remember(player); ::coop_cp_runtime.applyVitals(player,coopRow);');
 old.data=Buffer.from(src.split('\n').join(nl),'latin1');
 for(const f of ['coop_checkpoint_runtime','coop_checkpoint_policy']) records.push({e:'nut',d,f,data:fs.readFileSync('package/sources/'+f+'.nut')});
 function crc(b){let crc=-1;for(const x of b){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^-1)>>>0;}
